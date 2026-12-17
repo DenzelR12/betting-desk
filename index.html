@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Betting Desk Tester</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #060b16;
+        --surface: #0d1626;
+        --surface2: #142238;
+        --text: #f2f6fc;
+        --dim: #a3b6cc;
+        --border: #263a5e;
+        --accent: #f5b301;
+        --on-accent: #131a08;
+        --blue: #3b82f6;
+        --sky: #7dd3fc;
+        --good: #22c55e;
+        --bad: #ef4444;
+        --warn: #f59e0b;
+        --sidebar: #04070f;
+        --wall: #0a1220;
+        --floor: #16263f;
+        --floor-dark: #0d1830;
+        --desk: #1c2f4d;
+        --desk-top: #2a4470;
+        --screen: #071426;
+        --radius: 10px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Barlow", system-ui, sans-serif;
+        font-variant-numeric: tabular-nums;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, [role="button"], select, summary, a.navlink { min-height: 2.25rem; }
+      h1, h2, h3, .display { font-family: "Barlow Condensed", "Barlow", system-ui, sans-serif; letter-spacing: .02em; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      a { color: var(--sky); }
+
+      /* ---------- layout ---------- */
+      .shell { display: flex; min-height: 100vh; }
+      nav.side {
+        width: 218px; flex: 0 0 218px; background: var(--sidebar);
+        border-right: 3px solid #02040a; padding: 16px 12px;
+        position: sticky; top: 0; height: 100vh; overflow-y: auto;
+      }
+      nav.side .brand { font-family: "Barlow Condensed", sans-serif; font-size: 26px; font-weight: 700; line-height: 1.05; text-transform: uppercase; }
+      nav.side .brand span { color: var(--accent); }
+      nav.side .sub { color: var(--dim); font-size: 12.5px; margin-top: 4px; line-height: 1.35; }
+      .navlist { display: flex; flex-direction: column; gap: 4px; margin-top: 18px; }
+      a.navlink {
+        display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+        border-radius: 8px; color: #e8effa; text-decoration: none; font-weight: 600; font-size: 15px;
+      }
+      a.navlink:hover, a.navlink:focus-visible { background: var(--surface2); color: var(--accent); }
+      a.navlink .cnt { margin-left: auto; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--dim); }
+      .side .note { margin-top: 18px; font-size: 12.5px; color: var(--dim); line-height: 1.45; border-top: 1px solid var(--border); padding-top: 12px; }
+      main { flex: 1 1 auto; min-width: 0; padding: 18px 18px 0; max-width: 1180px; margin: 0 auto; width: 100%; }
+      .topnav { display: none; }
+
+      /* ---------- pixel floor ---------- */
+      .pixel-box { border: 3px solid #02040a; box-shadow: 4px 4px 0 #02040a; }
+      .wall-bg {
+        background:
+          repeating-linear-gradient(90deg, transparent 0 30px, rgba(125,211,252,.05) 30px 32px),
+          linear-gradient(180deg, #101d33 0%, var(--wall) 100%);
+        padding: 14px;
+      }
+      .floor-bg {
+        background:
+          repeating-linear-gradient(0deg, transparent 0 22px, rgba(0,0,0,.35) 22px 24px),
+          repeating-linear-gradient(90deg, transparent 0 46px, rgba(0,0,0,.28) 46px 48px),
+          linear-gradient(180deg, var(--floor) 0%, var(--floor-dark) 100%);
+        padding: 14px;
+      }
+      .bigboard { background: #05080f; border: 3px solid #02040a; box-shadow: inset 0 0 0 2px #173a5e; padding: 12px 14px; }
+      .bigboard h2 { margin: 0; font-size: 26px; text-transform: uppercase; color: var(--accent); }
+      .bigboard ol { margin: 8px 0 0; padding-left: 22px; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; color: var(--sky); line-height: 1.65; }
+      .bigboard ol b { color: var(--text); }
+      .desks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+      .desk {
+        background: var(--desk); border: 3px solid #02040a; box-shadow: 4px 4px 0 #02040a;
+        padding: 0; text-align: left; color: var(--text); cursor: pointer; font: inherit; width: 100%;
+      }
+      .desk .top { background: var(--desk-top); padding: 6px 10px; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 19px; letter-spacing: .04em; display: flex; justify-content: space-between; align-items: center; }
+      .desk .top .n { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--accent); }
+      .desk .screen { background: var(--screen); margin: 8px; border: 2px solid #02040a; box-shadow: inset 0 0 0 2px #173a5e; padding: 7px 9px; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sky); line-height: 1.5; min-height: 58px; overflow-wrap: break-word; }
+      .desk.accent .top { background: var(--accent); color: var(--on-accent); }
+      .desk.accent .top .n { color: var(--on-accent); }
+      .tape { background: #04070f; border-top: 3px solid #02040a; overflow: hidden; white-space: nowrap; }
+      .tape-track { display: inline-flex; width: max-content; animation: tape-scroll 55s linear infinite; padding: 7px 0; }
+      .tape-track span { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--tape-text, var(--accent)); padding: 0 14px; }
+      @keyframes tape-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      @media (prefers-reduced-motion: reduce) { .tape-track { animation: none; } html { scroll-behavior: auto; } }
+
+      /* ---------- generic ---------- */
+      section.block { margin-top: 26px; }
+      .secttl { font-size: 30px; font-weight: 600; text-transform: uppercase; margin: 0; }
+      .sectsub { color: var(--dim); font-size: 14.5px; margin: 4px 0 0; line-height: 1.5; max-width: 72ch; }
+      .snapbar {
+        display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+        background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+        padding: 10px 14px; font-size: 14px;
+      }
+      .snapbar .gold { color: var(--accent); font-weight: 700; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+      .card h3 { margin: 0 0 6px; font-size: 21px; text-transform: uppercase; }
+      .pill { display: inline-block; border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 700; text-transform: capitalize; color: #fff; white-space: nowrap; }
+      .pill.high { background: var(--good); } .pill.medium { background: var(--warn); color: #131a08; } .pill.low { background: var(--bad); }
+      .tag { display: inline-block; border-radius: 6px; padding: 1px 7px; font-size: 11.5px; font-weight: 700; }
+      .tag.down { background: var(--bad); color: #fff; }
+      .tag.warn { background: var(--warn); color: #131a08; }
+      .tag.move { background: var(--surface2); color: var(--sky); border: 1px solid var(--border); }
+
+      /* ---------- today at a glance ---------- */
+      .glance-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-top: 16px; }
+      .glance-head h2 { font-size: 24px; font-weight: 600; text-transform: uppercase; margin: 0; line-height: 1; }
+      .glance-head p { margin: 0; font-size: 12.5px; color: var(--dim); }
+      .glance-head p strong { color: var(--text); }
+      .glance { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; margin-top: 8px; }
+      .gpanel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 10px; min-width: 0; }
+      .gpanel .gt { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .gpanel h3 { margin: 0; font-size: 16px; font-weight: 600; text-transform: uppercase; line-height: 1.1; }
+      .gpanel .go { font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; white-space: nowrap; }
+      .gp-best { grid-column: span 5; } .gp-slate { grid-column: span 3; } .gp-live { grid-column: span 4; }
+      .gp-analyst { grid-column: span 7; } .gp-top { grid-column: span 5; }
+      .grow { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(38,58,94,.45); padding: 4px 0; font-size: 13.5px; line-height: 1.35; }
+      .grow:last-child { border-bottom: 0; }
+      .grow .rk { width: 16px; flex: 0 0 16px; color: var(--dim); font-size: 12.5px; }
+      .grow .tx { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+      .grow .tx .d { color: var(--dim); }
+      .grow .sc { flex: 0 0 auto; font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 700; }
+      .srow { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 6px; background: none; border: 0; border-bottom: 1px solid rgba(38,58,94,.45); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 600; padding: 4px 0; cursor: pointer; text-align: left; min-height: 0; }
+      .srow:last-child { border-bottom: 0; }
+      .srow .n { font-size: 12px; color: var(--dim); font-weight: 400; white-space: nowrap; }
+      .lrow { display: block; width: 100%; background: none; border: 0; border-bottom: 1px solid rgba(38,58,94,.45); color: var(--text); font: inherit; font-size: 13.5px; padding: 4px 0; cursor: pointer; text-align: left; line-height: 1.35; min-height: 0; }
+      .lrow:last-child { border-bottom: 0; }
+      .lrow .d { color: var(--dim); }
+      @media (max-width: 1099px) { .hx-lg { display: none !important; } }
+      @media (max-width: 899px) { .hx-md { display: none !important; } }
+      @media (max-width: 1020px) {
+        .gp-best { grid-column: span 12; } .gp-slate { grid-column: span 6; } .gp-live { grid-column: span 6; }
+        .gp-analyst { grid-column: span 12; } .gp-top { grid-column: span 12; }
+      }
+      @media (max-width: 640px) {
+        .topnav { padding: 8px 10px; gap: 5px; }
+        .topnav a { min-height: 2rem; padding: 4px 11px; font-size: 13.5px; }
+        /* Phone: the whole glance fits the first screen — slate and live sit
+           side by side, analyst highlights and top-confidence pair up too,
+           rows and type shrink, and the snapbar drops its long middle line. */
+        .gp-slate, .gp-live { grid-column: span 6; }
+        .gp-analyst, .gp-top { grid-column: span 6; }
+        .snapbar { font-size: 13px; padding: 8px 12px; gap: 4px 12px; }
+        .snapbar .snap-hide { display: none; }
+        .glance-head { margin-top: 10px; }
+        .glance-head h2 { font-size: 21px; }
+        .glance { gap: 6px; margin-top: 6px; }
+        .gpanel { padding: 6px 8px; }
+        .gpanel h3 { font-size: 14px; }
+        .grow { font-size: 12.5px; padding: 3px 0; gap: 6px; }
+        .srow { flex-direction: column; align-items: flex-start; gap: 0; font-size: 12.5px; padding: 3px 0; }
+        .srow .n { white-space: normal; font-size: 11.5px; }
+        .lrow { font-size: 12.5px; padding: 3px 0; }
+      }
+
+      /* prop cards */
+      .prop { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+      .prop + .prop { margin-top: 10px; }
+      .prop .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; align-items: flex-start; }
+      .prop .head > div:first-child { min-width: 0; flex: 1 1 190px; }
+      .prop .head > div:last-child { flex-wrap: wrap; justify-content: flex-end; }
+      .prop .name { font-weight: 700; font-size: 16.5px; line-height: 1.3; overflow-wrap: break-word; }
+      .prop .meta { color: var(--dim); font-size: 13.5px; margin-top: 2px; line-height: 1.45; overflow-wrap: break-word; }
+      .moveline { margin-top: 8px; font-size: 13px; line-height: 1.5; background: var(--surface2); border-radius: 8px; padding: 7px 10px; color: var(--text); }
+      .moveline b { color: var(--sky); }
+      .avgs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: var(--surface2); border-radius: 8px; padding: 8px 10px; margin-top: 10px; }
+      .avgs .lab { font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--dim); }
+      .avgs .val { font-size: 14.5px; font-weight: 700; }
+      .pos { color: var(--good); } .neg { color: var(--bad); }
+      .ctx { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 9px; font-size: 13.5px; color: var(--dim); }
+      .ctx b { color: var(--text); }
+      .why { font-size: 12.5px; color: var(--dim); line-height: 1.55; margin-top: 7px; overflow-wrap: break-word; }
+      details.analysts { background: var(--surface2); border-radius: 8px; padding: 8px 10px; margin-top: 9px; }
+      details.analysts summary { cursor: pointer; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; }
+      details.analysts ul { list-style: none; margin: 8px 0 2px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+      details.analysts li { font-size: 12.5px; color: var(--dim); line-height: 1.5; overflow-wrap: break-word; }
+      .verdict { display: inline-block; border-radius: 4px; padding: 0 5px; font-size: 11px; font-weight: 700; margin-right: 5px; color: #fff; }
+      .verdict.support { background: var(--good); } .verdict.oppose { background: var(--bad); }
+      .verdict.mixed { background: var(--warn); color: #131a08; }
+
+      /* pick builder */
+      .sizes { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+      .sizes button {
+        border-radius: 999px; padding: 8px 18px; font-family: "Barlow Condensed", sans-serif;
+        font-size: 19px; font-weight: 600; cursor: pointer;
+        background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      }
+      .sizes button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+      .setsummary { background: var(--sidebar); border-radius: var(--radius); padding: 16px; margin-top: 16px; }
+      .setsummary .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .setsummary .lab { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; opacity: .7; }
+      .setsummary .big { font-family: "Barlow Condensed", sans-serif; font-size: 30px; font-weight: 600; line-height: 1.15; }
+      .setsummary .fine { font-size: 12px; opacity: .7; line-height: 1.55; margin-top: 10px; }
+      .alert-bad { background: var(--bad); color: #fff; border-radius: 8px; padding: 10px 14px; font-weight: 600; font-size: 14.5px; margin-bottom: 12px; }
+      .alert-warn { border: 1px solid var(--warn); color: var(--warn); border-radius: 8px; padding: 10px 14px; font-size: 14.5px; margin-bottom: 12px; }
+
+      /* book panel */
+      .vigbanner {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px;
+        border: 1px solid var(--accent); background: var(--surface2); border-radius: 8px;
+        padding: 10px 14px; margin-top: 12px;
+      }
+      .vigbanner .lab { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
+      .vigbanner .big { font-family: "Barlow Condensed", sans-serif; font-size: 32px; font-weight: 700; line-height: 1; color: var(--accent); }
+      .vigbanner .exp { flex: 1 1 260px; min-width: 0; font-size: 12.5px; color: var(--dim); line-height: 1.55; }
+      .bookrow { border-bottom: 1px solid rgba(38,58,94,.6); padding: 9px 0; }
+      .bookrow .nm { font-size: 14px; font-weight: 600; line-height: 1.4; overflow-wrap: break-word; }
+      .bookrow .nm span { color: var(--dim); font-weight: 400; }
+      .bookgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 4px; font-size: 12.5px; }
+      .bookgrid .lab { color: var(--dim); font-size: 11.5px; }
+      .bookgrid .v { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 13.5px; }
+      .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+      .tile { background: var(--surface2); border-radius: 8px; padding: 12px; }
+      .tile .lab { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); }
+      .tile .big { font-family: "Barlow Condensed", sans-serif; font-size: 26px; font-weight: 600; line-height: 1.2; }
+      .tile p { font-size: 12.5px; color: var(--dim); line-height: 1.55; margin: 5px 0 0; }
+
+      /* analyst team */
+      .team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+      .team .card { padding: 12px; }
+      .team .role { font-family: "Barlow Condensed", sans-serif; font-size: 19px; font-weight: 600; text-transform: uppercase; line-height: 1.15; }
+      .team .vote { font-size: 14px; margin-top: 4px; }
+
+      /* matchups */
+      .matchup { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+      .matchup + .matchup { margin-top: 12px; }
+      .mu-sub { text-align: center; color: var(--dim); font-size: 12.5px; margin-top: 8px; }
+      .vs { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 10px; align-items: stretch; margin-top: 4px; }
+      .teambox { border-radius: 8px; padding: 10px 12px; color: #fff; min-width: 0; }
+      .teambox .abbr { font-family: "Barlow Condensed", sans-serif; font-size: 24px; font-weight: 700; line-height: 1.05; text-transform: uppercase; }
+      .teambox .tn { font-size: 14.5px; font-weight: 600; line-height: 1.25; margin-top: 2px; overflow-wrap: break-word; }
+      .teambox .tc { font-size: 12.5px; opacity: .85; margin-top: 2px; }
+      .vsmark { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 2px; }
+      .vsmark .at { font-family: "Barlow Condensed", sans-serif; font-size: 24px; font-weight: 700; color: var(--dim); line-height: 1; }
+      .vsmark .tm { font-size: 11.5px; color: var(--dim); line-height: 1.3; margin-top: 4px; }
+      .linetiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+      .linetile { background: var(--surface2); border-radius: 8px; padding: 10px; text-align: center; min-width: 0; }
+      .linetile .lab { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); }
+      .linetile .v { font-family: "Barlow Condensed", sans-serif; font-size: 24px; font-weight: 700; line-height: 1.2; overflow-wrap: break-word; }
+      .linetile .s { font-size: 12px; color: var(--dim); }
+      .mu-h { font-family: "Barlow Condensed", sans-serif; font-size: 19px; font-weight: 600; text-transform: uppercase; margin: 18px 0 8px; }
+      .formgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .formbox { background: var(--surface2); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+      .formbox .ft { font-size: 14px; font-weight: 700; margin-bottom: 7px; overflow-wrap: break-word; }
+      .formbox .ft span { color: var(--dim); font-weight: 400; font-size: 12.5px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+      .fchip { display: inline-flex; align-items: center; gap: 5px; border-radius: 5px; padding: 3px 7px; font-size: 12px; font-weight: 600; color: #fff; line-height: 1.3; }
+      .fchip.w { background: var(--good); } .fchip.l { background: var(--bad); }
+      .fchip .r { font-weight: 400; }
+      .leadrows { display: flex; flex-direction: column; gap: 8px; }
+      .leadrow { background: var(--surface2); border-radius: 8px; padding: 10px 12px; }
+      .leadrow .cat { text-align: center; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); }
+      .leadrow .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 7px; }
+      .leadrow .who { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13.5px; min-width: 0; }
+      .leadrow .who .pl { font-weight: 600; line-height: 1.3; overflow-wrap: break-word; min-width: 0; }
+      .leadrow .who .vl { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 12.5px; text-align: right; overflow-wrap: break-word; }
+      .leadrow .who.rt { flex-direction: row-reverse; text-align: right; }
+      .bar { height: 9px; border-radius: 3px; background: rgba(0,0,0,.35); overflow: hidden; margin-top: 4px; max-width: 100%; }
+      .bar i { display: block; height: 100%; }
+      .bar i.rt { margin-left: auto; }
+      .injgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+      .inj { display: flex; align-items: center; gap: 8px; background: var(--surface2); border-radius: 8px; padding: 7px 10px; font-size: 13.5px; min-width: 0; }
+      .inj .pl { overflow-wrap: break-word; min-width: 0; }
+      .inj .pl span { color: var(--dim); }
+      .inj .st { margin-left: auto; flex: 0 0 auto; background: var(--bad); color: #fff; border-radius: 5px; padding: 1px 7px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+      .inj .st.q { background: var(--warn); color: #131a08; }
+      .leaderbar { margin-top: 2px; }
+      .leaderbar .lr { font-size: 13px; margin-top: 10px; min-width: 0; }
+      .leaderbar .lr .who { display: block; line-height: 1.45; overflow-wrap: break-word; }
+      .leaderbar .lr .who .side { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 700; margin-right: 6px; }
+      .desks > *, .tiles > *, .team > *, .grid2 > *, .grid3 > *, .setsummary .grid4 > * { min-width: 0; }
+      .muted-note { font-size: 13.5px; color: var(--dim); line-height: 1.55; }
+
+      footer.disc {
+        margin-top: 34px; border-top: 4px solid var(--text); background: var(--surface);
+        padding: 18px; font-size: 14px; line-height: 1.65; color: var(--dim);
+        margin-left: -18px; margin-right: -18px; margin-bottom: 0;
+      }
+      footer.disc .t { font-family: "Barlow Condensed", sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase; color: var(--text); }
+      footer.disc strong { color: var(--text); }
+
+      @media (max-width: 900px) {
+        .desks { grid-template-columns: repeat(2, 1fr); }
+        .tiles, .team { grid-template-columns: repeat(2, 1fr); }
+        .setsummary .grid4 { grid-template-columns: repeat(2, 1fr); }
+        .formgrid, .injgrid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 720px) {
+        nav.side { display: none; }
+        .topnav {
+          display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; background: var(--sidebar);
+          position: sticky; top: 0; z-index: 5;
+        }
+        .topnav a {
+          flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 2.25rem;
+          padding: 6px 12px; border-radius: 999px; background: var(--surface2); color: var(--text);
+          text-decoration: none; font-weight: 600; font-size: 14px;
+        }
+        .shell { display: block; }
+        main { padding: 14px 14px 0; }
+        footer.disc { margin-left: -14px; margin-right: -14px; }
+        .grid2, .grid3 { grid-template-columns: 1fr; }
+        .avgs { grid-template-columns: repeat(2, 1fr); }
+        .bookgrid { grid-template-columns: repeat(2, 1fr); }
+        .teambox .abbr { font-size: 19px; }
+        .teambox .tn { font-size: 13px; }
+        .linetile .v { font-size: 19px; }
+        .leadrow .cols { gap: 8px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topnav" role="navigation" aria-label="Desk sections">
+      <a href="#home">Floor</a>
+      <a href="#best">Best Picks</a>
+      <a href="#builder">Pick Builder</a>
+      <a href="#matchups">Matchups</a>
+      <a href="#board">Prop Board</a>
+    </div>
+    <div class="shell">
+      <nav class="side" aria-label="Desk sections">
+        <div class="brand">Betting Desk<br /><span>Tester</span></div>
+        <p class="sub">The graded prop board for Thu Dec 17, 2026 — shared so the group can test the desk.</p>
+        <div class="navlist">
+          <a class="navlink" href="#home">The Floor</a>
+          <a class="navlink" href="#best">Best Picks of the Day</a>
+          <a class="navlink" href="#builder">Pick Builder</a>
+          <a class="navlink" href="#matchups">Matchups <span class="cnt" id="nav-games"></span></a>
+          <a class="navlink" href="#board">Prop Board <span class="cnt" id="nav-props"></span></a>
+          <a class="navlink" href="#nba">NBA</a>
+          <a class="navlink" href="#nfl">NFL</a>
+          <a class="navlink" href="#nhl">NHL</a>
+          <a class="navlink" href="#ncaam">Men's CBB</a>
+          <a class="navlink" href="#ncaaw">Women's CBB</a>
+        </div>
+        <p class="note">Read-only tester copy. Browse the picks, build sets, and open matchups — the board itself is a fixed snapshot and can't be changed from here.</p>
+      </nav>
+
+      <main>
+        <!-- ============ LANDING ============ -->
+        <div id="home">
+          <div class="snapbar" role="status">
+            <span class="gold">BOARD SNAPSHOT</span>
+            <span><strong>Thu Dec 17, 2026</strong> games · <strong>32 graded props</strong></span>
+            <span class="snap-hide">Lines &amp; averages checked <strong>Wed Dec 16, 2026, evening ET</strong> (FanDuel / PrizePicks / Underdog boards vs game logs)</span>
+            <span>Lines move — confirm at your book before betting.</span>
+          </div>
+
+          <section aria-label="Today at a glance — best picks, slate, live window, analysts">
+            <div class="glance-head">
+              <h2>Today at a glance</h2>
+              <p id="glance-meta"></p>
+            </div>
+            <div class="glance">
+              <div class="gpanel gp-best">
+                <div class="gt"><h3>Best Picks of the Day</h3><a class="go" href="#builder">Build a set</a></div>
+                <div id="glance-best"></div>
+              </div>
+              <div class="gpanel gp-slate">
+                <div class="gt"><h3>Slate by league</h3></div>
+                <div id="glance-slate"></div>
+              </div>
+              <div class="gpanel gp-live">
+                <div class="gt"><h3>Live Window · 7–9pm ET</h3><a class="go" href="#matchups">Matchups</a></div>
+                <div id="glance-live"></div>
+              </div>
+              <div class="gpanel gp-analyst">
+                <div class="gt"><h3>Analyst highlights</h3></div>
+                <div id="glance-analysts"></div>
+              </div>
+              <div class="gpanel gp-top">
+                <div class="gt"><h3>Top-confidence props</h3></div>
+                <div id="glance-top"></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="pixel-box" style="margin-top:16px;">
+            <div class="wall-bg">
+              <div class="bigboard">
+                <h2>Big Board — Top Graded Props</h2>
+                <ol id="bigboard"></ol>
+              </div>
+            </div>
+            <div class="floor-bg">
+              <div class="desks" id="desks"></div>
+            </div>
+            <div class="tape" aria-hidden="true"><div class="tape-track" id="tape"></div></div>
+          </div>
+        </div>
+
+        <!-- ============ BEST PICKS / BUILDER ============ -->
+        <section class="block" id="best">
+          <h2 class="secttl">Best Picks of the Day</h2>
+          <p class="sectsub">Built only from who is actually playing Thu Dec 17, 2026 — the highest-graded verified props from that day's slate, one leg per player. Choose 3 to 9 picks, or the 20-pick lottery set.</p>
+          <div id="builder">
+            <div class="sizes" role="group" aria-label="Pick set size" id="sizes"></div>
+            <div id="setalert"></div>
+            <div id="setlegs"></div>
+            <div id="setsummary"></div>
+            <div id="bookpanel"></div>
+            <div id="teampanel"></div>
+          </div>
+        </section>
+
+        <!-- ============ MATCHUPS ============ -->
+        <section class="block" id="matchups">
+          <h2 class="secttl">Matchups</h2>
+          <p class="sectsub">Every Thu Dec 17 game carrying graded props, team vs team: the line up top, each side's last-five form strip with scores, leaders compared head-to-head in team colors, and the game's injury report — the same matchup and injury data the analyst desks grade from.</p>
+          <div id="matchuplist" style="margin-top:14px;"></div>
+        </section>
+
+        <!-- ============ PROP BOARD ============ -->
+        <section class="block" id="board">
+          <h2 class="secttl">The Full Board — 32 Graded Props</h2>
+          <p class="sectsub">Every prop on the snapshot, grouped by league and ranked by grade. Each card shows season, last 10, last 5 and last 2 averages against the line, the last-10 hit rate, travel/rest context, and all seven analyst desks' verdicts with their reasons.</p>
+          <div id="leagueboards"></div>
+        </section>
+
+        <footer class="disc" aria-label="Responsible gambling disclaimer">
+          <p class="t" style="margin:0;">21+ · Gamble responsibly</p>
+          <p>
+            You must be 21 or older (or the legal gambling age in your state) to bet. Picks on this desk are analysis only —
+            they are <strong>not a guarantee of winning</strong>, and <strong>no bet is a lock</strong>.
+            Past averages and hit rates do not predict future results. Odds and lines change constantly and may differ at
+            your book from what is shown here — always confirm the line before you bet, and never bet more than you can
+            afford to lose.
+          </p>
+          <p>
+            If you or someone you know has a gambling problem and wants help, call or text <strong>1-800-GAMBLER (1-800-426-2537)</strong> —
+            free, confidential, 24/7. In New York, call 877-8-HOPENY or text HOPENY (467369). Help is also available at
+            ncpgambling.org. Betting involves risk: set a budget, stick to it, and treat every pick — including the
+            highest-graded ones — as entertainment, not income.
+          </p>
+          <p style="font-size:12.5px;">Tester copy — board snapshot from Wed Dec 16, 2026, evening ET, for games on Thu Dec 17, 2026. Lines and prices are as checked then and will have moved.</p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      "use strict";
+      /* =====================================================================
+         Data snapshot — the Betting Desk's verified graded prop board for
+         Thu Dec 17, 2026 (32 props), graded Wed Dec 16, 2026 evening ET from
+         FanDuel / PrizePicks / Underdog boards against game-log averages.
+         Keenan Allen: graded at Over 29.5 receiving yards (7/10 last-10 hit
+         rate) in the evening's verified checks; FanDuel has since moved his
+         line to 33.5 — the grade stays on 29.5 and the move is carried in
+         the `mv` field and shown as line movement, never as the graded line.
+         No women's college basketball player props were posted on any board
+         checked, so NCAAW honestly carries 0 graded props.
+         Fields: p player, t team, o opponent, l league, s stat, ln graded
+         line, sd side, pr price (null = pick'em board, no posted price),
+         bk book, gl game label, av availability, ol opening line, mv line
+         the book has since moved to, sa season avg, a10/a5/a2 last-10/5/2
+         avgs, h hits, g games, hm home, rd rest days, bb back-to-back,
+         g7 games in last 7 days.
+      ===================================================================== */
+      var GD = "2026-12-17";
+      var PROPS = [
+        {p:"Justin Herbert",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Pass+Rush Yards",ln:248.5,sd:"Less",pr:null,bk:"PrizePicks",gl:"SF @ LAC · Thu 8:15pm ET",sa:221.3,a10:222.4,a5:215,a2:266,h:8,g:10,hm:true,rd:3,bb:false,g7:1},
+        {p:"Omarion Hampton",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:8.5,sd:"Less",pr:null,bk:"PrizePicks",gl:"SF @ LAC · Thu 8:15pm ET",sa:7.2,a10:7.2,a5:6,a2:3.5,h:8,g:10,hm:true,rd:3,bb:false,g7:1},
+        {p:"George Kittle",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:53.5,sd:"Over",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",sa:55.7,a10:55,a5:48.2,a2:39,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
+        {p:"Brock Purdy",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Pass Attempts",ln:30,sd:"Less",pr:null,bk:"PrizePicks",gl:"SF @ LAC · Thu 8:15pm ET",sa:29.3,a10:29.6,a5:28.2,a2:31,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
+        {p:"Keenan Allen",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:29.5,sd:"Over",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",mv:33.5,sa:45.5,a10:49.1,a5:48,a2:64,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
+        {p:"Mike Evans",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:55.5,sd:"Under",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",av:"Questionable — Achilles",sa:64,a10:64,a5:62.8,a2:36,h:6,g:10,hm:false,rd:3,bb:false,g7:1},
+        {p:"Ladd McConkey",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:63.5,sd:"Under",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",sa:53.3,a10:53.3,a5:66.6,a2:86,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
+        {p:"Quentin Johnston",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:42.5,sd:"Under",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",sa:37.7,a10:42.8,a5:38.4,a2:77.5,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
+        {p:"Keaton Mitchell",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Rushing Yards",ln:6.5,sd:"Under",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",sa:15.4,a10:15.2,a5:8,a2:1.5,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
+        {p:"Christian McCaffrey",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receptions",ln:4,sd:"Less",pr:null,bk:"PrizePicks",gl:"SF @ LAC · Thu 8:15pm ET",sa:4.2,a10:4.2,a5:3.8,a2:4,h:5,g:10,hm:false,rd:3,bb:false,g7:1},
+        {p:"Charlie Kolar",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:9.5,sd:"Less",pr:null,bk:"PrizePicks",gl:"SF @ LAC · Thu 8:15pm ET",sa:15.2,a10:16.7,a5:7.6,a2:7,h:4,g:10,hm:true,rd:3,bb:false,g7:1},
+        {p:"Nickeil Alexander-Walker",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points",ln:21.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:20.3,a10:18.9,a5:17.8,a2:19.5,h:8,g:10,hm:false,rd:2,bb:false,g7:2},
+        {p:"Aaron Wiggins",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points+Rebounds+Assists",ln:22.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:19.8,a10:19.6,a5:21.6,a2:20.5,h:8,g:10,hm:false,rd:2,bb:false,g7:2},
+        {p:"Kingston Flemings",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points+Rebounds+Assists",ln:22.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:15.8,a10:16.2,a5:22,a2:31.5,h:8,g:10,hm:false,rd:2,bb:false,g7:2},
+        {p:"Onyeka Okongwu",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Rebounds+Assists",ln:11.5,sd:"Less",pr:null,bk:"PrizePicks",gl:"ATL @ DEN · Thu 9:00pm ET",sa:10.5,a10:10.2,a5:9.4,a2:7.5,h:7,g:10,hm:false,rd:2,bb:false,g7:2},
+        {p:"Nikola Jokic",t:"Denver Nuggets",o:"Atlanta Hawks",l:"NBA",s:"Points",ln:25.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:24.1,a10:23.9,a5:23,a2:24.5,h:7,g:10,hm:true,rd:1,bb:false,g7:3},
+        {p:"Dyson Daniels",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Rebounds",ln:8.5,sd:"More",pr:null,bk:"PrizePicks",gl:"ATL @ DEN · Thu 9:00pm ET",sa:8.2,a10:9.2,a5:9.2,a2:9.5,h:6,g:10,hm:false,rd:2,bb:false,g7:2},
+        {p:"Cam Johnson",t:"Denver Nuggets",o:"Atlanta Hawks",l:"NBA",s:"Rebounds",ln:3.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:3.3,a10:3,a5:3,a2:4,h:7,g:10,hm:true,rd:1,bb:false,g7:3},
+        {p:"Jamal Murray",t:"Denver Nuggets",o:"Atlanta Hawks",l:"NBA",s:"Points",ln:24.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:25.6,a10:25.5,a5:24.4,a2:25.5,h:6,g:10,hm:true,rd:1,bb:false,g7:3},
+        {p:"Luguentz Dort",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points",ln:11.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:9.6,a10:9.9,a5:9.6,a2:4,h:6,g:10,hm:false,rd:2,bb:false,g7:1},
+        {p:"Artemi Panarin",t:"Los Angeles Kings",o:"Pittsburgh Penguins",l:"NHL",s:"Assists",ln:0.5,sd:"More",pr:null,bk:"PrizePicks",gl:"LA @ PIT · Thu 7:00pm ET",sa:0.74,a10:0.9,a5:0.8,a2:0.5,h:8,g:10,hm:false,rd:1,bb:false,g7:3},
+        {p:"Moritz Seider",t:"Detroit Red Wings",o:"Washington Capitals",l:"NHL",s:"Shots",ln:1.5,sd:"Over",pr:-148,bk:"FanDuel",gl:"DET @ WSH · Thu 7:00pm ET",sa:2.12,a10:2.9,a5:3.6,a2:3.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
+        {p:"Jason Robertson",t:"Dallas Stars",o:"Edmonton Oilers",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:-138,bk:"FanDuel",gl:"DAL @ EDM · Thu 8:00pm ET",sa:3.38,a10:3.6,a5:3.8,a2:4.5,h:7,g:10,hm:false,rd:1,bb:false,g7:2},
+        {p:"Andrei Svechnikov",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Shots",ln:2.5,sd:"Under",pr:-122,bk:"FanDuel",gl:"CAR @ UTA · Thu 9:00pm ET",sa:2.81,a10:2.4,a5:3.2,a2:1.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
+        {p:"Seth Jarvis",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:132,bk:"FanDuel",gl:"CAR @ UTA · Thu 9:00pm ET",sa:2.5,a10:3.4,a5:3.2,a2:2.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
+        {p:"Connor McDavid",t:"Edmonton Oilers",o:"Dallas Stars",l:"NHL",s:"Points",ln:1.5,sd:"Less",pr:null,bk:"PrizePicks",gl:"DAL @ EDM · Thu 8:00pm ET",sa:2.08,a10:1.7,a5:1.6,a2:1,h:6,g:10,hm:true,rd:2,bb:false,g7:3},
+        {p:"Sebastian Aho",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Assists",ln:0.5,sd:"More",pr:null,bk:"PrizePicks",gl:"CAR @ UTA · Thu 9:00pm ET",sa:0.82,a10:0.8,a5:1.2,a2:0.5,h:6,g:10,hm:false,rd:1,bb:false,g7:3},
+        {p:"Joaquim Boumtje Boumtje",t:"Duke",o:"Grambling",l:"NCAAM",s:"Rebounds",ln:7.5,sd:"Under",pr:-132,bk:"FanDuel",gl:"Grambling @ Duke · Thu 8:00pm ET",sa:5.9,a10:5.8,a5:5.6,a2:8.5,h:8,g:10,hm:true,rd:1,bb:false,g7:1},
+        {p:"Tate Sage",t:"Iowa",o:"Bethune-Cookman",l:"NCAAM",s:"Points",ln:11.5,sd:"Less",pr:null,bk:"PrizePicks",gl:"Bethune-Cookman @ Iowa · Thu 9:00pm ET",sa:9.2,a10:9.2,a5:10,a2:9,h:8,g:10,hm:true,rd:3,bb:false,g7:2},
+        {p:"Dame Sarr",t:"Duke",o:"Grambling",l:"NCAAM",s:"Points",ln:10.5,sd:"Under",pr:-114,bk:"FanDuel",gl:"Grambling @ Duke · Thu 8:00pm ET",sa:9.9,a10:9.3,a5:9,a2:9,h:6,g:10,hm:true,rd:1,bb:false,g7:1},
+        {p:"John Blackwell",t:"Duke",o:"Grambling",l:"NCAAM",s:"Points",ln:13.5,sd:"Under",pr:-118,bk:"FanDuel",gl:"Grambling @ Duke · Thu 8:00pm ET",sa:11.9,a10:12.8,a5:15,a2:17,h:6,g:10,hm:true,rd:1,bb:false,g7:1},
+        {p:"Isaia Howard",t:"Iowa",o:"Bethune-Cookman",l:"NCAAM",s:"Rebounds+Assists",ln:6.5,sd:"More",pr:null,bk:"PrizePicks",gl:"Bethune-Cookman @ Iowa · Thu 9:00pm ET",sa:7.7,a10:8.2,a5:6.4,a2:7.5,h:6,g:10,hm:true,rd:3,bb:false,g7:2}
+      ];
+      var LEAGUE_LABEL = { NBA: "NBA", NFL: "NFL", NHL: "NHL", NCAAM: "Men's College Basketball", NCAAW: "Women's College Basketball" };
+
+      /* =====================================================================
+         Game context — the same matchup data the main desk's verified board
+         carries for these games (ESPN feed via the desk): season records,
+         the game line, each team's last-five results with scores, the
+         injury report, and team leaders. The Matchup and Injury &
+         Availability analyst verdicts grade from exactly this data, and the
+         Matchups section renders it. Bethune-Cookman @ Iowa is not on the
+         desk's feed, so it carries no context entry — its matchup card and
+         analyst takes say so plainly instead of filling the gap.
+      ===================================================================== */
+      var GAMECTX = {
+        "SF @ LAC · Thu 8:15pm ET": {
+          awayTeam: "San Francisco 49ers", homeTeam: "Los Angeles Chargers",
+          awayAbbr: "SF", homeAbbr: "LAC", awayRec: "12-1", homeRec: "2-11",
+          venue: "SoFi Stadium", spread: "SF -10.5", total: 50.5, mlAway: -650, mlHome: 477, provider: "DraftKings",
+          formAway: "W 46-40 vs DAL · W 35-10 vs MIN · W 20-17 vs SEA · W 33-23 vs NYG · W 27-12 vs LAR",
+          formHome: "W 23-20 vs BAL · L 27-24 vs NYJ · L 35-10 vs NE · L 20-12 vs TB · W 41-18 vs LV",
+          injuries: [
+            { player: "Daiyan Henley", status: "Out", team: "Los Angeles Chargers" },
+            { player: "Kimani Vidal", status: "Out", team: "Los Angeles Chargers" },
+            { player: "Tre' Harris", status: "Questionable", team: "Los Angeles Chargers" },
+            { player: "Rashawn Slater", status: "Injured Reserve", team: "Los Angeles Chargers" },
+            { player: "Derwin James Jr.", status: "Injured Reserve", team: "Los Angeles Chargers" },
+            { player: "Dominick Puni", status: "Questionable", team: "San Francisco 49ers" },
+            { player: "Dre Greenlaw", status: "Questionable", team: "San Francisco 49ers" },
+            { player: "Deommodore Lenoir", status: "Out", team: "San Francisco 49ers" },
+            { player: "Deebo Samuel Sr.", status: "Questionable", team: "San Francisco 49ers" },
+            { player: "Mike Evans", status: "Questionable", team: "San Francisco 49ers" }
+          ],
+          leaders: [
+            { cat: "Passing Yards", ap: "Brock Purdy", av: "251/352, 3,149 YDS, 29 TD, 5 INT", an: 3149, hp: "Justin Herbert", hv: "206/328, 2,312 YDS, 11 TD, 14 INT", hn: 2312 },
+            { cat: "Rushing Yards", ap: "Christian McCaffrey", av: "171 CAR, 787 YDS, 11 TD", an: 787, hp: "Omarion Hampton", hv: "192 CAR, 764 YDS, 6 TD", hn: 764 },
+            { cat: "Receiving Yards", ap: "George Kittle", av: "55 REC, 724 YDS, 10 TD", an: 724, hp: "Ladd McConkey", hv: "36 REC, 533 YDS, 4 TD", hn: 533 },
+            { cat: "Sacks", ap: "Osa Odighizuwa", av: "6", an: 6, hp: "Khalil Mack", hv: "5", hn: 5 },
+            { cat: "Tackles", ap: "Fred Warner", av: "118", an: 118, hp: "Del'Shawn Phillips", hv: "78", hn: 78 }
+          ]
+        },
+        "ATL @ DEN · Thu 9:00pm ET": {
+          awayTeam: "Atlanta Hawks", homeTeam: "Denver Nuggets",
+          awayAbbr: "ATL", homeAbbr: "DEN", awayRec: "15-10", homeRec: "14-10",
+          venue: "Ball Arena", spread: "DEN -5.5", total: 233.5, mlAway: 165, mlHome: -198, provider: "DraftKings",
+          formAway: "L 127-119 vs IND · W 107-98 vs PHI · L 111-97 vs BOS · W 121-114 vs POR · L 124-106 vs PHX",
+          formHome: "L 119-103 vs PHI · W 115-102 vs SAC · L 142-117 vs GS · W 137-123 vs UTAH · W 120-111 vs POR",
+          injuries: [
+            { player: "Spencer Jones", status: "Out", team: "Denver Nuggets" },
+            { player: "Mouhamed Gueye", status: "Out", team: "Atlanta Hawks" },
+            { player: "CJ McCollum", status: "Out", team: "Atlanta Hawks" },
+            { player: "Jalen Johnson", status: "Out", team: "Atlanta Hawks" },
+            { player: "Asa Newell", status: "Out", team: "Atlanta Hawks" },
+            { player: "Henri Veesaar", status: "Out", team: "Atlanta Hawks" }
+          ],
+          leaders: [
+            { cat: "Points", ap: "Nickeil Alexander-Walker", av: "20.3", an: 20.3, hp: "Jamal Murray", hv: "25.6", hn: 25.6 },
+            { cat: "Assists", ap: "Jalen Johnson", av: "6.2", an: 6.2, hp: "Nikola Jokic", hv: "8.8", hn: 8.8 },
+            { cat: "Rebounds", ap: "Jalen Johnson", av: "8.9", an: 8.9, hp: "Nikola Jokic", hv: "10.4", hn: 10.4 }
+          ]
+        },
+        "LA @ PIT · Thu 7:00pm ET": {
+          awayTeam: "Los Angeles Kings", homeTeam: "Pittsburgh Penguins",
+          awayAbbr: "LA", homeAbbr: "PIT", awayRec: "13-16-2", homeRec: "14-18-2",
+          venue: "PPG Paints Arena", spread: "PIT -1.5", total: 6.5, mlAway: 102, mlHome: -122, provider: "DraftKings",
+          formAway: "W 4-1 vs UTA · W 6-3 vs SJ · L 5-2 vs SJ · L 3-2 vs VAN · L 3-0 vs DET",
+          formHome: "W 3-2 OT vs SJ · W 5-3 vs CHI · L 2-0 vs FLA · W 2-1 SO vs TB · W 6-2 vs TB",
+          injuries: [
+            { player: "Owen Pickering", status: "Out", team: "Pittsburgh Penguins" },
+            { player: "Egor Chinakhov", status: "Injured Reserve", team: "Pittsburgh Penguins" },
+            { player: "Trevor van Riemsdyk", status: "Injured Reserve", team: "Pittsburgh Penguins" },
+            { player: "Elmer Soderblom", status: "Injured Reserve", team: "Pittsburgh Penguins" },
+            { player: "Ryan Graves", status: "Injured Reserve", team: "Pittsburgh Penguins" }
+          ],
+          leaders: [
+            { cat: "Goals", ap: "Artemi Panarin", av: "13", an: 13, hp: "Tommy Novak", hv: "12", hn: 12 },
+            { cat: "Assists", ap: "Artemi Panarin", av: "20", an: 20, hp: "Erik Karlsson", hv: "25", hn: 25 },
+            { cat: "Points", ap: "Artemi Panarin", av: "33", an: 33, hp: "Evgeni Malkin", hv: "31", hn: 31 }
+          ]
+        },
+        "DET @ WSH · Thu 7:00pm ET": {
+          awayTeam: "Detroit Red Wings", homeTeam: "Washington Capitals",
+          awayAbbr: "DET", homeAbbr: "WSH", awayRec: "11-17-5", homeRec: "18-13-0",
+          venue: "Capital One Arena", spread: "WSH -1.5", total: 6.5, mlAway: 164, mlHome: -198, provider: "DraftKings",
+          formAway: "L 6-3 vs BOS · L 7-1 vs NJ · L 5-4 OT vs NYR · L 5-4 SO vs FLA · W 3-0 vs LA",
+          formHome: "W 10-3 vs CGY · W 4-2 vs VAN · W 6-3 vs SEA · W 2-0 vs COL · W 3-1 vs DAL",
+          injuries: [
+            { player: "Jakob Chychrun", status: "Injured Reserve", team: "Washington Capitals" },
+            { player: "Jordan Kyrou", status: "Injured Reserve", team: "Washington Capitals" },
+            { player: "John Gibson", status: "Day-To-Day", team: "Detroit Red Wings" },
+            { player: "Michael Rasmussen", status: "Day-To-Day", team: "Detroit Red Wings" },
+            { player: "Mason Appleton", status: "Injured Reserve", team: "Detroit Red Wings" },
+            { player: "Sam Montembeault", status: "Injured Reserve", team: "Detroit Red Wings" }
+          ],
+          leaders: [
+            { cat: "Goals", ap: "Lucas Raymond", av: "12", an: 12, hp: "Alex Tuch", hv: "16", hn: 16 },
+            { cat: "Assists", ap: "Lucas Raymond", av: "20", an: 20, hp: "Dylan Strome", hv: "19", hn: 19 },
+            { cat: "Points", ap: "Lucas Raymond", av: "32", an: 32, hp: "Cole Hutson", hv: "32", hn: 32 }
+          ]
+        },
+        "DAL @ EDM · Thu 8:00pm ET": {
+          awayTeam: "Dallas Stars", homeTeam: "Edmonton Oilers",
+          awayAbbr: "DAL", homeAbbr: "EDM", awayRec: "20-10-2", homeRec: "24-8-4",
+          venue: "Rogers Place", spread: "EDM -1.5", total: 5.5, mlAway: -110, mlHome: -110, provider: "DraftKings",
+          formAway: "L 4-3 vs SEA · W 5-2 vs VAN · W 3-0 vs TOR · W 8-4 vs STL · L 3-1 vs WSH",
+          formHome: "W 4-2 vs CHI · W 5-1 vs MIN · W 3-1 vs BUF · W 1-0 OT vs OTT · L 4-1 vs MTL",
+          injuries: [
+            { player: "Frederik Andersen", status: "Injured Reserve", team: "Edmonton Oilers" },
+            { player: "Trent Frederic", status: "Day-To-Day", team: "Edmonton Oilers" },
+            { player: "Mattias Janmark", status: "Injured Reserve", team: "Edmonton Oilers" },
+            { player: "Zach Hyman", status: "Injured Reserve", team: "Edmonton Oilers" },
+            { player: "Filip Hallander", status: "Injured Reserve", team: "Edmonton Oilers" },
+            { player: "Tyler Myers", status: "Out", team: "Dallas Stars" },
+            { player: "Radek Faksa", status: "Injured Reserve", team: "Dallas Stars" },
+            { player: "Matt Duchene", status: "Injured Reserve", team: "Dallas Stars" },
+            { player: "Lian Bichsel", status: "Injured Reserve", team: "Dallas Stars" }
+          ],
+          leaders: [
+            { cat: "Goals", ap: "Mikko Rantanen", av: "17", an: 17, hp: "Leon Draisaitl", hv: "29", hn: 29 },
+            { cat: "Assists", ap: "Mikko Rantanen", av: "25", an: 25, hp: "Connor McDavid", hv: "53", hn: 53 },
+            { cat: "Points", ap: "Mikko Rantanen", av: "42", an: 42, hp: "Connor McDavid", hv: "75", hn: 75 }
+          ]
+        },
+        "CAR @ UTA · Thu 9:00pm ET": {
+          awayTeam: "Carolina Hurricanes", homeTeam: "Utah Mammoth",
+          awayAbbr: "CAR", homeAbbr: "UTA", awayRec: "26-4-3", homeRec: "19-13-4",
+          venue: "Delta Center", spread: "UTA +1.5", total: 6.5, mlAway: -192, mlHome: 160, provider: "DraftKings",
+          formAway: "W 4-3 OT vs TOR · W 6-0 vs NYR · W 3-2 OT vs NYI · W 4-1 vs BOS · W 8-2 vs CBJ",
+          formHome: "L 4-1 vs LA · W 3-1 vs STL · W 7-1 vs CHI · W 3-2 OT vs COL · L 3-2 OT vs NYI",
+          injuries: [
+            { player: "Mikhail Sergachev", status: "Injured Reserve", team: "Utah Mammoth" },
+            { player: "Michael Carcone", status: "Injured Reserve", team: "Utah Mammoth" },
+            { player: "Maveric Lamoureux", status: "Injured Reserve", team: "Utah Mammoth" }
+          ],
+          leaders: [
+            { cat: "Goals", ap: "Sebastian Aho", av: "18", an: 18, hp: "Logan Cooley", hv: "17", hn: 17 },
+            { cat: "Assists", ap: "Sebastian Aho", av: "27", an: 27, hp: "Clayton Keller", hv: "30", hn: 30 },
+            { cat: "Points", ap: "Sebastian Aho", av: "45", an: 45, hp: "Clayton Keller", hv: "38", hn: 38 }
+          ]
+        },
+        "Grambling @ Duke · Thu 8:00pm ET": {
+          awayTeam: "Grambling Tigers", homeTeam: "Duke Blue Devils",
+          awayAbbr: "GRAM", homeAbbr: "DUKE", awayRec: "6-5", homeRec: "9-2",
+          venue: "Cameron Indoor Stadium", spread: "DUKE -34.5", total: 147.5, mlAway: 7800, mlHome: null, provider: "DraftKings",
+          formAway: "W 70-59 vs USM · L 81-71 vs HOW · L 64-56 vs TNST · W 78-51 vs JVCU · W 81-80 OT vs NOLA",
+          formHome: "W 77-63 vs CONN · W 74-63 vs FLA · W 78-46 vs HARV · W 74-63 vs UGA · W 80-69 vs CAM",
+          injuries: [],
+          leaders: [
+            { cat: "Points", ap: "Isaiah Howard", av: "14.8", an: 14.8, hp: "Patrick Ngongba II", hv: "13.7", hn: 13.7 },
+            { cat: "Assists", ap: "Dwayne Pierce", av: "4.1", an: 4.1, hp: "Cayden Boozer", hv: "4.2", hn: 4.2 },
+            { cat: "Rebounds", ap: "Mekhi Fitts", av: "6.2", an: 6.2, hp: "Patrick Ngongba II", hv: "6.8", hn: 6.8 }
+          ]
+        }
+      };
+    </script>
+
+    <script>
+      "use strict";
+      /* ---------- grading (same rules as the desk) ---------- */
+      function isOver(sd) { return sd === "Over" || sd === "More"; }
+      function gradeProp(p) {
+        var factors = [], over = isOver(p.sd), score = 50, trendingDown = false;
+        var games = p.g || 0, hits = p.h || 0;
+        if (games > 0) {
+          var hitPct = hits / games;
+          score += (hitPct - 0.5) * 60;
+          factors.push((over ? "Cleared this line in " : "Stayed under this line in ") + hits + " of last " + games);
+        }
+        if (p.sa != null && p.ln > 0) {
+          var edge = over ? (p.sa - p.ln) / p.ln : (p.ln - p.sa) / p.ln;
+          score += Math.max(-18, Math.min(18, edge * 110));
+          factors.push("Season average " + p.sa + " vs line " + p.ln + (over ? "" : " (under side)"));
+        }
+        if (p.ln > 0) {
+          var dirEdge = function (avg) { return over ? (avg - p.ln) / p.ln : (p.ln - avg) / p.ln; };
+          if (p.a10 != null) { score += Math.max(-8, Math.min(8, dirEdge(p.a10) * 60)); factors.push("Last 10 average " + p.a10 + " vs line " + p.ln); }
+          if (p.a5 != null) { score += Math.max(-10, Math.min(10, dirEdge(p.a5) * 80)); factors.push("Last 5 average " + p.a5 + " vs line " + p.ln); }
+          if (p.a2 != null) {
+            var e2 = dirEdge(p.a2);
+            score += Math.max(-12, Math.min(12, e2 * 100));
+            factors.push("Last 2 average " + p.a2 + " vs line " + p.ln);
+            if (e2 < 0) { trendingDown = true; factors.push("Trending against this side — last 2 average " + p.a2 + " is on the wrong side of the " + p.ln + " line (−)"); }
+            else if (p.a5 != null && dirEdge(p.a5) > 0) { factors.push("Trending up — last 5 and last 2 both clear this line (+)"); }
+          }
+        }
+        if (p.hm === true) { score += 4; factors.push("Home game (+)"); }
+        else if (p.hm === false) { score -= 3; factors.push("Road / travel game (−)"); }
+        if (p.bb === true) { score -= 8; factors.push("Back-to-back (−)"); }
+        else if (p.rd != null) {
+          if (p.rd >= 2) { score += 4; factors.push(p.rd + " rest days (+)"); }
+          else if (p.rd === 0) { score -= 4; factors.push("No rest day (−)"); }
+          else { factors.push("1 rest day"); }
+        }
+        if (p.g7 != null) {
+          if (p.g7 >= 4) { score -= 4; factors.push(p.g7 + " games in the last 7 days — heavy stretch (−)"); }
+          else { factors.push(p.g7 + " games in the last 7 days"); }
+        }
+        var clamped = Math.max(5, Math.min(95, Math.round(score)));
+        return { score: clamped, confidence: clamped >= 62 ? "high" : clamped >= 45 ? "medium" : "low", factors: factors, trendingDown: trendingDown };
+      }
+
+      /* ---------- game-context helpers (the desk's verified matchup data) ---------- */
+      function formWL(summary) {
+        if (!summary) return null;
+        var parts = summary.split("·").map(function (s) { return s.trim(); }).filter(Boolean);
+        var w = 0, l = 0;
+        parts.forEach(function (s) { if (s.charAt(0) === "W") w++; else if (s.charAt(0) === "L") l++; });
+        return (w + l) > 0 ? { w: w, l: l } : null;
+      }
+      function recordWinPct(rec) {
+        if (!rec) return null;
+        var parts = String(rec).split("-").map(function (x) { return parseFloat(x); });
+        if (parts.some(isNaN) || parts.length < 2) return null;
+        var w = parts[0], l = parts[1], t = parts.length > 2 ? parts[2] : 0;
+        var tot = w + l + t;
+        return tot > 0 ? (w + 0.5 * t) / tot : null;
+      }
+      function ctxFor(p) { return GAMECTX[p.gl] || null; }
+      function oppCtx(p) {
+        var ctx = ctxFor(p);
+        if (!ctx) return null;
+        // The opponent is the away side when this player is home, and vice versa.
+        return p.hm
+          ? { form: ctx.formAway, rec: ctx.awayRec, name: p.o, teamName: ctx.awayTeam }
+          : { form: ctx.formHome, rec: ctx.homeRec, name: p.o, teamName: ctx.homeTeam };
+      }
+
+      /* ---------- analyst team (same seven desks, same rules as the main desk) ----------
+         Every desk returns a real verdict with a reason on every prop.
+         Matchup grades from the opponent's last-five form and season record
+         in GAMECTX; Injury & Availability grades from the same game's injury
+         report in GAMECTX plus the availability flag on the graded row. */
+      function analystTakes(p) {
+        var over = isOver(p.sd), takes = [];
+        // Stats
+        if (p.g != null && p.g > 0 && p.h != null) {
+          var pct = p.h / p.g;
+          takes.push({ role: "Stats", verdict: pct >= 0.6 ? "support" : pct <= 0.4 ? "oppose" : "mixed",
+            reason: "Cleared this side in " + p.h + " of last " + p.g + (p.sa != null ? "; season average " + p.sa + " vs line " + p.ln : "") + "." });
+        } else {
+          takes.push({ role: "Stats", verdict: "mixed",
+            reason: "No last-10 hit rate is recorded for this prop; the read rests on the averages — season " + (p.sa != null ? p.sa : "—") + " vs line " + p.ln + " — so no stats edge either way." });
+        }
+        // Trends
+        if (p.ln > 0 && (p.a10 != null || p.a5 != null || p.a2 != null)) {
+          var dir = function (avg) { return avg == null ? null : (over ? avg - p.ln : p.ln - avg); };
+          var ds = [dir(p.a10), dir(p.a5), dir(p.a2)].filter(function (d) { return d != null; });
+          var pos = ds.filter(function (d) { return d > 0; }).length;
+          takes.push({ role: "Trends", verdict: p.trendingDown ? "oppose" : pos >= 2 ? "support" : pos === 0 ? "oppose" : "mixed",
+            reason: p.trendingDown
+              ? "Last 2 average " + p.a2 + " is on the wrong side of " + p.ln + " — recent form is cooling."
+              : "Recent averages vs the line: L10 " + (p.a10 != null ? p.a10 : "—") + ", L5 " + (p.a5 != null ? p.a5 : "—") + ", L2 " + (p.a2 != null ? p.a2 : "—") + " — " + pos + " of " + ds.length + " on this side." });
+        } else {
+          takes.push({ role: "Trends", verdict: "mixed",
+            reason: "No last-10 / last-5 / last-2 averages are recorded for this prop, so there is no recent-form trend to read — no trend edge either way." });
+        }
+        // Matchup — opponent last-five form + season record from the game's context.
+        var oc = oppCtx(p);
+        if (oc && (formWL(oc.form) || oc.rec)) {
+          var fwl = formWL(oc.form);
+          var formTxt = fwl ? fwl.w + "–" + fwl.l + " over their last five" : null;
+          var recTxt = oc.rec ? oc.rec + " on the season" : null;
+          var facts = [formTxt, recTxt].filter(Boolean).join(", ");
+          var strength = null;
+          if (fwl) strength = fwl.w / (fwl.w + fwl.l);
+          var rp = recordWinPct(oc.rec);
+          if (strength != null && rp != null) strength = strength * 0.6 + rp * 0.4;
+          else if (strength == null) strength = rp;
+          if (strength == null) {
+            takes.push({ role: "Matchup", verdict: "mixed",
+              reason: "Opponent is " + oc.name + (facts ? " (" + facts + ")" : "") + " — the form on file is level, so no matchup edge either way." });
+          } else if (strength >= 0.6) {
+            takes.push({ role: "Matchup", verdict: over ? "oppose" : "support",
+              reason: "Opponent " + oc.name + " is in strong form — " + facts + ". A strong opponent suppresses counting stats, which " + (over ? "works against this over/more side" : "helps this under/less side") + "." });
+          } else if (strength <= 0.4) {
+            takes.push({ role: "Matchup", verdict: over ? "support" : "oppose",
+              reason: "Opponent " + oc.name + " is in poor form — " + facts + ". A struggling opponent " + (over ? "leaves more room for this over/more side" : "makes this under/less side harder to land") + "." });
+          } else {
+            takes.push({ role: "Matchup", verdict: "mixed",
+              reason: "Opponent " + oc.name + " — " + facts + ". That is mid-range form: no matchup edge either way on this game." });
+          }
+        } else {
+          takes.push({ role: "Matchup", verdict: "mixed",
+            reason: p.o
+              ? "Opponent is " + p.o + (p.hm === true ? ", and this is a home game" : p.hm === false ? ", and this is a road game" : "") + ". This game is not on the desk's ESPN feed, so no opponent form is on file for it — no matchup edge either way from the data on file; the Matchups section shows what the board carries for this game."
+              : "No opponent is recorded for this prop, so there is no matchup read to take — no edge either way." });
+        }
+        // Injury & Availability — the game's injury report plus the row's flag.
+        var ctx = ctxFor(p);
+        if (p.av) {
+          var a = p.av.toLowerCase();
+          takes.push({ role: "Injury & Availability", verdict: (a.indexOf("out") >= 0 || a.indexOf("questionable") >= 0 || a.indexOf("doubtful") >= 0) ? "oppose" : "mixed",
+            reason: "Availability flag on the graded board: " + p.av + ". Minutes and role can change — re-check the report before tip." });
+        } else if (ctx) {
+          var mine = null;
+          ctx.injuries.forEach(function (inj) { if (inj.player === p.p) mine = inj; });
+          if (mine) {
+            var s = mine.status.toLowerCase();
+            takes.push({ role: "Injury & Availability", verdict: (s.indexOf("out") >= 0 || s.indexOf("doubtful") >= 0) ? "oppose" : "mixed",
+              reason: "The injury report for this game lists " + p.p + " as " + mine.status + " — availability risk is real on this leg; re-check before tip." });
+          } else {
+            var oppTeamName = p.hm ? ctx.awayTeam : ctx.homeTeam;
+            var oppOut = ctx.injuries.filter(function (inj) { return inj.team === oppTeamName && inj.status === "Out"; });
+            if (oppOut.length >= 2) {
+              takes.push({ role: "Injury & Availability", verdict: "support",
+                reason: p.p + " is not on the injury report for this game, and " + p.o + " is short-handed — " + oppOut.length + " players listed Out (" + oppOut.slice(0, 3).map(function (i) { return i.player; }).join(", ") + (oppOut.length > 3 ? ", …" : "") + "). No injury concern on this leg." });
+            } else {
+              takes.push({ role: "Injury & Availability", verdict: "mixed",
+                reason: p.p + " is not on the injury report for this game and carries no availability flag on the graded board — healthy, so no injury edge either way." });
+            }
+          }
+        } else {
+          takes.push({ role: "Injury & Availability", verdict: "mixed",
+            reason: p.p + " carries no availability flag on the graded board, and this game is not on the desk's ESPN feed, so no injury report was returned for it — no injury concern on file, so no injury edge either way. Re-check the report before tip." });
+        }
+        // Rest & Travel
+        if (p.bb === true) { takes.push({ role: "Rest & Travel", verdict: "oppose", reason: "Second night of a back-to-back — fatigue risk is priced into the grade." }); }
+        else if (p.hm === true && (p.rd || 0) >= 2) { takes.push({ role: "Rest & Travel", verdict: "support", reason: "Home game with " + p.rd + " rest days" + (p.g7 != null ? "; " + p.g7 + " game(s) in the last 7 days" : "") + "." }); }
+        else if (p.hm === false) { takes.push({ role: "Rest & Travel", verdict: "mixed", reason: "Road / travel game" + (p.rd != null ? " with " + p.rd + " rest day(s)" : "") + (p.g7 != null ? "; " + p.g7 + " game(s) in the last 7 days" : "") + ". Travel is a small drag in the grade." }); }
+        else if (p.hm === true) { takes.push({ role: "Rest & Travel", verdict: "support", reason: "Home game" + (p.rd != null ? ", " + p.rd + " rest day(s)" : "") + (p.g7 != null ? "; " + p.g7 + " game(s) in the last 7 days" : "") + "." }); }
+        else { takes.push({ role: "Rest & Travel", verdict: "mixed", reason: "Home/road is recorded for this prop but no rest pattern stands out — no rest or travel edge either way." }); }
+        // Line Movement
+        if (p.mv != null && p.mv !== p.ln) {
+          var mvMoved = p.mv - p.ln, mvWith = over ? mvMoved > 0 : mvMoved < 0;
+          takes.push({ role: "Line Movement", verdict: "mixed",
+            reason: "Line moved " + p.ln + " → " + p.mv + " since this prop was graded. " + (mvWith
+              ? "The market moved with this side — agreement, but the bar is harder at " + p.mv + " and the value thinner there. The graded play stays the " + p.ln + " number this card is built on."
+              : "The market moved away from this side — the graded " + p.ln + " number is gone, and the current " + p.mv + " is a different bet than the one graded here.") });
+        } else if (p.ol != null && p.ol !== p.ln) {
+          var moved = p.ln - p.ol, withSide = over ? moved > 0 : moved < 0;
+          takes.push({ role: "Line Movement", verdict: "mixed",
+            reason: "Line moved " + p.ol + " → " + p.ln + " since first capture. " + (withSide ? "The market moved with this side — agreement, but the bar is harder and the value thinner now." : "The market moved away from this side — a better number than open, against the flow.") });
+        } else if (p.ol != null) {
+          takes.push({ role: "Line Movement", verdict: "mixed", reason: "Line is unchanged from its " + p.ol + " open." });
+        } else {
+          takes.push({ role: "Line Movement", verdict: "mixed",
+            reason: "No opening line was recorded when this board was checked Wed evening — " + p.ln + " is the first number on file, so there is no move to read yet. Any drift from here shows against this number at the next check." });
+        }
+        // Bookmaker
+        if (p.pr != null) {
+          var implied = p.pr > 0 ? 100 / (p.pr + 100) : Math.abs(p.pr) / (Math.abs(p.pr) + 100);
+          var est = (p.g != null && p.g > 0 && p.h != null) ? (p.h + 1) / (p.g + 2) : null;
+          takes.push({ role: "Bookmaker", verdict: est == null ? "mixed" : est > implied + 0.03 ? "support" : est < implied - 0.03 ? "oppose" : "mixed",
+            reason: est == null
+              ? "Book prices this leg at " + fmtOdds(p.pr) + " — a " + (implied * 100).toFixed(1) + "% implied chance. No hit-rate estimate to compare yet."
+              : "Book implies " + (implied * 100).toFixed(1) + "% at " + fmtOdds(p.pr) + "; the desk's hit-rate estimate is " + (est * 100).toFixed(1) + "% — " + (est > implied ? "the desk sees a small edge" : "the book's price is richer than the desk's estimate") + "." });
+        } else {
+          takes.push({ role: "Bookmaker", verdict: "mixed", reason: "Pick'em board (PrizePicks/Underdog style): no per-leg price is posted — the payout comes from the platform's fixed table, which pays below true odds. That gap is the house edge." });
+        }
+        return takes;
+      }
+
+      /* ---------- helpers ---------- */
+      function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+      function fmtOdds(n) { if (n == null) return "—"; return n > 0 ? "+" + n : "" + n; }
+      function americanToDecimal(price) { return price > 0 ? 1 + price / 100 : 1 + 100 / Math.abs(price); }
+      function decimalToAmerican(dec) {
+        if (dec <= 1) return "—";
+        if (dec >= 2) return "+" + Math.round((dec - 1) * 100);
+        return "" + Math.round(-100 / (dec - 1));
+      }
+      function impliedPct(price) { return price > 0 ? 100 / (price + 100) : Math.abs(price) / (Math.abs(price) + 100); }
+      function legProbability(p) {
+        if (p.g != null && p.g > 0 && p.h != null) return (p.h + 1) / (p.g + 2);
+        return p.score / 100;
+      }
+      function $(id) { return document.getElementById(id); }
+      function scrollToSel(sel) { var t = document.querySelector(sel); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+      PROPS.forEach(function (p) {
+        var g = gradeProp(p);
+        p.score = g.score; p.confidence = g.confidence; p.factors = g.factors; p.trendingDown = g.trendingDown;
+        p.analysts = analystTakes(p);
+      });
+      var RANKED = PROPS.slice().sort(function (a, b) { return b.score - a.score; });
+      function supportCount(p) { return p.analysts.filter(function (a) { return a.verdict === "support"; }).length; }
+      function opposeCount(p) { return p.analysts.filter(function (a) { return a.verdict === "oppose"; }).length; }
+
+      /* ---------- games derived from the board ---------- */
+      function gameList() {
+        var seen = {}, out = [];
+        PROPS.forEach(function (p) {
+          if (!seen[p.gl]) {
+            seen[p.gl] = true;
+            var m = p.gl.match(/^(.*) @ (.*) · Thu (.*)$/);
+            out.push({ label: p.gl, time: m ? m[3] : "", league: p.l,
+              awayTeam: p.hm ? p.o : p.t, homeTeam: p.hm ? p.t : p.o });
+          }
+        });
+        return out;
+      }
+      function gameStartMinutes(time) {
+        var m = time.match(/(\d+):(\d+)(am|pm)/i);
+        if (!m) return -1;
+        var h = parseInt(m[1], 10) % 12;
+        if (/pm/i.test(m[3])) h += 12;
+        return h * 60 + parseInt(m[2], 10);
+      }
+      function inLiveWindow(g) { var mins = gameStartMinutes(g.time); return mins >= 19 * 60 && mins <= 21 * 60; }
+
+      /* ---------- prop card ---------- */
+      function avgCell(label, avg, p) {
+        if (avg == null) return '<div><div class="lab">' + label + '</div><div class="val">—</div></div>';
+        var diff = isOver(p.sd) ? avg - p.ln : p.ln - avg;
+        var r = Math.round(diff * 10) / 10;
+        return '<div><div class="lab">' + label + '</div><div class="val">' + avg +
+          ' <span class="' + (diff >= 0 ? "pos" : "neg") + '">' + (r >= 0 ? "+" : "") + r + "</span></div></div>";
+      }
+      function propCard(p, rank) {
+        var sup = supportCount(p), opp = opposeCount(p);
+        var mix = p.analysts.filter(function (a) { return a.verdict === "mixed"; }).length;
+        var lis = p.analysts.map(function (a) {
+          var label = a.verdict === "support" ? "FOR" : a.verdict === "oppose" ? "AGAINST" : "MIXED";
+          return '<li><span class="verdict ' + a.verdict + '">' + label + "</span><strong style=\"color:var(--text)\">" + esc(a.role) + ":</strong> " + esc(a.reason) + "</li>";
+        }).join("");
+        return '<article class="prop">' +
+          '<div class="head"><div><div class="name">' + (rank != null ? '<span style="color:var(--dim)">' + rank + ". </span>" : "") +
+            esc(p.p) + " — " + esc(p.sd) + " " + p.ln + " " + esc(p.s) +
+            (p.pr != null ? ' <span style="color:var(--dim)">' + fmtOdds(p.pr) + "</span>" : "") + "</div>" +
+            '<div class="meta">' + esc(p.t) + (p.o ? " vs " + esc(p.o) : "") + " · " + esc(LEAGUE_LABEL[p.l] || p.l) + " · " + esc(p.bk) + (p.gl ? " · " + esc(p.gl) : "") + "</div></div>" +
+            '<div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">' +
+            (p.trendingDown ? '<span class="tag down">Form against this side</span>' : "") +
+            '<span class="pill ' + p.confidence + '">' + p.confidence + "</span></div></div>" +
+          (p.mv != null
+            ? '<div class="moveline"><b>Line movement:</b> graded at ' + esc(p.sd) + " " + p.ln + " " + esc(p.s) + " — " + esc(p.bk) + " has since moved this line to <b>" + p.mv + "</b>. The grade, averages and hit rate on this card are all against the graded " + p.ln + " line; " + p.mv + " is a different, harder number and is not the graded play.</div>"
+            : "") +
+          '<div class="avgs">' + avgCell("SEASON AVG", p.sa, p) + avgCell("LAST 10 AVG", p.a10, p) + avgCell("LAST 5 AVG", p.a5, p) + avgCell("LAST 2 AVG", p.a2, p) + "</div>" +
+          '<div class="ctx">' +
+            (p.g != null && p.h != null ? "<span>Hit rate: <b>" + p.h + "/" + p.g + "</b> " + ((p.sd === "Under" || p.sd === "Less") ? "under this line" : "over this line") + "</span>" : "") +
+            (p.hm === true ? "<span>Home</span>" : p.hm === false ? "<span>Road / travel</span>" : "") +
+            (p.bb ? '<span style="color:var(--bad)">Back-to-back</span>' : "") +
+            (p.rd != null && !p.bb ? "<span>" + p.rd + " rest day" + (p.rd === 1 ? "" : "s") + "</span>" : "") +
+            (p.g7 != null ? "<span>" + p.g7 + " games in last 7 days</span>" : "") +
+            (p.av ? '<span class="tag warn">Availability: ' + esc(p.av) + "</span>" : "") +
+          "</div>" +
+          (p.factors.length ? '<p class="why">Why this grade: ' + esc(p.factors.join(" · ")) + "</p>" : "") +
+          '<details class="analysts"><summary>Analyst desk — ' + sup + " support · " + opp + " oppose · " + mix + " mixed</summary><ul>" + lis + "</ul></details>" +
+          '<p class="why" style="margin-top:6px;">Checked Wed Dec 16, 2026, evening ET · Grade score ' + p.score + "/100</p>" +
+        "</article>";
+      }
+
+      /* ---------- landing: today at a glance ---------- */
+      (function () {
+        var games = gameList();
+        var live = games.filter(inLiveWindow);
+        $("glance-meta").innerHTML = "Slate for <strong>Thu Dec 17, 2026</strong> · " + games.length + " games · " + PROPS.length + " graded props · " + live.length + " in the 7–9pm ET window";
+        // Best Picks preview — top 5 distinct players by grade
+        var seen = {}, best = [];
+        RANKED.forEach(function (p) { if (!seen[p.p] && best.length < 5) { seen[p.p] = true; best.push(p); } });
+        $("glance-best").innerHTML = best.map(function (p, i) {
+          var cls = i === 2 ? " hx-md" : i >= 3 ? " hx-md hx-lg" : "";
+          return '<div class="grow' + cls + '"><span class="rk">' + (i + 1) + '.</span><span class="tx"><strong>' + esc(p.p) + "</strong> " + esc(p.sd) + " " + p.ln + ' <span class="d">' + esc(p.s) + '</span></span><span class="pill ' + p.confidence + '">' + p.confidence + '</span><span class="sc hx-md">' + p.score + "</span></div>";
+        }).join("");
+        // Slate by league — compact rows
+        var order = ["NBA", "NFL", "NHL", "NCAAM", "NCAAW"];
+        $("glance-slate").innerHTML = order.map(function (lg) {
+          var gs = games.filter(function (g) { return g.league === lg; }).length;
+          var ps = PROPS.filter(function (p) { return p.l === lg; }).length;
+          return '<button type="button" class="srow" data-go="#' + lg.toLowerCase() + '"><span>' + esc(lg === "NCAAM" ? "Men's CBB" : lg === "NCAAW" ? "Women's CBB" : lg) + '</span><span class="n">' + gs + " game" + (gs === 1 ? "" : "s") + " · " + ps + " props</span></button>";
+        }).join("");
+        // Live window — games starting 7:00–9:00pm ET
+        $("glance-live").innerHTML = live.length ? live.slice(0, 4).map(function (g, i) {
+          var ctx = GAMECTX[g.label];
+          var lineTxt = ctx ? " · " + ctx.spread + " · O/U " + ctx.total : "";
+          return '<button type="button" class="lrow' + (i >= 1 ? " hx-md" : "") + '" data-go="#matchups"><strong>' + esc(g.awayTeam) + " @ " + esc(g.homeTeam) + '</strong> <span class="d">Thu ' + esc(g.time) + lineTxt + "</span></button>";
+        }).join("") + (live.length > 4 ? '<div class="lrow hx-md" style="cursor:default;"><span class="d">+ ' + (live.length - 4) + " more in the window — every game on this slate starts between 7 and 9pm ET.</span></div>" : "")
+          : '<p class="muted-note" style="margin:4px 0 0;">No games start in the 7–9pm ET window on this slate.</p>';
+        // Analyst highlights — props with 3+ desks behind them
+        var plays = RANKED.map(function (p) { return { p: p, sup: supportCount(p), opp: opposeCount(p) }; })
+          .filter(function (x) { return x.sup >= 3; })
+          .sort(function (a, b) { return b.sup - a.sup || b.p.score - a.p.score; })
+          .slice(0, 3);
+        $("glance-analysts").innerHTML = plays.length ? plays.map(function (x, i) {
+          return '<div class="grow' + (i >= 2 ? " hx-md" : "") + '"><span class="tx"><strong>' + esc(x.p.p) + " " + esc(x.p.sd) + " " + x.p.ln + " " + esc(x.p.s) + '</strong> <span class="d">— ' + x.sup + " desks for, " + x.opp + " against · grade " + x.p.score + '/100</span></span></div>';
+        }).join("") : '<p class="muted-note" style="margin:4px 0 0;">No prop has three or more analyst desks behind it on this board.</p>';
+        // Top-confidence props — top 3 by grade
+        $("glance-top").innerHTML = RANKED.slice(0, 3).map(function (p, i) {
+          return '<div class="grow' + (i >= 2 ? " hx-md" : "") + '"><span class="tx"><strong>' + esc(p.p) + '</strong> <span class="d">' + esc(p.s) + " · season " + p.sa + " vs line " + p.ln + " · hit " + p.h + "/" + p.g + '</span></span><span class="sc">' + p.score + "/100</span></div>";
+        }).join("");
+        Array.prototype.forEach.call(document.querySelectorAll(".glance [data-go]"), function (el) {
+          el.addEventListener("click", function () { scrollToSel(el.getAttribute("data-go")); });
+        });
+      })();
+
+      /* ---------- landing: big board, desks, tape ---------- */
+      (function () {
+        $("bigboard").innerHTML = RANKED.slice(0, 6).map(function (p, i) {
+          return "<li><b>#" + (i + 1) + " " + esc(p.p) + "</b> " + esc(p.sd) + " " + p.ln + " " + esc(p.s) + " (" + esc(p.bk) + ") — grade " + p.score + "/100, " + p.h + "/" + p.g + " last 10</li>";
+        }).join("");
+        function deskLine(lg) {
+          var list = RANKED.filter(function (p) { return p.l === lg; });
+          if (!list.length) return { l1: "0 graded props", l2: "No props posted on any board checked" };
+          var b = list[0];
+          return { l1: list.length + " graded props", l2: "Top: " + b.p + " " + b.sd + " " + b.ln + " " + b.s + " · " + b.score + "/100" };
+        }
+        var games = gameList();
+        var desks = [
+          { label: "SCAN", n: games.length + " GAMES", l1: games.length + " games on the Thu slate", l2: "Matchups section has the head-to-heads", href: "#matchups", accent: false },
+          { label: "NBA", n: "", d: deskLine("NBA"), href: "#nba", accent: false },
+          { label: "NFL", n: "", d: deskLine("NFL"), href: "#nfl", accent: false },
+          { label: "NHL", n: "", d: deskLine("NHL"), href: "#nhl", accent: false },
+          { label: "CBB", n: "", d: deskLine("NCAAM"), href: "#ncaam", accent: false },
+          { label: "WCBB", n: "", d: deskLine("NCAAW"), href: "#ncaaw", accent: false },
+          { label: "VET", n: "32 PROPS", l1: "32 props vetted", l2: "Top grade " + RANKED[0].score + "/100 · " + RANKED[0].p, href: "#board", accent: true },
+          { label: "BUILDER", n: "3–20", l1: "3 · 4 · 5 · 6 · 7 · 8 · 9 · 20", l2: "Tap to build a pick set", href: "#builder", accent: true }
+        ];
+        $("desks").innerHTML = desks.map(function (d) {
+          var l1 = d.l1 || d.d.l1, l2 = d.l2 || d.d.l2;
+          return '<button type="button" class="desk' + (d.accent ? " accent" : "") + '" data-go="' + d.href + '">' +
+            '<span class="top"><span>' + d.label + '</span><span class="n">' + esc(d.n || "") + "</span></span>" +
+            '<span class="screen" style="display:block;">' + esc(l1) + "<br />" + esc(l2) + "</span></button>";
+        }).join("");
+        Array.prototype.forEach.call(document.querySelectorAll(".desk"), function (el) {
+          el.addEventListener("click", function () { scrollToSel(el.getAttribute("data-go")); });
+        });
+        var items = RANKED.map(function (p) {
+          return esc(p.p) + " " + esc(p.sd) + " " + p.ln + " " + esc(p.s) + " " + (p.pr != null ? fmtOdds(p.pr) : "pick'em") + " · " + p.score + "/100";
+        });
+        var row = items.concat(items).map(function (s) { return "<span>" + s + " ◆</span>"; }).join("");
+        $("tape").innerHTML = row;
+        $("nav-games").textContent = games.length;
+        $("nav-props").textContent = PROPS.length;
+      })();
+
+      /* ---------- matchups ---------- */
+      var TEAM_COLORS = ["#2563eb", "#dc2626", "#059669", "#7c3aed", "#ea580c", "#0891b2", "#be185d", "#4d7c0f", "#b45309", "#0f766e"];
+      function teamColor(seed) {
+        var h = 0; for (var i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+        return TEAM_COLORS[h % TEAM_COLORS.length];
+      }
+      function formChips(summary) {
+        if (!summary) return '<p class="muted-note" style="margin:0;">No recent-form data returned for this team on the desk\'s feed.</p>';
+        var parts = summary.split("·").map(function (s) { return s.trim(); }).filter(Boolean);
+        return '<div class="chips">' + parts.map(function (s) {
+          var m = s.match(/^([WL])\s*(.*)$/);
+          if (!m) return '<span class="fchip" style="background:var(--surface);">' + esc(s) + "</span>";
+          return '<span class="fchip ' + (m[1] === "W" ? "w" : "l") + '"><strong>' + m[1] + '</strong><span class="r">' + esc(m[2]) + "</span></span>";
+        }).join("") + "</div>";
+      }
+      (function () {
+        $("matchuplist").innerHTML = gameList().map(function (g) {
+          var ctx = GAMECTX[g.label] || null;
+          var legs = RANKED.filter(function (p) { return p.gl === g.label; });
+          var awayName = ctx ? ctx.awayTeam : g.awayTeam;
+          var homeName = ctx ? ctx.homeTeam : g.homeTeam;
+          var awayAbbr = ctx ? ctx.awayAbbr : g.awayTeam;
+          var homeAbbr = ctx ? ctx.homeAbbr : g.homeTeam;
+          var aColor = teamColor(awayName), hColor = teamColor(homeName);
+          var head =
+            '<div class="vs"><div class="teambox" style="background:' + aColor + '"><div class="abbr">' + esc(awayAbbr) + '</div><div class="tn">' + esc(awayName) + '</div><div class="tc">' + (ctx && ctx.awayRec ? "Record " + esc(ctx.awayRec) + " · " : "") + 'Away</div></div>' +
+            '<div class="vsmark"><span class="at">@</span><span class="tm">Thu ' + esc(g.time) + "</span></div>" +
+            '<div class="teambox" style="background:' + hColor + ';text-align:right;"><div class="abbr">' + esc(homeAbbr) + '</div><div class="tn">' + esc(homeName) + '</div><div class="tc">' + (ctx && ctx.homeRec ? "Record " + esc(ctx.homeRec) + " · " : "") + "Home</div></div></div>" +
+            '<p class="mu-sub">' + esc(LEAGUE_LABEL[g.league]) + (ctx && ctx.venue ? " · " + esc(ctx.venue) : "") + " · " + legs.length + " graded props</p>";
+          var lineTiles =
+            '<div class="linetiles">' +
+            '<div class="linetile"><div class="lab">Spread</div><div class="v">' + (ctx ? esc(ctx.spread) : "—") + "</div></div>" +
+            '<div class="linetile"><div class="lab">Total</div><div class="v">' + (ctx ? ctx.total : "—") + "</div></div>" +
+            '<div class="linetile"><div class="lab">Moneyline</div><div class="v" style="font-size:20px;">' + (ctx ? fmtOdds(ctx.mlAway) + " / " + fmtOdds(ctx.mlHome) : "—") + '</div><div class="s">' + esc(awayAbbr) + " / " + esc(homeAbbr) + "</div></div>" +
+            "</div>" +
+            (ctx ? '<p class="mu-sub">Line: ' + esc(ctx.provider) + " via ESPN — the main desk's feed</p>" : '<p class="mu-sub">This game is not on the desk\'s ESPN feed, so no game line was returned for it.</p>');
+          var form =
+            '<h4 class="mu-h">Last five — form strip</h4><div class="formgrid">' +
+            '<div class="formbox"><div class="ft">' + esc(awayName) + (ctx ? ' <span>' + esc(ctx.awayRec) + "</span>" : "") + "</div>" + formChips(ctx ? ctx.formAway : null) + "</div>" +
+            '<div class="formbox"><div class="ft">' + esc(homeName) + (ctx ? ' <span>' + esc(ctx.homeRec) + "</span>" : "") + "</div>" + formChips(ctx ? ctx.formHome : null) + "</div>" +
+            "</div>";
+          var leaders = "";
+          if (ctx && ctx.leaders.length) {
+            leaders = '<h4 class="mu-h">Leaders, side by side</h4><div class="leadrows">' + ctx.leaders.map(function (L) {
+              var max = Math.max(L.an, L.hn, 1);
+              return '<div class="leadrow"><div class="cat">' + esc(L.cat) + '</div><div class="cols">' +
+                '<div><div class="who"><span class="pl">' + esc(L.ap) + '</span><span class="vl">' + esc(L.av) + '</span></div><div class="bar"><i style="width:' + Math.max(4, Math.round((L.an / max) * 100)) + "%;background:" + aColor + '"></i></div></div>' +
+                '<div><div class="who rt"><span class="pl">' + esc(L.hp) + '</span><span class="vl">' + esc(L.hv) + '</span></div><div class="bar"><i class="rt" style="width:' + Math.max(4, Math.round((L.hn / max) * 100)) + "%;background:" + hColor + '"></i></div></div>' +
+                "</div></div>";
+            }).join("") + "</div>";
+          }
+          var injuries;
+          if (!ctx) {
+            injuries = '<h4 class="mu-h">Injuries</h4><p class="muted-note" style="margin:0;">This game is not on the desk\'s ESPN feed, so no injury report was returned for it.</p>';
+          } else if (!ctx.injuries.length) {
+            injuries = '<h4 class="mu-h">Injuries</h4><p class="muted-note" style="margin:0;">No injuries listed for this game on the desk\'s feed.</p>';
+          } else {
+            injuries = '<h4 class="mu-h">Injuries</h4><div class="injgrid">' + ctx.injuries.map(function (inj) {
+              var q = inj.status === "Questionable" || inj.status === "Day-To-Day";
+              return '<div class="inj"><span class="pl"><strong>' + esc(inj.player) + "</strong> <span>(" + esc(inj.team) + ')</span></span><span class="st' + (q ? " q" : "") + '">' + esc(inj.status) + "</span></div>";
+            }).join("") + "</div>";
+          }
+          var maxAvg = Math.max.apply(null, legs.map(function (p) { return p.sa || 0; }).concat([1]));
+          var bars = legs.slice(0, 4).map(function (p) {
+            var isAway = p.t === g.awayTeam;
+            var w = Math.max(6, Math.round((p.sa / maxAvg) * 100));
+            return '<div class="lr"><span class="who"><span class="side" style="color:' + teamColor(p.t) + '">' + (isAway ? "AWAY" : "HOME") + "</span>" +
+              esc(p.p) + " — " + esc(p.s) + " · season avg " + p.sa + " vs line " + p.ln + " · grade " + p.score + "/100</span>" +
+              '<div class="bar"><i style="width:' + w + "%;background:" + teamColor(p.t) + '"></i></div></div>';
+          }).join("");
+          var graded = '<h4 class="mu-h">Graded leaders on this board</h4><div class="leaderbar">' + bars + "</div>";
+          return '<article class="matchup">' + head + lineTiles + form + leaders + injuries + graded + "</article>";
+        }).join("");
+      })();
+
+      /* ---------- full board by league ---------- */
+      (function () {
+        var order = ["NBA", "NFL", "NHL", "NCAAM", "NCAAW"];
+        $("leagueboards").innerHTML = order.map(function (lg) {
+          var list = RANKED.filter(function (p) { return p.l === lg; });
+          var body = list.length
+            ? list.map(function (p, i) { return propCard(p, i + 1); }).join("")
+            : '<div class="card" style="color:var(--dim);font-size:14.5px;line-height:1.55;">No graded props for Thu Dec 17 — no women\'s college basketball player props were posted on FanDuel, PrizePicks or Underdog when the board was checked Wed Dec 16 evening ET. Nothing is invented to fill this section.</div>';
+          return '<div id="' + lg.toLowerCase() + '" style="margin-top:22px;"><h3 class="display" style="font-size:24px;text-transform:uppercase;margin:0 0 10px;">' +
+            esc(LEAGUE_LABEL[lg]) + ' <span style="color:var(--dim);font-size:16px;">· ' + list.length + " props</span></h3>" + body + "</div>";
+        }).join("");
+      })();
+
+      /* ---------- pick builder + book panel + analyst team ---------- */
+      var PICK_SIZES = [3, 4, 5, 6, 7, 8, 9, 20];
+      var currentSize = 5;
+      function buildLegs(size) {
+        var seen = {}, out = [];
+        for (var i = 0; i < RANKED.length && out.length < size; i++) {
+          var p = RANKED[i];
+          if (seen[p.p]) continue;
+          seen[p.p] = true; out.push(p);
+        }
+        return out;
+      }
+      function renderSet() {
+        var legs = buildLegs(currentSize);
+        $("setalert").innerHTML =
+          currentSize >= 20
+            ? '<div class="alert-bad">20-pick = lottery-style. The combined odds look huge because the real chance is tiny — read “How the book sees it” below before staking anything.</div>'
+            : currentSize >= 9
+              ? '<div class="alert-warn">9-pick sets are long shots even with strong legs — the joint chance below is the honest number.</div>'
+              : "";
+        $("setlegs").innerHTML = legs.map(function (p, i) { return propCard(p, i + 1); }).join("");
+
+        var dec = 1, joint = 1;
+        legs.forEach(function (p) { dec *= americanToDecimal(p.pr != null ? p.pr : -110); joint *= legProbability(p); });
+        var jointPct = joint * 100;
+        var allPriced = legs.every(function (p) { return p.pr != null; });
+        var overall = currentSize >= 20 ? "Lottery-style — treat it as entertainment, not a plan"
+          : currentSize >= 9 ? "Long-shot set"
+          : jointPct >= 25 ? "Solid for a parlay"
+          : jointPct >= 10 ? "Moderate — one or two legs will decide it"
+          : jointPct >= 3 ? "Long-shot — most sets like this miss"
+          : "Lottery-style — expect to lose the stake";
+        $("setsummary").innerHTML = '<div class="setsummary"><div class="grid4">' +
+          '<div><div class="lab">Combined odds</div>' + (allPriced
+            ? '<div class="big">' + decimalToAmerican(dec) + ' <span style="font-size:15px;opacity:.7">(' + dec.toFixed(2) + "x)</span></div>"
+            : '<div class="big" style="font-size:24px;">Fixed table <span style="display:block;font-size:13px;font-weight:400;opacity:.7">pick\'em legs post no price — see “How the book sees it”</span></div>') + "</div>" +
+          '<div><div class="lab">Real chance (joint)</div><div class="big">' + (jointPct < 0.1 ? jointPct.toFixed(2) : jointPct.toFixed(1)) + "%</div></div>" +
+          '<div><div class="lab">$20 returns</div><div class="big">' + (allPriced ? "$" + (20 * dec).toFixed(2) : "Per table") + "</div></div>" +
+          '<div><div class="lab">Overall confidence</div><div style="font-size:16px;font-weight:600;line-height:1.35;padding-top:4px;">' + overall + "</div></div>" +
+          '</div><p class="fine">Joint chance = each leg\'s last-10 hit rate multiplied together (legs treated as independent; smoothed for small samples, grade score used when a hit rate is missing). Confidence grades already include home/road, back-to-back, rest, recent-form trend and the analyst desks below for every leg.</p></div>';
+
+        renderBook(legs);
+        renderTeam(legs);
+        Array.prototype.forEach.call($("sizes").querySelectorAll("button"), function (b) {
+          b.setAttribute("aria-pressed", String(parseInt(b.getAttribute("data-size"), 10) === currentSize));
+        });
+      }
+      function renderBook(legs) {
+        var rows = legs.map(function (p) {
+          var est = legProbability(p), implied = p.pr != null ? impliedPct(p.pr) : null;
+          return { p: p, est: est, implied: implied };
+        });
+        var unpriced = legs.filter(function (p) { return p.pr == null; }).length;
+        var allPriced = unpriced === 0;
+        var dec = 1, joint = 1;
+        legs.forEach(function (p) { dec *= americanToDecimal(p.pr != null ? p.pr : -110); joint *= legProbability(p); });
+        var fairDec = joint > 0 ? 1 / joint : 0;
+        var expectedReturn = joint * dec;
+        var bookEdgePct = Math.max(0, (1 - expectedReturn) * 100);
+        // Vig (juice), labeled: two-sided juice per priced leg — both sides of
+        // the prop priced like the side shown — averaged across priced legs.
+        var legVigs = legs.filter(function (p) { return p.pr != null; })
+          .map(function (p) { return Math.max(0, (2 * impliedPct(p.pr) - 1) * 100); });
+        var avgVig = legVigs.length ? legVigs.reduce(function (a, b) { return a + b; }, 0) / legVigs.length : null;
+        var groups = {};
+        legs.forEach(function (p) { groups[p.gl] = (groups[p.gl] || 0) + 1; });
+        var shared = Object.keys(groups).filter(function (k) { return groups[k] > 1; });
+        var correlatedLegs = shared.reduce(function (acc, k) { return acc + groups[k]; }, 0);
+        var rowsHtml = rows.map(function (r) {
+          return '<div class="bookrow"><div class="nm">' + esc(r.p.p) + " " + esc(r.p.sd) + " " + r.p.ln + " " + esc(r.p.s) + " <span>(" + esc(r.p.bk) + ')</span></div>' +
+            '<div class="bookgrid"><div><div class="lab">Price</div><div class="v">' + (r.p.pr != null ? fmtOdds(r.p.pr) : "pick'em") + "</div></div>" +
+            '<div><div class="lab">Book implies</div><div class="v">' + (r.implied != null ? (r.implied * 100).toFixed(1) + "%" : "not posted") + "</div></div>" +
+            '<div><div class="lab">Desk estimates</div><div class="v">' + (r.est * 100).toFixed(1) + "%</div></div>" +
+            '<div><div class="lab">Gap</div><div class="v">' + (r.implied != null
+              ? '<span class="' + (r.est - r.implied >= 0 ? "pos" : "neg") + '">' + (r.est - r.implied >= 0 ? "+" : "") + ((r.est - r.implied) * 100).toFixed(1) + " pts</span>"
+              : '<span style="color:var(--dim)">fixed table</span>') + "</div></div></div></div>";
+        }).join("");
+        $("bookpanel").innerHTML = '<div class="card" style="margin-top:16px;"><h3 style="font-size:24px;">How the book sees it</h3>' +
+          '<p style="margin:0;color:var(--dim);font-size:14px;line-height:1.55;">The book is not guessing your picks — it prices every leg a little richer than its true chance, then multiplies. Here is this ' + legs.length + '-pick set from the bookmaker\'s side of the counter, computed from these actual legs.</p>' +
+          '<div class="vigbanner"><span class="lab">Vig (juice)</span>' +
+            '<span class="big">' + (avgVig != null ? avgVig.toFixed(1) + "%" : "In the fixed table") + "</span>" +
+            '<span class="exp">' + (avgVig != null
+              ? "Average per-leg vig across the " + legVigs.length + " priced leg" + (legVigs.length === 1 ? "" : "s") + " — both sides of a prop priced like the side shown (e.g. −110/−110 = 4.8% vig). That is the book's cut on every leg before the set's edge below."
+              : "No leg in this set posts a price, so there is no per-leg vig percentage — the cut is built into the platform's fixed payout table instead. Compare that table against the fair odds below.") + "</span></div>" +
+          rowsHtml +
+          '<div class="tiles">' +
+            '<div class="tile"><div class="lab">Payout offered</div>' + (allPriced
+              ? '<div class="big">' + decimalToAmerican(dec) + ' <span style="font-size:14px;color:var(--dim)">(' + dec.toFixed(2) + 'x)</span></div><p>$20 returns $' + (20 * dec).toFixed(2) + " if every leg hits.</p>"
+              : '<div class="big">Fixed table</div><p>' + unpriced + " of " + legs.length + ' legs are pick\'em entries (PrizePicks/Underdog style) with no posted American price — they pay from the platform\'s fixed payout table, which is not posted on this board, so no honest payout multiple can be computed here. It is never estimated.</p>') + "</div>" +
+            '<div class="tile"><div class="lab">True odds (desk estimate)</div><div class="big">' + (fairDec > 1 ? decimalToAmerican(fairDec) : "—") + ' <span style="font-size:14px;color:var(--dim)">(' + fairDec.toFixed(2) + 'x fair)</span></div><p>Joint chance ' + (joint * 100 < 0.1 ? (joint * 100).toFixed(2) : (joint * 100).toFixed(1)) + "% — a fair payout for this set would be " + fairDec.toFixed(2) + "x.</p></div>" +
+            '<div class="tile"><div class="lab">Book\'s edge on this set</div>' + (allPriced
+              ? '<div class="big">' + bookEdgePct.toFixed(1) + '%</div><p>On the desk\'s own estimates, $100 staked on sets like this returns about $' + (expectedReturn * 100).toFixed(0) + " long-term. That gap is the vig, compounded across " + legs.length + " legs.</p>"
+              : '<div class="big">In the table</div><p>For pick\'em sets the edge is not a posted price — it is built into the fixed payout table, which pays below the ' + fairDec.toFixed(2) + "x fair odds above. Compare the platform's payout for this set size against that fair number before staking.</p>") + "</div>" +
+            '<div class="tile"><div class="lab">Correlation</div><div class="big">' + (correlatedLegs > 0 ? correlatedLegs + " of " + legs.length + " legs" : "None") + "</div><p>" +
+              (shared.length ? "Legs sharing a game: " + shared.map(function (k) { return esc(k) + " (" + groups[k] + ")"; }).join("; ") + ". One game script can lift or sink those legs together, so the true joint chance is not a clean multiply."
+                : "No two legs share a game, so the legs are close to independent and the joint chance above is a fair read.") + "</p></div>" +
+          "</div>" +
+          '<p style="font-size:12.5px;color:var(--dim);line-height:1.6;margin:14px 0 0;">Why the payout is set where it is: the advertised number looks big because the joint chance shrinks with every leg — but the payout is set <em>below</em> the fair odds for that chance. Each priced leg already carries juice (a −113 leg implies 53.1% for a coin-flip market), pick\'em platforms pay from a fixed table that sits below true odds, and correlated legs let the book pay less than the independent math says. That difference, multiplied across the set, is how the book wins long-term even when it loses individual sets.</p></div>';
+      }
+      function renderTeam(legs) {
+        var roles = ["Stats", "Trends", "Matchup", "Injury & Availability", "Rest & Travel", "Line Movement", "Bookmaker"];
+        $("teampanel").innerHTML = '<h3 class="display" style="font-size:24px;text-transform:uppercase;margin:22px 0 0;">The analyst team on this set</h3>' +
+          '<p style="color:var(--dim);font-size:14px;margin:4px 0 0;">Seven desks read every pick, and every desk gives a verdict with a reason — open any pick\'s “Analyst desk” line to read them. This is the team\'s vote on the set above.</p>' +
+          '<div class="team">' + roles.map(function (role) {
+            var takes = legs.map(function (p) { return p.analysts.filter(function (a) { return a.role === role; })[0]; }).filter(Boolean);
+            var sup = takes.filter(function (a) { return a.verdict === "support"; }).length;
+            var opp = takes.filter(function (a) { return a.verdict === "oppose"; }).length;
+            var mix = takes.filter(function (a) { return a.verdict === "mixed"; }).length;
+            return '<div class="card"><div class="role">' + esc(role) + '</div><div class="vote"><span class="pos" style="font-weight:700;">' + sup + ' for</span> · <span class="neg" style="font-weight:700;">' + opp + ' against</span> · <span style="color:var(--dim);">' + mix + " mixed</span></div></div>";
+          }).join("") + "</div>";
+      }
+      (function () {
+        $("sizes").innerHTML = PICK_SIZES.map(function (n) {
+          return '<button type="button" data-size="' + n + '" aria-pressed="' + (n === currentSize) + '">' + n + "-pick" + (n === 20 ? " · lottery" : "") + "</button>";
+        }).join("");
+        Array.prototype.forEach.call($("sizes").querySelectorAll("button"), function (b) {
+          b.addEventListener("click", function () { currentSize = parseInt(b.getAttribute("data-size"), 10); renderSet(); });
+        });
+        renderSet();
+      })();
+    </script>
+  </body>
+</html>

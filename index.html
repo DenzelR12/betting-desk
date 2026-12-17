@@ -491,6 +491,10 @@
               <p>When a player is Out or on Injured Reserve, the <strong>Injury impact</strong> block under a game's injury report shows how his teammates with graded props have actually performed in games he missed vs games he played this season, in the format "without him: 24.8 in 9 games · with him: 19.2 in 21 · line 21.5". Books usually price the teammate off his normal (with-him) average, so when the without-him data says he does more, that gap is the edge. Splits only appear with at least 3 games on each side and a 10% swing, and the Injury &amp; Availability analyst votes them on the prop cards — support when the without-him average clears the prop's side of the line, against when it falls short, both cited when different absences pull opposite ways.</p>
             </div>
             <div class="card">
+              <h3>Trade impact</h3>
+              <p>The <strong>Trade Impact</strong> analyst — the desk's eighth — watches recent trades, because lines and roles lag them. For a player who was just dealt, it compares how effective he was on his <strong>last team</strong> with what he does for his <strong>current team</strong>: his old team's per-game line (points, rebounds, assists, minutes, games played) sits in the matchup card's <strong>Trade impact</strong> block, and the new-team line fills in only after he actually plays — until then the block says <strong>yet to debut</strong>, and the desk never projects what he might do. The sample size prints with every line: 23 games of Aaron Gordon is a real read; 7 games of Zeke Nnaji at 3.6 minutes a night is barely one. The analyst also votes on teammates a deal reshapes — when a starter is traded away and his replacements are not available yet, the minutes and usage he leaves behind land on somebody, and that somebody's props were priced for the old rotation.</p>
+            </div>
+            <div class="card">
               <h3>Averages &amp; hit rate</h3>
               <p><strong>Season avg</strong> is the player's average for the season. <strong>L10 / L5 / L2</strong> are his averages over his last 10, 5 and 2 games — recent form vs the whole season. <strong>Hit rate</strong> ("7 of last 10") counts how many of his last 10 games cleared the side shown. An average above the line plus a high hit rate is the desk's favorite shape.</p>
             </div>
@@ -511,8 +515,8 @@
               <p>Chips show each player's status: <strong>Out</strong> and <strong>Injured Reserve</strong> — he is not playing. <strong>Questionable</strong> and <strong>Day-To-Day</strong> (amber) — a game-time decision; a prop on a questionable player can die at warmups, so the desk grades it down. "No injuries listed" means the feed carried none for that game, not a promise everyone is healthy.</p>
             </div>
             <div class="card">
-              <h3>The seven analysts</h3>
-              <p>Every prop card is voted on by seven desks: <strong>Stats</strong> (averages vs line), <strong>Matchup</strong> (opponent and pace), <strong>Injury &amp; Availability</strong>, <strong>Rest &amp; Travel</strong> (back-to-backs, road trips), <strong>Line Movement</strong> (which way the market is pushing), <strong>Trends</strong> (recent form), and <strong>Bookmaker</strong> (price and value). A green chip means that desk <strong>supports</strong> the play, brick means it <strong>opposes</strong> — tap a card open and each vote gives its reason.</p>
+              <h3>The eight analysts</h3>
+              <p>Every prop card is voted on by eight desks: <strong>Stats</strong> (averages vs line), <strong>Matchup</strong> (opponent and pace), <strong>Injury &amp; Availability</strong>, <strong>Rest &amp; Travel</strong> (back-to-backs, road trips), <strong>Line Movement</strong> (which way the market is pushing), <strong>Trends</strong> (recent form), <strong>Bookmaker</strong> (price and value), and <strong>Trade Impact</strong> (recent trades and the rotation holes they leave — it votes only when a trade touches the player's team). A green chip means that desk <strong>supports</strong> the play, brick means it <strong>opposes</strong> — tap a card open and each vote gives its reason.</p>
             </div>
             <div class="card">
               <h3>How the book sees it</h3>
@@ -1625,6 +1629,50 @@
             }
       ]
 };
+      /* =====================================================================
+         Recent trades — players dealt in the last few days, with the
+         per-game line each actually posted for his OLD team this season
+         (2026-27 season lines from Basketball-Reference / ESPN data,
+         checked Thu Dec 17, 2026, games through Dec 16). newTeamLine
+         stays null until the player has actually played for his new
+         team — the desk never projects post-trade numbers. The Trade
+         Impact analyst (the 8th desk) reads this object: it votes on a
+         traded player's own props and on the TRADE_IMPACTS reads below.
+         Maintained by the daily history refresh, not the 30-min loop.
+      ===================================================================== */
+      var TRADES = [
+        { player: "Aaron Gordon", from: "Denver Nuggets", to: "LA Clippers", date: "Dec 16, 2026",
+          oldTeamLine: { g: 23, pts: 10.0, reb: 4.9, ast: 2.4, min: 28.2 }, newTeamLine: null,
+          note: "Scoring has fallen to 10.0 a game — down from 16.2 last season and his lowest mark since his second year in the league." },
+        { player: "Zeke Nnaji", from: "Denver Nuggets", to: "LA Clippers", date: "Dec 16, 2026",
+          oldTeamLine: { g: 7, pts: 2.1, reb: 0.4, ast: 0.1, min: 3.6 }, newTeamLine: null,
+          note: "Out of Denver's rotation — only 7 appearances at 3.6 minutes a game, so his exit barely moves Denver's rotation tonight." },
+        { player: "Rui Hachimura", from: "LA Clippers", to: "Denver Nuggets", date: "Dec 16, 2026",
+          oldTeamLine: { g: 22, pts: 14.0, reb: 6.3, ast: 1.6, min: 29.7 }, newTeamLine: null,
+          note: "Career year on the glass as a Clippers starter: 14.0 points, a career-high 6.3 rebounds and 41.7% from three in 22 starts." },
+        { player: "Derrick Jones Jr.", from: "LA Clippers", to: "Denver Nuggets", date: "Dec 16, 2026",
+          oldTeamLine: { g: 24, pts: 10.8, reb: 4.4, ast: 1.1, min: 27.8 }, newTeamLine: null,
+          note: "Efficient two-way wing: 10.8 points on 53.7% shooting (64.9% true shooting) in 27.8 minutes a night for the Clippers." },
+        { player: "Kris Dunn", from: "LA Clippers", to: "Denver Nuggets", date: "Dec 16, 2026",
+          oldTeamLine: { g: 25, pts: 6.1, reb: 3.8, ast: 3.7, min: 23.7 }, newTeamLine: null,
+          note: "Defense-first guard whose Clippers role was shrinking — 6.1 points a game, and just 2.8 points in 18.6 minutes over his last five." }
+      ];
+      /* Rotation reads for players the deals above reshape, keyed by the
+         affected player: the Trade Impact analyst's verdict on that
+         player's props while the trade is fresh. Written from the trade
+         facts and the game's own injury report; refreshed daily. */
+      var TRADE_IMPACTS = {
+        "Cam Johnson": { verdict: "oppose",
+          reason: "Aaron Gordon — Denver's starting power forward at 28.2 minutes a game — was traded to the Clippers last night (Dec 16), and the players coming back (Rui Hachimura, Derrick Jones Jr., Kris Dunn) are all listed Out for Denver on tonight's injury report. Gordon's frontcourt minutes land on Cam Johnson tonight, so his role grows — more minutes means more rebound chances, which works against this Less 3.5. The line was set with Gordon in the rotation." },
+        "Nikola Jokic": { verdict: "oppose",
+          reason: "Denver traded starting power forward Aaron Gordon (10.0 points, 28.2 minutes a game) to the Clippers last night, and none of the return — Hachimura, Jones Jr., Dunn — is available tonight (all listed Out for Denver). A thinner frontcourt puts more minutes and more of the scoring load on Jokic, which works against this Less 25.5 points. A modest headwind, not a rewrite of his 24.1 season average." },
+        "Jamal Murray": { verdict: "oppose",
+          reason: "With Aaron Gordon traded to the Clippers last night and the incoming trio (Hachimura, Jones Jr., Dunn) all listed Out for Denver tonight, Denver's shot creation concentrates even further on Murray. More usage works against this Less 24.5 points — and his season average is already 25.6." }
+      };
+      /* Game-specific trade context for matchup cards, keyed by game label. */
+      var TRADE_GAME_NOTES = {
+        "ATL @ DEN · Thu 9:00pm ET": "The deal (Dec 16): Denver sent Aaron Gordon and Zeke Nnaji to the LA Clippers for Rui Hachimura, Derrick Jones Jr. and Kris Dunn, plus an unprotected 2031 first-round pick (via Cleveland) and a 2032 second-round pick (via Sacramento). Tonight Gordon is gone from Denver's rotation and all three incoming players are listed Out for Denver on this game's injury report, so Denver is shorthanded up front — Gordon's 28.2 minutes a game fall to the Nuggets who remain, Cam Johnson first among them. None of the five has debuted for his new team, so there are no new-team numbers to grade from yet."
+      };
     </script>
 
     <script>
@@ -1698,7 +1746,7 @@
           : { form: ctx.formHome, rec: ctx.homeRec, name: p.o, teamName: ctx.homeTeam };
       }
 
-      /* ---------- analyst team (same seven desks, same rules as the main desk) ----------
+      /* ---------- analyst team (same eight desks, same rules as the main desk) ----------
          Every desk returns a real verdict with a reason on every prop.
          Matchup grades from the opponent's last-five form and season record
          in GAMECTX; Injury & Availability grades from the same game's injury
@@ -1868,6 +1916,22 @@
               : "Book implies " + (implied * 100).toFixed(1) + "% at " + fmtOdds(p.pr) + "; the desk's hit-rate estimate is " + (est * 100).toFixed(1) + "% — " + (est > implied ? "the desk sees a small edge" : "the book's price is richer than the desk's estimate") + "." });
         } else {
           takes.push({ role: "Bookmaker", verdict: "mixed", reason: "Pick'em board (PrizePicks/Underdog style): no per-leg price is posted — the payout comes from the platform's fixed table, which pays below true odds. That gap is the house edge." });
+        }
+        // Trade Impact — a fresh trade reshaping this player's team. The
+        // desk votes when the player was dealt himself (TRADES) or carries
+        // a rotation read (TRADE_IMPACTS); with no relevant trade it does
+        // not vote at all.
+        if (typeof TRADES !== "undefined") {
+          var myTr = null;
+          TRADES.forEach(function (tr) { if (tr.player === p.p) myTr = tr; });
+          if (myTr) {
+            var otl = myTr.oldTeamLine;
+            takes.push({ role: "Trade Impact", verdict: "mixed",
+              reason: "Traded " + myTr.date + ": " + myTr.from + " \u2192 " + myTr.to + ". His line for " + myTr.from + " this season: " + otl.pts + " points, " + otl.reb + " rebounds, " + otl.ast + " assists in " + otl.min + " minutes over " + otl.g + " games. He has yet to debut for " + myTr.to + ", so there are no new-team numbers to grade from — and the books are still pricing his old role. First games after a trade are the least predictable on the board." });
+          } else if (typeof TRADE_IMPACTS !== "undefined" && TRADE_IMPACTS[p.p]) {
+            var tim = TRADE_IMPACTS[p.p];
+            takes.push({ role: "Trade Impact", verdict: tim.verdict, reason: tim.reason });
+          }
         }
         return takes;
       }
@@ -2175,6 +2239,23 @@
             injuryImpact = '<h4 class="mu-h">Injury impact \u2014 with / without</h4><div class="histbox">' + wwLines.join("") +
               '<p class="muted-note" style="margin:6px 0 0;">From ESPN game logs this season: each graded teammate\'s average in games the out player missed vs games he played. Books usually price the teammate off his normal (with-him) average, so a real gap is the edge. Splits need at least 3 games on each side and a 10% swing to appear.</p></div>';
           }
+          var tradeImpact = "";
+          if (typeof TRADES !== "undefined") {
+            var dealEntries = TRADES.filter(function (tr) { return tr.from === g.awayTeam || tr.from === g.homeTeam || tr.to === g.awayTeam || tr.to === g.homeTeam; });
+            if (dealEntries.length) {
+              var tNote = (typeof TRADE_GAME_NOTES !== "undefined" && TRADE_GAME_NOTES[g.label]) || null;
+              var tLines = dealEntries.map(function (tr) {
+                var o = tr.oldTeamLine;
+                var nt = tr.newTeamLine
+                  ? "For " + esc(tr.to) + ": " + tr.newTeamLine.pts + " pts \u00b7 " + tr.newTeamLine.reb + " reb \u00b7 " + tr.newTeamLine.ast + " ast in " + tr.newTeamLine.min + " min over " + tr.newTeamLine.g + " games."
+                  : "Yet to debut for " + esc(tr.to) + ".";
+                return '<p class="histp"><strong>' + esc(tr.player) + "</strong> (" + esc(tr.from) + " \u2192 " + esc(tr.to) + ", " + esc(tr.date) + "): " + o.g + " games for " + esc(tr.from) + " \u2014 " + o.pts + " pts \u00b7 " + o.reb + " reb \u00b7 " + o.ast + " ast \u00b7 " + o.min + " min. " + nt + " " + esc(tr.note) + "</p>";
+              }).join("");
+              tradeImpact = '<h4 class="mu-h">Trade impact</h4><div class="histbox">' +
+                (tNote ? '<p class="histp">' + esc(tNote) + "</p>" : "") + tLines +
+                '<p class="muted-note" style="margin:6px 0 0;">Old-team lines are 2026-27 per-game averages from Basketball-Reference / ESPN season data, checked Thu Dec 17, 2026 (games through Dec 16). A new-team line appears only after a player actually plays for his new team — the desk never projects post-trade numbers.</p></div>';
+            }
+          }
           var maxAvg = Math.max.apply(null, legs.map(function (p) { return p.sa || 0; }).concat([1]));
           var bars = legs.slice(0, 4).map(function (p) {
             var isAway = p.t === g.awayTeam;
@@ -2186,7 +2267,7 @@
                 return '<div class="bar avgbar"><i style="width:' + aw + '%;background:var(--sky)"></i><span class="linetick" style="left:' + lw + '%"></span></div>'; })() + "</div>";
           }).join("");
           var graded = '<h4 class="mu-h">Graded leaders on this board</h4><p class="muted-note" style="margin:0 0 2px;">Team-color bar = grade /100 · blue bar = season average, white tick = the line</p><div class="leaderbar">' + bars + "</div>";
-          return '<article class="matchup">' + head + lineTiles + form + history + leaders + injuries + injuryImpact + graded + "</article>";
+          return '<article class="matchup">' + head + lineTiles + form + history + leaders + injuries + injuryImpact + tradeImpact + graded + "</article>";
         }).join("");
       })();
 
@@ -2303,9 +2384,9 @@
           '<p style="font-size:12.5px;color:var(--dim);line-height:1.6;margin:14px 0 0;">Why the payout is set where it is: the advertised number looks big because the joint chance shrinks with every leg — but the payout is set <em>below</em> the fair odds for that chance. Each priced leg already carries juice (a −113 leg implies 53.1% for a coin-flip market), pick\'em platforms pay from a fixed table that sits below true odds, and correlated legs let the book pay less than the independent math says. That difference, multiplied across the set, is how the book wins long-term even when it loses individual sets.</p></div>';
       }
       function renderTeam(legs) {
-        var roles = ["Stats", "Trends", "Matchup", "Injury & Availability", "Rest & Travel", "Line Movement", "Bookmaker"];
+        var roles = ["Stats", "Trends", "Matchup", "Injury & Availability", "Rest & Travel", "Line Movement", "Bookmaker", "Trade Impact"];
         $("teampanel").innerHTML = '<h3 class="display" style="font-size:24px;text-transform:uppercase;margin:22px 0 0;">The analyst team on this set</h3>' +
-          '<p style="color:var(--dim);font-size:14px;margin:4px 0 0;">Seven desks read every pick, and every desk gives a verdict with a reason — open any pick\'s “Analyst desk” line to read them. This is the team\'s vote on the set above.</p>' +
+          '<p style="color:var(--dim);font-size:14px;margin:4px 0 0;">Eight desks read every pick, and every desk gives a verdict with a reason — open any pick\'s “Analyst desk” line to read them. This is the team\'s vote on the set above.</p>' +
           '<div class="team">' + roles.map(function (role) {
             var takes = legs.map(function (p) { return p.analysts.filter(function (a) { return a.role === role; })[0]; }).filter(Boolean);
             var sup = takes.filter(function (a) { return a.verdict === "support"; }).length;

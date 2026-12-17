@@ -188,6 +188,11 @@
       .prop .meta { color: var(--dim); font-size: 13.5px; margin-top: 2px; line-height: 1.45; overflow-wrap: break-word; }
       .moveline { margin-top: 8px; font-size: 13px; line-height: 1.5; background: var(--surface2); border-radius: 8px; padding: 7px 10px; color: var(--text); }
       .moveline b { color: var(--sky); }
+      .books { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--border); font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--dim); }
+      .books .books-lab { font-family: "Barlow", system-ui, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+      .books .bk-ent b { color: var(--text); font-weight: 600; }
+      .books .bk-ent.graded b { color: var(--accent); }
+      .books .gtag { font-family: "Barlow", system-ui, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--on-accent); background: var(--accent); border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
       .avgs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: var(--surface2); border-radius: 8px; padding: 8px 10px; margin-top: 10px; }
       .avgs .lab { font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--dim); }
       .avgs .val { font-size: 14.5px; font-weight: 700; }
@@ -494,6 +499,10 @@
               <p>The <strong>line</strong> is the number to beat (29.5 receiving yards). <strong>Over</strong> means he finishes above it, <strong>Under</strong> below it. The <strong>price</strong> is the cost: −114 means risk $114 to win $100; +150 means $100 wins $150. A line with a tag like "33.5" struck through moved since the board was graded — the graded play is the number the card is built on.</p>
             </div>
             <div class="card">
+              <h3>Lines by book</h3>
+              <p>Every prop card carries a <strong>Lines by book</strong> strip: that same prop's line at each book the desk checked, FanDuel first. The book tagged <strong>graded</strong> is the one the card's grade, averages and hit rate are built on; the other books are shown only so you can shop the number — they never change the grade. If two books disagree on a line, both real numbers are shown. A dash (—) means that book had <strong>no verified line</strong> for that prop when the board was checked; the desk never copies another book's number into the gap. Matchup cards do the same for the game lines — spread, total and moneyline by book.</p>
+            </div>
+            <div class="card">
               <h3>Form strips (W / L chips)</h3>
               <p>Under each team in Matchups, the strip is its last five games in order: green <strong>W</strong> chips are wins, brick <strong>L</strong> chips are losses, with the scores. It shows who is hot and who is stumbling into the game — the same form the Matchup analyst grades from.</p>
             </div>
@@ -573,45 +582,47 @@
          checked, so NCAAW honestly carries 0 graded props.
          Fields: p player, t team, o opponent, l league, s stat, ln graded
          line, sd side, pr price (null = pick'em board, no posted price),
-         bk book, gl game label, av availability, ol opening line, mv line
+         bk book, bks per-book lines {fd,pp,dk,ud} each {ln,pr} (only books
+         with a verified line for that exact prop are present; absence =
+         no verified line, rendered as a dash), gl game label, av availability, ol opening line, mv line
          the book has since moved to, sa season avg, a10/a5/a2 last-10/5/2
          avgs, h hits, g games, hm home, rd rest days, bb back-to-back,
          g7 games in last 7 days.
       ===================================================================== */
       var GD = "2026-12-17";
       var PROPS = [
-        {p:"Justin Herbert",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Pass+Rush Yards",ln:248.5,sd:"Less",pr:null,bk:"PrizePicks",gl:"SF @ LAC · Thu 8:15pm ET",sa:221.3,a10:222.4,a5:215,a2:266,h:8,g:10,hm:true,rd:3,bb:false,g7:1},
-        {p:"Omarion Hampton",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:8.5,sd:"Less",pr:null,bk:"PrizePicks",gl:"SF @ LAC · Thu 8:15pm ET",sa:7.2,a10:7.2,a5:6,a2:3.5,h:8,g:10,hm:true,rd:3,bb:false,g7:1},
-        {p:"George Kittle",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:53.5,sd:"Over",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",mv:55.5,sa:55.7,a10:55,a5:48.2,a2:39,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
-        {p:"Brock Purdy",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Pass Attempts",ln:30,sd:"Less",pr:null,bk:"PrizePicks",gl:"SF @ LAC · Thu 8:15pm ET",sa:29.3,a10:29.6,a5:28.2,a2:31,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
-        {p:"Keenan Allen",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:29.5,sd:"Over",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",mv:35.5,sa:45.5,a10:49.1,a5:48,a2:64,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
-        {p:"Mike Evans",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:55.5,sd:"Under",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",mv:53.5,av:"Questionable — Achilles",sa:64,a10:64,a5:62.8,a2:36,h:6,g:10,hm:false,rd:3,bb:false,g7:1},
-        {p:"Ladd McConkey",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:63.5,sd:"Under",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",mv:64.5,sa:53.3,a10:53.3,a5:66.6,a2:86,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
-        {p:"Quentin Johnston",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:42.5,sd:"Under",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",mv:39.5,sa:37.7,a10:42.8,a5:38.4,a2:77.5,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
-        {p:"Keaton Mitchell",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Rushing Yards",ln:6.5,sd:"Under",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",sa:15.4,a10:15.2,a5:8,a2:1.5,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
-        {p:"Christian McCaffrey",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receptions",ln:4,sd:"Less",pr:null,bk:"PrizePicks",gl:"SF @ LAC · Thu 8:15pm ET",sa:4.2,a10:4.2,a5:3.8,a2:4,h:5,g:10,hm:false,rd:3,bb:false,g7:1},
-        {p:"Charlie Kolar",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:9.5,sd:"Less",pr:null,bk:"PrizePicks",gl:"SF @ LAC · Thu 8:15pm ET",sa:15.2,a10:16.7,a5:7.6,a2:7,h:4,g:10,hm:true,rd:3,bb:false,g7:1},
-        {p:"Nickeil Alexander-Walker",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points",ln:21.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:20.3,a10:18.9,a5:17.8,a2:19.5,h:8,g:10,hm:false,rd:2,bb:false,g7:2},
-        {p:"Aaron Wiggins",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points+Rebounds+Assists",ln:22.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:19.8,a10:19.6,a5:21.6,a2:20.5,h:8,g:10,hm:false,rd:2,bb:false,g7:2},
-        {p:"Kingston Flemings",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points+Rebounds+Assists",ln:22.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:15.8,a10:16.2,a5:22,a2:31.5,h:8,g:10,hm:false,rd:2,bb:false,g7:2},
-        {p:"Onyeka Okongwu",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Rebounds+Assists",ln:11.5,sd:"Less",pr:null,bk:"PrizePicks",gl:"ATL @ DEN · Thu 9:00pm ET",sa:10.5,a10:10.2,a5:9.4,a2:7.5,h:7,g:10,hm:false,rd:2,bb:false,g7:2},
-        {p:"Nikola Jokic",t:"Denver Nuggets",o:"Atlanta Hawks",l:"NBA",s:"Points",ln:25.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:24.1,a10:23.9,a5:23,a2:24.5,h:7,g:10,hm:true,rd:1,bb:false,g7:3},
-        {p:"Dyson Daniels",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Rebounds",ln:8.5,sd:"More",pr:null,bk:"PrizePicks",gl:"ATL @ DEN · Thu 9:00pm ET",sa:8.2,a10:9.2,a5:9.2,a2:9.5,h:6,g:10,hm:false,rd:2,bb:false,g7:2},
-        {p:"Cam Johnson",t:"Denver Nuggets",o:"Atlanta Hawks",l:"NBA",s:"Rebounds",ln:3.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:3.3,a10:3,a5:3,a2:4,h:7,g:10,hm:true,rd:1,bb:false,g7:3},
-        {p:"Jamal Murray",t:"Denver Nuggets",o:"Atlanta Hawks",l:"NBA",s:"Points",ln:24.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:25.6,a10:25.5,a5:24.4,a2:25.5,h:6,g:10,hm:true,rd:1,bb:false,g7:3},
-        {p:"Luguentz Dort",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points",ln:11.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:9.6,a10:9.9,a5:9.6,a2:4,h:6,g:10,hm:false,rd:2,bb:false,g7:1},
-        {p:"Artemi Panarin",t:"Los Angeles Kings",o:"Pittsburgh Penguins",l:"NHL",s:"Assists",ln:0.5,sd:"More",pr:null,bk:"PrizePicks",gl:"LA @ PIT · Thu 7:00pm ET",sa:0.74,a10:0.9,a5:0.8,a2:0.5,h:8,g:10,hm:false,rd:1,bb:false,g7:3},
-        {p:"Moritz Seider",t:"Detroit Red Wings",o:"Washington Capitals",l:"NHL",s:"Shots",ln:1.5,sd:"Over",pr:-144,bk:"FanDuel",gl:"DET @ WSH · Thu 7:00pm ET",sa:2.12,a10:2.9,a5:3.6,a2:3.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
-        {p:"Jason Robertson",t:"Dallas Stars",o:"Edmonton Oilers",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:-135,bk:"FanDuel",gl:"DAL @ EDM · Thu 8:00pm ET",sa:3.38,a10:3.6,a5:3.8,a2:4.5,h:7,g:10,hm:false,rd:1,bb:false,g7:2},
-        {p:"Andrei Svechnikov",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Shots",ln:2.5,sd:"Under",pr:-130,bk:"FanDuel",gl:"CAR @ UTA · Thu 9:00pm ET",sa:2.81,a10:2.4,a5:3.2,a2:1.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
-        {p:"Seth Jarvis",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:144,bk:"FanDuel",gl:"CAR @ UTA · Thu 9:00pm ET",sa:2.5,a10:3.4,a5:3.2,a2:2.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
-        {p:"Connor McDavid",t:"Edmonton Oilers",o:"Dallas Stars",l:"NHL",s:"Points",ln:1.5,sd:"Less",pr:null,bk:"PrizePicks",gl:"DAL @ EDM · Thu 8:00pm ET",sa:2.08,a10:1.7,a5:1.6,a2:1,h:6,g:10,hm:true,rd:2,bb:false,g7:3},
-        {p:"Sebastian Aho",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Assists",ln:0.5,sd:"More",pr:null,bk:"PrizePicks",gl:"CAR @ UTA · Thu 9:00pm ET",sa:0.82,a10:0.8,a5:1.2,a2:0.5,h:6,g:10,hm:false,rd:1,bb:false,g7:3},
-        {p:"Joaquim Boumtje Boumtje",t:"Duke",o:"Grambling",l:"NCAAM",s:"Rebounds",ln:7.5,sd:"Under",pr:-132,bk:"FanDuel",gl:"Grambling @ Duke · Thu 8:00pm ET",sa:5.9,a10:5.8,a5:5.6,a2:8.5,h:8,g:10,hm:true,rd:1,bb:false,g7:1},
-        {p:"Tate Sage",t:"Iowa",o:"Bethune-Cookman",l:"NCAAM",s:"Points",ln:11.5,sd:"Less",pr:null,bk:"PrizePicks",gl:"Bethune-Cookman @ Iowa · Thu 9:00pm ET",sa:9.2,a10:9.2,a5:10,a2:9,h:8,g:10,hm:true,rd:3,bb:false,g7:2},
-        {p:"Dame Sarr",t:"Duke",o:"Grambling",l:"NCAAM",s:"Points",ln:10.5,sd:"Under",pr:-114,bk:"FanDuel",gl:"Grambling @ Duke · Thu 8:00pm ET",sa:9.9,a10:9.3,a5:9,a2:9,h:6,g:10,hm:true,rd:1,bb:false,g7:1},
-        {p:"John Blackwell",t:"Duke",o:"Grambling",l:"NCAAM",s:"Points",ln:13.5,sd:"Under",pr:-118,bk:"FanDuel",gl:"Grambling @ Duke · Thu 8:00pm ET",sa:11.9,a10:12.8,a5:15,a2:17,h:6,g:10,hm:true,rd:1,bb:false,g7:1},
-        {p:"Isaia Howard",t:"Iowa",o:"Bethune-Cookman",l:"NCAAM",s:"Rebounds+Assists",ln:6.5,sd:"More",pr:null,bk:"PrizePicks",gl:"Bethune-Cookman @ Iowa · Thu 9:00pm ET",sa:7.7,a10:8.2,a5:6.4,a2:7.5,h:6,g:10,hm:true,rd:3,bb:false,g7:2}
+        {p:"Justin Herbert",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Pass+Rush Yards",ln:248.5,sd:"Less",pr:null,bk:"PrizePicks",bks:{pp:{ln:248.5}},gl:"SF @ LAC · Thu 8:15pm ET",sa:221.3,a10:222.4,a5:215,a2:266,h:8,g:10,hm:true,rd:3,bb:false,g7:1},
+        {p:"Omarion Hampton",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:8.5,sd:"Less",pr:null,bk:"PrizePicks",bks:{pp:{ln:8.5}},gl:"SF @ LAC · Thu 8:15pm ET",sa:7.2,a10:7.2,a5:6,a2:3.5,h:8,g:10,hm:true,rd:3,bb:false,g7:1},
+        {p:"George Kittle",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:53.5,sd:"Over",pr:-113,bk:"FanDuel",bks:{fd:{ln:53.5,pr:-113}},gl:"SF @ LAC · Thu 8:15pm ET",mv:55.5,sa:55.7,a10:55,a5:48.2,a2:39,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
+        {p:"Brock Purdy",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Pass Attempts",ln:30,sd:"Less",pr:null,bk:"PrizePicks",bks:{pp:{ln:30}},gl:"SF @ LAC · Thu 8:15pm ET",sa:29.3,a10:29.6,a5:28.2,a2:31,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
+        {p:"Keenan Allen",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:29.5,sd:"Over",pr:-113,bk:"FanDuel",bks:{fd:{ln:29.5,pr:-113}},gl:"SF @ LAC · Thu 8:15pm ET",mv:35.5,sa:45.5,a10:49.1,a5:48,a2:64,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
+        {p:"Mike Evans",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:55.5,sd:"Under",pr:-113,bk:"FanDuel",bks:{fd:{ln:55.5,pr:-113}},gl:"SF @ LAC · Thu 8:15pm ET",mv:53.5,av:"Questionable — Achilles",sa:64,a10:64,a5:62.8,a2:36,h:6,g:10,hm:false,rd:3,bb:false,g7:1},
+        {p:"Ladd McConkey",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:63.5,sd:"Under",pr:-113,bk:"FanDuel",bks:{fd:{ln:63.5,pr:-113}},gl:"SF @ LAC · Thu 8:15pm ET",mv:64.5,sa:53.3,a10:53.3,a5:66.6,a2:86,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
+        {p:"Quentin Johnston",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:42.5,sd:"Under",pr:-113,bk:"FanDuel",bks:{fd:{ln:42.5,pr:-113}},gl:"SF @ LAC · Thu 8:15pm ET",mv:39.5,sa:37.7,a10:42.8,a5:38.4,a2:77.5,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
+        {p:"Keaton Mitchell",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Rushing Yards",ln:6.5,sd:"Under",pr:-113,bk:"FanDuel",bks:{fd:{ln:6.5,pr:-113}},gl:"SF @ LAC · Thu 8:15pm ET",sa:15.4,a10:15.2,a5:8,a2:1.5,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
+        {p:"Christian McCaffrey",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receptions",ln:4,sd:"Less",pr:null,bk:"PrizePicks",bks:{pp:{ln:4}},gl:"SF @ LAC · Thu 8:15pm ET",sa:4.2,a10:4.2,a5:3.8,a2:4,h:5,g:10,hm:false,rd:3,bb:false,g7:1},
+        {p:"Charlie Kolar",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:9.5,sd:"Less",pr:null,bk:"PrizePicks",bks:{pp:{ln:9.5}},gl:"SF @ LAC · Thu 8:15pm ET",sa:15.2,a10:16.7,a5:7.6,a2:7,h:4,g:10,hm:true,rd:3,bb:false,g7:1},
+        {p:"Nickeil Alexander-Walker",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points",ln:21.5,sd:"Less",pr:null,bk:"Underdog",bks:{ud:{ln:21.5}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:20.3,a10:18.9,a5:17.8,a2:19.5,h:8,g:10,hm:false,rd:2,bb:false,g7:2},
+        {p:"Aaron Wiggins",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points+Rebounds+Assists",ln:22.5,sd:"Less",pr:null,bk:"Underdog",bks:{ud:{ln:22.5}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:19.8,a10:19.6,a5:21.6,a2:20.5,h:8,g:10,hm:false,rd:2,bb:false,g7:2},
+        {p:"Kingston Flemings",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points+Rebounds+Assists",ln:22.5,sd:"Less",pr:null,bk:"Underdog",bks:{ud:{ln:22.5}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:15.8,a10:16.2,a5:22,a2:31.5,h:8,g:10,hm:false,rd:2,bb:false,g7:2},
+        {p:"Onyeka Okongwu",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Rebounds+Assists",ln:11.5,sd:"Less",pr:null,bk:"PrizePicks",bks:{pp:{ln:11.5}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:10.5,a10:10.2,a5:9.4,a2:7.5,h:7,g:10,hm:false,rd:2,bb:false,g7:2},
+        {p:"Nikola Jokic",t:"Denver Nuggets",o:"Atlanta Hawks",l:"NBA",s:"Points",ln:25.5,sd:"Less",pr:null,bk:"Underdog",bks:{ud:{ln:25.5},pp:{ln:25.5}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:24.1,a10:23.9,a5:23,a2:24.5,h:7,g:10,hm:true,rd:1,bb:false,g7:3},
+        {p:"Dyson Daniels",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Rebounds",ln:8.5,sd:"More",pr:null,bk:"PrizePicks",bks:{pp:{ln:8.5}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:8.2,a10:9.2,a5:9.2,a2:9.5,h:6,g:10,hm:false,rd:2,bb:false,g7:2},
+        {p:"Cam Johnson",t:"Denver Nuggets",o:"Atlanta Hawks",l:"NBA",s:"Rebounds",ln:3.5,sd:"Less",pr:null,bk:"Underdog",bks:{ud:{ln:3.5}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:3.3,a10:3,a5:3,a2:4,h:7,g:10,hm:true,rd:1,bb:false,g7:3},
+        {p:"Jamal Murray",t:"Denver Nuggets",o:"Atlanta Hawks",l:"NBA",s:"Points",ln:24.5,sd:"Less",pr:null,bk:"Underdog",bks:{ud:{ln:24.5},pp:{ln:24.5}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:25.6,a10:25.5,a5:24.4,a2:25.5,h:6,g:10,hm:true,rd:1,bb:false,g7:3},
+        {p:"Luguentz Dort",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points",ln:11.5,sd:"Less",pr:null,bk:"Underdog",bks:{ud:{ln:11.5}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:9.6,a10:9.9,a5:9.6,a2:4,h:6,g:10,hm:false,rd:2,bb:false,g7:1},
+        {p:"Artemi Panarin",t:"Los Angeles Kings",o:"Pittsburgh Penguins",l:"NHL",s:"Assists",ln:0.5,sd:"More",pr:null,bk:"PrizePicks",bks:{pp:{ln:0.5}},gl:"LA @ PIT · Thu 7:00pm ET",sa:0.74,a10:0.9,a5:0.8,a2:0.5,h:8,g:10,hm:false,rd:1,bb:false,g7:3},
+        {p:"Moritz Seider",t:"Detroit Red Wings",o:"Washington Capitals",l:"NHL",s:"Shots",ln:1.5,sd:"Over",pr:-144,bk:"FanDuel",bks:{fd:{ln:1.5,pr:-144}},gl:"DET @ WSH · Thu 7:00pm ET",sa:2.12,a10:2.9,a5:3.6,a2:3.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
+        {p:"Jason Robertson",t:"Dallas Stars",o:"Edmonton Oilers",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:-135,bk:"FanDuel",bks:{fd:{ln:2.5,pr:-135}},gl:"DAL @ EDM · Thu 8:00pm ET",sa:3.38,a10:3.6,a5:3.8,a2:4.5,h:7,g:10,hm:false,rd:1,bb:false,g7:2},
+        {p:"Andrei Svechnikov",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Shots",ln:2.5,sd:"Under",pr:-130,bk:"FanDuel",bks:{fd:{ln:2.5,pr:-130}},gl:"CAR @ UTA · Thu 9:00pm ET",sa:2.81,a10:2.4,a5:3.2,a2:1.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
+        {p:"Seth Jarvis",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:144,bk:"FanDuel",bks:{fd:{ln:2.5,pr:144}},gl:"CAR @ UTA · Thu 9:00pm ET",sa:2.5,a10:3.4,a5:3.2,a2:2.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
+        {p:"Connor McDavid",t:"Edmonton Oilers",o:"Dallas Stars",l:"NHL",s:"Points",ln:1.5,sd:"Less",pr:null,bk:"PrizePicks",bks:{pp:{ln:1.5}},gl:"DAL @ EDM · Thu 8:00pm ET",sa:2.08,a10:1.7,a5:1.6,a2:1,h:6,g:10,hm:true,rd:2,bb:false,g7:3},
+        {p:"Sebastian Aho",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Assists",ln:0.5,sd:"More",pr:null,bk:"PrizePicks",bks:{pp:{ln:0.5}},gl:"CAR @ UTA · Thu 9:00pm ET",sa:0.82,a10:0.8,a5:1.2,a2:0.5,h:6,g:10,hm:false,rd:1,bb:false,g7:3},
+        {p:"Joaquim Boumtje Boumtje",t:"Duke",o:"Grambling",l:"NCAAM",s:"Rebounds",ln:7.5,sd:"Under",pr:-132,bk:"FanDuel",bks:{fd:{ln:7.5,pr:-132}},gl:"Grambling @ Duke · Thu 8:00pm ET",sa:5.9,a10:5.8,a5:5.6,a2:8.5,h:8,g:10,hm:true,rd:1,bb:false,g7:1},
+        {p:"Tate Sage",t:"Iowa",o:"Bethune-Cookman",l:"NCAAM",s:"Points",ln:11.5,sd:"Less",pr:null,bk:"PrizePicks",bks:{pp:{ln:11.5}},gl:"Bethune-Cookman @ Iowa · Thu 9:00pm ET",sa:9.2,a10:9.2,a5:10,a2:9,h:8,g:10,hm:true,rd:3,bb:false,g7:2},
+        {p:"Dame Sarr",t:"Duke",o:"Grambling",l:"NCAAM",s:"Points",ln:10.5,sd:"Under",pr:-114,bk:"FanDuel",bks:{fd:{ln:10.5,pr:-114}},gl:"Grambling @ Duke · Thu 8:00pm ET",sa:9.9,a10:9.3,a5:9,a2:9,h:6,g:10,hm:true,rd:1,bb:false,g7:1},
+        {p:"John Blackwell",t:"Duke",o:"Grambling",l:"NCAAM",s:"Points",ln:13.5,sd:"Under",pr:-118,bk:"FanDuel",bks:{fd:{ln:13.5,pr:-118}},gl:"Grambling @ Duke · Thu 8:00pm ET",sa:11.9,a10:12.8,a5:15,a2:17,h:6,g:10,hm:true,rd:1,bb:false,g7:1},
+        {p:"Isaia Howard",t:"Iowa",o:"Bethune-Cookman",l:"NCAAM",s:"Rebounds+Assists",ln:6.5,sd:"More",pr:null,bk:"PrizePicks",bks:{pp:{ln:6.5}},gl:"Bethune-Cookman @ Iowa · Thu 9:00pm ET",sa:7.7,a10:8.2,a5:6.4,a2:7.5,h:6,g:10,hm:true,rd:3,bb:false,g7:2}
       ];
       var LEAGUE_LABEL = { NBA: "NBA", NFL: "NFL", NHL: "NHL", NCAAM: "Men's College Basketball", NCAAW: "Women's College Basketball" };
 
@@ -629,7 +640,7 @@
         "SF @ LAC · Thu 8:15pm ET": {
           awayTeam: "San Francisco 49ers", homeTeam: "Los Angeles Chargers",
           awayAbbr: "SF", homeAbbr: "LAC", awayRec: "12-1", homeRec: "2-11",
-          venue: "SoFi Stadium", spread: "SF -10", total: 50.5, mlAway: -562, mlHome: 423, provider: "DraftKings",
+          venue: "SoFi Stadium", spread: "SF -10", total: 50.5, mlAway: -562, mlHome: 423, provider: "DraftKings", books:{dk:{spread:"SF -10",total:50.5,mlAway:-562,mlHome:423}},
           formAway: "W 46-40 vs DAL · W 35-10 vs MIN · W 20-17 vs SEA · W 33-23 vs NYG · W 27-12 vs LAR",
           formHome: "W 23-20 vs BAL · L 27-24 vs NYJ · L 35-10 vs NE · L 20-12 vs TB · W 41-18 vs LV",
           injuries: [
@@ -655,7 +666,7 @@
         "ATL @ DEN · Thu 9:00pm ET": {
           awayTeam: "Atlanta Hawks", homeTeam: "Denver Nuggets",
           awayAbbr: "ATL", homeAbbr: "DEN", awayRec: "15-10", homeRec: "14-10",
-          venue: "Ball Arena", spread: "DEN -4.5", total: 234.5, mlAway: 149, mlHome: -178, provider: "DraftKings",
+          venue: "Ball Arena", spread: "DEN -4.5", total: 234.5, mlAway: 149, mlHome: -178, provider: "DraftKings", books:{dk:{spread:"DEN -4.5",total:234.5,mlAway:149,mlHome:-178}},
           formAway: "L 127-119 vs IND · W 107-98 vs PHI · L 111-97 vs BOS · W 121-114 vs POR · L 124-106 vs PHX",
           formHome: "L 119-103 vs PHI · W 115-102 vs SAC · L 142-117 vs GS · W 137-123 vs UTAH · W 120-111 vs POR",
           injuries: [
@@ -675,7 +686,7 @@
         "LA @ PIT · Thu 7:00pm ET": {
           awayTeam: "Los Angeles Kings", homeTeam: "Pittsburgh Penguins",
           awayAbbr: "LA", homeAbbr: "PIT", awayRec: "13-16-2", homeRec: "14-18-2",
-          venue: "PPG Paints Arena", spread: "PIT -1.5", total: 6.5, mlAway: 102, mlHome: -122, provider: "DraftKings",
+          venue: "PPG Paints Arena", spread: "PIT -1.5", total: 6.5, mlAway: 102, mlHome: -122, provider: "DraftKings", books:{dk:{spread:"PIT -1.5",total:6.5,mlAway:102,mlHome:-122}},
           formAway: "W 4-1 vs UTA · W 6-3 vs SJ · L 5-2 vs SJ · L 3-2 vs VAN · L 3-0 vs DET",
           formHome: "W 3-2 OT vs SJ · W 5-3 vs CHI · L 2-0 vs FLA · W 2-1 SO vs TB · W 6-2 vs TB",
           injuries: [
@@ -694,7 +705,7 @@
         "DET @ WSH · Thu 7:00pm ET": {
           awayTeam: "Detroit Red Wings", homeTeam: "Washington Capitals",
           awayAbbr: "DET", homeAbbr: "WSH", awayRec: "11-17-5", homeRec: "18-13-0",
-          venue: "Capital One Arena", spread: "WSH -1.5", total: 6.5, mlAway: 164, mlHome: -198, provider: "DraftKings",
+          venue: "Capital One Arena", spread: "WSH -1.5", total: 6.5, mlAway: 164, mlHome: -198, provider: "DraftKings", books:{dk:{spread:"WSH -1.5",total:6.5,mlAway:164,mlHome:-198}},
           formAway: "L 6-3 vs BOS · L 7-1 vs NJ · L 5-4 OT vs NYR · L 5-4 SO vs FLA · W 3-0 vs LA",
           formHome: "W 10-3 vs CGY · W 4-2 vs VAN · W 6-3 vs SEA · W 2-0 vs COL · W 3-1 vs DAL",
           injuries: [
@@ -714,7 +725,7 @@
         "DAL @ EDM · Thu 8:00pm ET": {
           awayTeam: "Dallas Stars", homeTeam: "Edmonton Oilers",
           awayAbbr: "DAL", homeAbbr: "EDM", awayRec: "20-10-2", homeRec: "24-8-4",
-          venue: "Rogers Place", spread: "EDM -1.5", total: 5.5, mlAway: -105, mlHome: -115, provider: "DraftKings",
+          venue: "Rogers Place", spread: "EDM -1.5", total: 5.5, mlAway: -105, mlHome: -115, provider: "DraftKings", books:{dk:{spread:"EDM -1.5",total:5.5,mlAway:-105,mlHome:-115}},
           formAway: "L 4-3 vs SEA · W 5-2 vs VAN · W 3-0 vs TOR · W 8-4 vs STL · L 3-1 vs WSH",
           formHome: "W 4-2 vs CHI · W 5-1 vs MIN · W 3-1 vs BUF · W 1-0 OT vs OTT · L 4-1 vs MTL",
           injuries: [
@@ -737,7 +748,7 @@
         "CAR @ UTA · Thu 9:00pm ET": {
           awayTeam: "Carolina Hurricanes", homeTeam: "Utah Mammoth",
           awayAbbr: "CAR", homeAbbr: "UTA", awayRec: "26-4-3", homeRec: "19-13-4",
-          venue: "Delta Center", spread: "UTA +1.5", total: 6.5, mlAway: -198, mlHome: 164, provider: "DraftKings",
+          venue: "Delta Center", spread: "UTA +1.5", total: 6.5, mlAway: -198, mlHome: 164, provider: "DraftKings", books:{dk:{spread:"UTA +1.5",total:6.5,mlAway:-198,mlHome:164}},
           formAway: "W 4-3 OT vs TOR · W 6-0 vs NYR · W 3-2 OT vs NYI · W 4-1 vs BOS · W 8-2 vs CBJ",
           formHome: "L 4-1 vs LA · W 3-1 vs STL · W 7-1 vs CHI · W 3-2 OT vs COL · L 3-2 OT vs NYI",
           injuries: [
@@ -754,7 +765,7 @@
         "Grambling @ Duke · Thu 8:00pm ET": {
           awayTeam: "Grambling Tigers", homeTeam: "Duke Blue Devils",
           awayAbbr: "GRAM", homeAbbr: "DUKE", awayRec: "6-5", homeRec: "9-2",
-          venue: "Cameron Indoor Stadium", spread: "DUKE -35.5", total: 147.5, mlAway: 7800, mlHome: null, provider: "DraftKings",
+          venue: "Cameron Indoor Stadium", spread: "DUKE -35.5", total: 147.5, mlAway: 7800, mlHome: null, provider: "DraftKings", books:{dk:{spread:"DUKE -35.5",total:147.5,mlAway:7800,mlHome:null}},
           formAway: "W 70-59 vs USM · L 81-71 vs HOW · L 64-56 vs TNST · W 78-51 vs JVCU · W 81-80 OT vs NOLA",
           formHome: "W 77-63 vs CONN · W 74-63 vs FLA · W 78-46 vs HARV · W 74-63 vs UGA · W 80-69 vs CAM",
           injuries: [],
@@ -1894,6 +1905,20 @@
         return '<div><div class="lab">' + label + '</div><div class="val">' + avg +
           ' <span class="' + (diff >= 0 ? "pos" : "neg") + '">' + (r >= 0 ? "+" : "") + r + "</span></div></div>";
       }
+      function bookEnt(name, ent, graded) {
+        if (!ent) return '<span class="bk-ent"><b>' + name + "</b> —</span>";
+        return '<span class="bk-ent' + (graded ? " graded" : "") + '"><b>' + name + "</b> " + ent.ln + (ent.pr != null ? " · " + fmtOdds(ent.pr) : "") + (graded ? ' <span class="gtag">graded</span>' : "") + "</span>";
+      }
+      function booksStrip(p) {
+        var b = p.bks || {};
+        var parts = [
+          bookEnt("FanDuel", b.fd, p.bk === "FanDuel"),
+          bookEnt("PrizePicks", b.pp, p.bk === "PrizePicks"),
+          bookEnt("DraftKings", b.dk, p.bk === "DraftKings")
+        ];
+        if (b.ud || p.bk === "Underdog") parts.push(bookEnt("Underdog", b.ud, p.bk === "Underdog"));
+        return '<div class="books"><span class="books-lab">Lines by book</span>' + parts.join("") + "</div>";
+      }
       function propCard(p, rank) {
         var sup = supportCount(p), opp = opposeCount(p);
         var mix = p.analysts.filter(function (a) { return a.verdict === "mixed"; }).length;
@@ -1912,6 +1937,7 @@
           (p.mv != null
             ? '<div class="moveline"><b>Line movement:</b> graded at ' + esc(p.sd) + " " + p.ln + " " + esc(p.s) + " — " + esc(p.bk) + " has since moved this line to <b>" + p.mv + "</b>. The grade, averages and hit rate on this card are all against the graded " + p.ln + " line; " + p.mv + " is a different, harder number and is not the graded play.</div>"
             : "") +
+          booksStrip(p) +
           '<div class="avgs">' + avgCell("SEASON AVG", p.sa, p) + avgCell("LAST 10 AVG", p.a10, p) + avgCell("LAST 5 AVG", p.a5, p) + avgCell("LAST 2 AVG", p.a2, p) + "</div>" +
           '<div class="ctx">' +
             (p.g != null && p.h != null ? "<span>Hit rate: <b>" + p.h + "/" + p.g + "</b> " + ((p.sd === "Under" || p.sd === "Less") ? "under this line" : "over this line") + "</span>" : "") +
@@ -2025,6 +2051,14 @@
           return '<span class="fchip ' + (m[1] === "W" ? "w" : "l") + '"><strong>' + m[1] + '</strong><span class="r">' + esc(m[2]) + "</span></span>";
         }).join("") + "</div>";
       }
+      function gameBooksStrip(ctx) {
+        var b = ctx.books || {};
+        function ent(name, e) {
+          if (!e) return '<span class="bk-ent"><b>' + name + "</b> —</span>";
+          return '<span class="bk-ent"><b>' + name + "</b> " + esc(e.spread) + " · O/U " + e.total + " · ML " + fmtOdds(e.mlAway) + "/" + fmtOdds(e.mlHome) + "</span>";
+        }
+        return '<div class="books" style="border-top:0;margin-top:2px;padding-top:0;"><span class="books-lab">Game lines by book</span>' + ent("FanDuel", b.fd) + ent("DraftKings", b.dk) + "</div>";
+      }
       (function () {
         $("matchuplist").innerHTML = gameList().map(function (g) {
           var ctx = GAMECTX[g.label] || null;
@@ -2046,7 +2080,8 @@
             '<div class="linetile"><div class="lab">Total</div><div class="v">' + (ctx ? ctx.total : "—") + "</div></div>" +
             '<div class="linetile"><div class="lab">Moneyline</div><div class="v" style="font-size:20px;">' + (ctx ? fmtOdds(ctx.mlAway) + " / " + fmtOdds(ctx.mlHome) : "—") + '</div><div class="s">' + esc(awayAbbr) + " / " + esc(homeAbbr) + "</div></div>" +
             "</div>" +
-            (ctx ? '<p class="mu-sub">Line: ' + esc(ctx.provider) + " via ESPN — the main desk's feed</p>" : '<p class="mu-sub">This game is not on the desk\'s ESPN feed, so no game line was returned for it.</p>');
+            (ctx ? '<p class="mu-sub">Line: ' + esc(ctx.provider) + " via ESPN — the main desk's feed</p>" : '<p class="mu-sub">This game is not on the desk\'s ESPN feed, so no game line was returned for it.</p>') +
+            (ctx ? gameBooksStrip(ctx) : "");
           var form =
             '<h4 class="mu-h">Last five — form strip</h4><div class="formgrid">' +
             '<div class="formbox"><div class="ft">' + esc(awayName) + (ctx ? ' <span>' + esc(ctx.awayRec) + "</span>" : "") + "</div>" + formChips(ctx ? ctx.formAway : null) + "</div>" +

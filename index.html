@@ -280,7 +280,9 @@
       .leadrow .who .pl { font-weight: 600; line-height: 1.3; overflow-wrap: break-word; min-width: 0; }
       .leadrow .who .vl { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 12.5px; text-align: right; overflow-wrap: break-word; }
       .leadrow .who.rt { flex-direction: row-reverse; text-align: right; }
-      .bar { height: 9px; border-radius: 3px; background: rgba(0,0,0,.35); overflow: hidden; margin-top: 4px; max-width: 100%; }
+      .bar { height: 9px; border-radius: 3px; background: rgba(0,0,0,.35); overflow: hidden; margin-top: 4px; max-width: 100%; position: relative; }
+      .bar.avgbar { height: 6px; margin-top: 3px; overflow: visible; }
+      .bar .linetick { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #fff; opacity: .95; border-radius: 1px; }
       .bar i { display: block; height: 100%; }
       .bar i.rt { margin-left: auto; }
       .injgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
@@ -1106,9 +1108,11 @@
             var w = Math.max(6, Math.min(100, Math.round(p.score)));
             return '<div class="lr"><span class="who"><span class="side" style="color:' + teamColor(p.t) + '">' + (isAway ? "AWAY" : "HOME") + "</span>" +
               esc(p.p) + " — " + esc(p.s) + " · season avg " + p.sa + " vs line " + p.ln + " · grade " + p.score + "/100</span>" +
-              '<div class="bar"><i style="width:' + w + "%;background:" + teamColor(p.t) + '"></i></div></div>';
+              '<div class="bar"><i style="width:' + w + "%;background:" + teamColor(p.t) + '"></i></div>' +
+              (function () { var m = Math.max(p.sa || 0, p.ln || 0) * 1.15 || 1; var aw = Math.max(3, Math.round(((p.sa || 0) / m) * 100)); var lw = Math.min(99, Math.round(((p.ln || 0) / m) * 100));
+                return '<div class="bar avgbar"><i style="width:' + aw + '%;background:var(--sky)"></i><span class="linetick" style="left:' + lw + '%"></span></div>'; })() + "</div>";
           }).join("");
-          var graded = '<h4 class="mu-h">Graded leaders on this board</h4><div class="leaderbar">' + bars + "</div>";
+          var graded = '<h4 class="mu-h">Graded leaders on this board</h4><p class="muted-note" style="margin:0 0 2px;">Team-color bar = grade /100 · blue bar = season average, white tick = the line</p><div class="leaderbar">' + bars + "</div>";
           return '<article class="matchup">' + head + lineTiles + form + leaders + injuries + graded + "</article>";
         }).join("");
       })();

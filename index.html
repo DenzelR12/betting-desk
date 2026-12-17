@@ -16,14 +16,15 @@
         --surface: #0d1626;
         --surface2: #142238;
         --text: #f2f6fc;
-        --dim: #a3b6cc;
+        --dim: #b8c9dd;
         --border: #263a5e;
         --accent: #f5b301;
         --on-accent: #131a08;
         --blue: #3b82f6;
         --sky: #7dd3fc;
         --good: #22c55e;
-        --bad: #ef4444;
+        --bad: #f87171;
+        --bad-bg: #7e2a2d;
         --warn: #f59e0b;
         --sidebar: #04070f;
         --wall: #0a1220;
@@ -120,9 +121,9 @@
       .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
       .card h3 { margin: 0 0 6px; font-size: 21px; text-transform: uppercase; }
       .pill { display: inline-block; border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 700; text-transform: capitalize; color: #fff; white-space: nowrap; }
-      .pill.high { background: var(--good); } .pill.medium { background: var(--warn); color: #131a08; } .pill.low { background: var(--bad); }
+      .pill.high { background: var(--good); } .pill.medium { background: var(--warn); color: #131a08; } .pill.low { background: var(--bad-bg); }
       .tag { display: inline-block; border-radius: 6px; padding: 1px 7px; font-size: 11.5px; font-weight: 700; }
-      .tag.down { background: var(--bad); color: #fff; }
+      .tag.down { background: var(--bad-bg); color: #fff; }
       .tag.warn { background: var(--warn); color: #131a08; }
       .tag.move { background: var(--surface2); color: var(--sky); border: 1px solid var(--border); }
 
@@ -199,7 +200,7 @@
       details.analysts ul { list-style: none; margin: 8px 0 2px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
       details.analysts li { font-size: 12.5px; color: var(--dim); line-height: 1.5; overflow-wrap: break-word; }
       .verdict { display: inline-block; border-radius: 4px; padding: 0 5px; font-size: 11px; font-weight: 700; margin-right: 5px; color: #fff; }
-      .verdict.support { background: var(--good); } .verdict.oppose { background: var(--bad); }
+      .verdict.support { background: var(--good); } .verdict.oppose { background: var(--bad-bg); }
       .verdict.mixed { background: var(--warn); color: #131a08; }
 
       /* pick builder */
@@ -215,7 +216,7 @@
       .setsummary .lab { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; opacity: .7; }
       .setsummary .big { font-family: "Barlow Condensed", sans-serif; font-size: 30px; font-weight: 600; line-height: 1.15; }
       .setsummary .fine { font-size: 12px; opacity: .7; line-height: 1.55; margin-top: 10px; }
-      .alert-bad { background: var(--bad); color: #fff; border-radius: 8px; padding: 10px 14px; font-weight: 600; font-size: 14.5px; margin-bottom: 12px; }
+      .alert-bad { background: var(--bad-bg); color: #fff; border-radius: 8px; padding: 10px 14px; font-weight: 600; font-size: 14.5px; margin-bottom: 12px; }
       .alert-warn { border: 1px solid var(--warn); color: var(--warn); border-radius: 8px; padding: 10px 14px; font-size: 14.5px; margin-bottom: 12px; }
 
       /* book panel */
@@ -269,7 +270,7 @@
       .formbox .ft span { color: var(--dim); font-weight: 400; font-size: 12.5px; }
       .chips { display: flex; flex-wrap: wrap; gap: 5px; }
       .fchip { display: inline-flex; align-items: center; gap: 5px; border-radius: 5px; padding: 3px 7px; font-size: 12px; font-weight: 600; color: #fff; line-height: 1.3; }
-      .fchip.w { background: var(--good); } .fchip.l { background: var(--bad); }
+      .fchip.w { background: var(--good); } .fchip.l { background: var(--bad-bg); }
       .fchip .r { font-weight: 400; }
       .leadrows { display: flex; flex-direction: column; gap: 8px; }
       .leadrow { background: var(--surface2); border-radius: 8px; padding: 10px 12px; }
@@ -286,7 +287,7 @@
       .inj { display: flex; align-items: center; gap: 8px; background: var(--surface2); border-radius: 8px; padding: 7px 10px; font-size: 13.5px; min-width: 0; }
       .inj .pl { overflow-wrap: break-word; min-width: 0; }
       .inj .pl span { color: var(--dim); }
-      .inj .st { margin-left: auto; flex: 0 0 auto; background: var(--bad); color: #fff; border-radius: 5px; padding: 1px 7px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+      .inj .st { margin-left: auto; flex: 0 0 auto; background: var(--bad-bg); color: #ffd9d9; border-radius: 5px; padding: 1px 7px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
       .inj .st.q { background: var(--warn); color: #131a08; }
       .leaderbar { margin-top: 2px; }
       .leaderbar .lr { font-size: 13px; margin-top: 10px; min-width: 0; }
@@ -1038,7 +1039,7 @@
       })();
 
       /* ---------- matchups ---------- */
-      var TEAM_COLORS = ["#2563eb", "#dc2626", "#059669", "#7c3aed", "#ea580c", "#0891b2", "#be185d", "#4d7c0f", "#b45309", "#0f766e"];
+      var TEAM_COLORS = ["#2563eb", "#f5b301", "#059669", "#7c3aed", "#ea580c", "#0891b2", "#94a3b8", "#4d7c0f", "#b45309", "#0f766e"];
       function teamColor(seed) {
         var h = 0; for (var i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
         return TEAM_COLORS[h % TEAM_COLORS.length];

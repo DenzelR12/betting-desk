@@ -371,7 +371,7 @@
           <div class="snapbar" role="status">
             <span class="gold">BOARD SNAPSHOT</span>
             <span><strong>Thu Dec 17, 2026</strong> games · <strong>32 graded props</strong></span>
-            <span class="snap-hide">Lines &amp; averages checked <strong>Thu Dec 17, 2026, 12:00pm ET</strong> (FanDuel + ESPN odds feed re-checked; PrizePicks full board is app-gated on web, so its graded lines are unchanged from the Dec 16 grading)</span>
+            <span class="snap-hide">Lines &amp; averages checked <strong>Thu Dec 17, 2026, 2:00pm ET</strong> (FanDuel + ESPN odds feed re-checked at 2:00–2:08pm ET; PrizePicks full board is still app-gated on web — only its Popular Picks strip is visible — so its graded lines are unchanged from the Dec 16 grading)</span>
             <span>Lines move — confirm at your book before betting.</span>
           </div>
 
@@ -535,12 +535,21 @@
          Data snapshot — the Betting Desk's verified graded prop board for
          Thu Dec 17, 2026 (32 props), graded Wed Dec 16, 2026 evening ET from
          FanDuel / PrizePicks / Underdog boards against game-log averages,
-         and re-checked Thu Dec 17, 2026, 12:00pm ET against FanDuel and
-         the ESPN odds feed (PrizePicks full board is app-gated on web).
+         and re-checked Thu Dec 17, 2026, 12:00pm ET and again 2:00pm ET
+         against FanDuel and the ESPN odds feed (PrizePicks full board
+         is app-gated on web; only its Popular Picks strip is visible).
          Keenan Allen: graded at Over 29.5 receiving yards (7/10 last-10 hit
          rate) in the evening's verified checks; FanDuel has since moved his
-         line to 35.5 by the Dec 17 noon ET re-check — the grade stays on 29.5 and the move is carried in
+         line to 35.5 by the Dec 17 noon ET re-check (still 35.5 at 2:00pm ET) — the grade stays on 29.5 and the move is carried in
          the `mv` field and shown as line movement, never as the graded line.
+         Mike Evans: graded at Under 55.5 receiving yards; FanDuel moved his
+         line down to 53.5 by the Dec 17 2:00pm ET re-check — the grade stays
+         on 55.5 and the move is carried in the `mv` field. His Questionable
+         status could not be re-verified at 2:00pm (no injury tag on the
+         ESPN feed or the FanDuel event page), so the graded availability
+         note is unchanged. NHL shots prices also moved at 2:00pm ET and
+         the `pr` fields carry the new prices (Seider -146, Robertson
+         -140, Svechnikov -130, Jarvis +142); Kittle held at 55.5/-113.
          No women's college basketball player props were posted on any board
          checked, so NCAAW honestly carries 0 graded props.
          Fields: p player, t team, o opponent, l league, s stat, ln graded
@@ -557,7 +566,7 @@
         {p:"George Kittle",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:53.5,sd:"Over",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",mv:55.5,sa:55.7,a10:55,a5:48.2,a2:39,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
         {p:"Brock Purdy",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Pass Attempts",ln:30,sd:"Less",pr:null,bk:"PrizePicks",gl:"SF @ LAC · Thu 8:15pm ET",sa:29.3,a10:29.6,a5:28.2,a2:31,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
         {p:"Keenan Allen",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:29.5,sd:"Over",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",mv:35.5,sa:45.5,a10:49.1,a5:48,a2:64,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
-        {p:"Mike Evans",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:55.5,sd:"Under",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",av:"Questionable — Achilles",sa:64,a10:64,a5:62.8,a2:36,h:6,g:10,hm:false,rd:3,bb:false,g7:1},
+        {p:"Mike Evans",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:55.5,sd:"Under",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",mv:53.5,av:"Questionable — Achilles",sa:64,a10:64,a5:62.8,a2:36,h:6,g:10,hm:false,rd:3,bb:false,g7:1},
         {p:"Ladd McConkey",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:63.5,sd:"Under",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",sa:53.3,a10:53.3,a5:66.6,a2:86,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
         {p:"Quentin Johnston",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:42.5,sd:"Under",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",sa:37.7,a10:42.8,a5:38.4,a2:77.5,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
         {p:"Keaton Mitchell",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Rushing Yards",ln:6.5,sd:"Under",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",sa:15.4,a10:15.2,a5:8,a2:1.5,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
@@ -573,10 +582,10 @@
         {p:"Jamal Murray",t:"Denver Nuggets",o:"Atlanta Hawks",l:"NBA",s:"Points",ln:24.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:25.6,a10:25.5,a5:24.4,a2:25.5,h:6,g:10,hm:true,rd:1,bb:false,g7:3},
         {p:"Luguentz Dort",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points",ln:11.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:9.6,a10:9.9,a5:9.6,a2:4,h:6,g:10,hm:false,rd:2,bb:false,g7:1},
         {p:"Artemi Panarin",t:"Los Angeles Kings",o:"Pittsburgh Penguins",l:"NHL",s:"Assists",ln:0.5,sd:"More",pr:null,bk:"PrizePicks",gl:"LA @ PIT · Thu 7:00pm ET",sa:0.74,a10:0.9,a5:0.8,a2:0.5,h:8,g:10,hm:false,rd:1,bb:false,g7:3},
-        {p:"Moritz Seider",t:"Detroit Red Wings",o:"Washington Capitals",l:"NHL",s:"Shots",ln:1.5,sd:"Over",pr:-148,bk:"FanDuel",gl:"DET @ WSH · Thu 7:00pm ET",sa:2.12,a10:2.9,a5:3.6,a2:3.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
-        {p:"Jason Robertson",t:"Dallas Stars",o:"Edmonton Oilers",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:-138,bk:"FanDuel",gl:"DAL @ EDM · Thu 8:00pm ET",sa:3.38,a10:3.6,a5:3.8,a2:4.5,h:7,g:10,hm:false,rd:1,bb:false,g7:2},
-        {p:"Andrei Svechnikov",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Shots",ln:2.5,sd:"Under",pr:-122,bk:"FanDuel",gl:"CAR @ UTA · Thu 9:00pm ET",sa:2.81,a10:2.4,a5:3.2,a2:1.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
-        {p:"Seth Jarvis",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:132,bk:"FanDuel",gl:"CAR @ UTA · Thu 9:00pm ET",sa:2.5,a10:3.4,a5:3.2,a2:2.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
+        {p:"Moritz Seider",t:"Detroit Red Wings",o:"Washington Capitals",l:"NHL",s:"Shots",ln:1.5,sd:"Over",pr:-146,bk:"FanDuel",gl:"DET @ WSH · Thu 7:00pm ET",sa:2.12,a10:2.9,a5:3.6,a2:3.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
+        {p:"Jason Robertson",t:"Dallas Stars",o:"Edmonton Oilers",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:-140,bk:"FanDuel",gl:"DAL @ EDM · Thu 8:00pm ET",sa:3.38,a10:3.6,a5:3.8,a2:4.5,h:7,g:10,hm:false,rd:1,bb:false,g7:2},
+        {p:"Andrei Svechnikov",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Shots",ln:2.5,sd:"Under",pr:-130,bk:"FanDuel",gl:"CAR @ UTA · Thu 9:00pm ET",sa:2.81,a10:2.4,a5:3.2,a2:1.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
+        {p:"Seth Jarvis",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:142,bk:"FanDuel",gl:"CAR @ UTA · Thu 9:00pm ET",sa:2.5,a10:3.4,a5:3.2,a2:2.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
         {p:"Connor McDavid",t:"Edmonton Oilers",o:"Dallas Stars",l:"NHL",s:"Points",ln:1.5,sd:"Less",pr:null,bk:"PrizePicks",gl:"DAL @ EDM · Thu 8:00pm ET",sa:2.08,a10:1.7,a5:1.6,a2:1,h:6,g:10,hm:true,rd:2,bb:false,g7:3},
         {p:"Sebastian Aho",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Assists",ln:0.5,sd:"More",pr:null,bk:"PrizePicks",gl:"CAR @ UTA · Thu 9:00pm ET",sa:0.82,a10:0.8,a5:1.2,a2:0.5,h:6,g:10,hm:false,rd:1,bb:false,g7:3},
         {p:"Joaquim Boumtje Boumtje",t:"Duke",o:"Grambling",l:"NCAAM",s:"Rebounds",ln:7.5,sd:"Under",pr:-132,bk:"FanDuel",gl:"Grambling @ Duke · Thu 8:00pm ET",sa:5.9,a10:5.8,a5:5.6,a2:8.5,h:8,g:10,hm:true,rd:1,bb:false,g7:1},
@@ -601,7 +610,7 @@
         "SF @ LAC · Thu 8:15pm ET": {
           awayTeam: "San Francisco 49ers", homeTeam: "Los Angeles Chargers",
           awayAbbr: "SF", homeAbbr: "LAC", awayRec: "12-1", homeRec: "2-11",
-          venue: "SoFi Stadium", spread: "SF -10.5", total: 50.5, mlAway: -650, mlHome: 477, provider: "DraftKings",
+          venue: "SoFi Stadium", spread: "SF -10", total: 50.5, mlAway: -562, mlHome: 423, provider: "DraftKings",
           formAway: "W 46-40 vs DAL · W 35-10 vs MIN · W 20-17 vs SEA · W 33-23 vs NYG · W 27-12 vs LAR",
           formHome: "W 23-20 vs BAL · L 27-24 vs NYJ · L 35-10 vs NE · L 20-12 vs TB · W 41-18 vs LV",
           injuries: [
@@ -627,7 +636,7 @@
         "ATL @ DEN · Thu 9:00pm ET": {
           awayTeam: "Atlanta Hawks", homeTeam: "Denver Nuggets",
           awayAbbr: "ATL", homeAbbr: "DEN", awayRec: "15-10", homeRec: "14-10",
-          venue: "Ball Arena", spread: "DEN -4.5", total: 233.5, mlAway: 165, mlHome: -198, provider: "DraftKings",
+          venue: "Ball Arena", spread: "DEN -4.5", total: 234.5, mlAway: 149, mlHome: -178, provider: "DraftKings",
           formAway: "L 127-119 vs IND · W 107-98 vs PHI · L 111-97 vs BOS · W 121-114 vs POR · L 124-106 vs PHX",
           formHome: "L 119-103 vs PHI · W 115-102 vs SAC · L 142-117 vs GS · W 137-123 vs UTAH · W 120-111 vs POR",
           injuries: [
@@ -686,7 +695,7 @@
         "DAL @ EDM · Thu 8:00pm ET": {
           awayTeam: "Dallas Stars", homeTeam: "Edmonton Oilers",
           awayAbbr: "DAL", homeAbbr: "EDM", awayRec: "20-10-2", homeRec: "24-8-4",
-          venue: "Rogers Place", spread: "EDM -1.5", total: 5.5, mlAway: -110, mlHome: -110, provider: "DraftKings",
+          venue: "Rogers Place", spread: "EDM -1.5", total: 5.5, mlAway: -105, mlHome: -115, provider: "DraftKings",
           formAway: "L 4-3 vs SEA · W 5-2 vs VAN · W 3-0 vs TOR · W 8-4 vs STL · L 3-1 vs WSH",
           formHome: "W 4-2 vs CHI · W 5-1 vs MIN · W 3-1 vs BUF · W 1-0 OT vs OTT · L 4-1 vs MTL",
           injuries: [
@@ -709,7 +718,7 @@
         "CAR @ UTA · Thu 9:00pm ET": {
           awayTeam: "Carolina Hurricanes", homeTeam: "Utah Mammoth",
           awayAbbr: "CAR", homeAbbr: "UTA", awayRec: "26-4-3", homeRec: "19-13-4",
-          venue: "Delta Center", spread: "UTA +1.5", total: 6.5, mlAway: -192, mlHome: 160, provider: "DraftKings",
+          venue: "Delta Center", spread: "UTA +1.5", total: 6.5, mlAway: -198, mlHome: 164, provider: "DraftKings",
           formAway: "W 4-3 OT vs TOR · W 6-0 vs NYR · W 3-2 OT vs NYI · W 4-1 vs BOS · W 8-2 vs CBJ",
           formHome: "L 4-1 vs LA · W 3-1 vs STL · W 7-1 vs CHI · W 3-2 OT vs COL · L 3-2 OT vs NYI",
           injuries: [

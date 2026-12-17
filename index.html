@@ -354,6 +354,7 @@
       <a href="#builder">Pick Builder</a>
       <a href="#matchups">Matchups</a>
       <a href="#board">Prop Board</a>
+      <a href="#eod">End of Day</a>
       <a href="#help">Help</a>
     </div>
     <div class="shell">
@@ -371,6 +372,7 @@
           <a class="navlink" href="#nhl">NHL</a>
           <a class="navlink" href="#ncaam">Men's CBB</a>
           <a class="navlink" href="#ncaaw">Women's CBB</a>
+          <a class="navlink" href="#eod">End of Day — The Post-Mortem</a>
           <a class="navlink" href="#help">Help — What It All Means</a>
         </div>
         <p class="note">Read-only tester copy. Browse the picks, build sets, and open matchups — the board itself is a fixed snapshot and can't be changed from here.</p>
@@ -454,10 +456,16 @@
         <!-- ============ PROP BOARD ============ -->
         <section class="block" id="board">
           <h2 class="secttl">The Full Board — 32 Graded Props</h2>
-          <p class="sectsub">Every prop on the snapshot, grouped by league and ranked by grade. Each card shows season, last 10, last 5 and last 2 averages against the line, the last-10 hit rate, travel/rest context, and all eight analyst desks' verdicts with their reasons.</p>
+          <p class="sectsub">Every prop on the snapshot, grouped by league and ranked by grade. Each card shows season, last 10, last 5 and last 2 averages against the line, the last-10 hit rate, travel/rest context, and all nine analyst desks' verdicts with their reasons.</p>
           <div id="leagueboards"></div>
         </section>
 
+        <!-- ============ END OF DAY ============ -->
+        <section class="block" id="eod">
+          <h2 class="secttl">End of Day — The Post-Mortem</h2>
+          <p class="sectsub">After the final whistle, the desk grades itself. Every pick is checked against the final box scores, every miss gets a cause with the number behind it, and the lessons are written down as adjustments the desk actually plays by — the End of Day analyst also votes on the next day's cards wherever a graded pattern fits. The day's grades stay exactly as they were posted; nothing here is re-graded after the fact.</p>
+          <div id="eodbody" style="margin-top:14px;"></div>
+        </section>
 
         <!-- ============ HELP ============ -->
         <section class="block" id="help">
@@ -515,8 +523,12 @@
               <p>Chips show each player's status: <strong>Out</strong> and <strong>Injured Reserve</strong> — he is not playing. <strong>Questionable</strong> and <strong>Day-To-Day</strong> (amber) — a game-time decision; a prop on a questionable player can die at warmups, so the desk grades it down. "No injuries listed" means the feed carried none for that game, not a promise everyone is healthy.</p>
             </div>
             <div class="card">
-              <h3>The eight analysts</h3>
-              <p>Every prop card is voted on by eight desks: <strong>Stats</strong> (averages vs line), <strong>Matchup</strong> (opponent and pace), <strong>Injury &amp; Availability</strong>, <strong>Rest &amp; Travel</strong> (back-to-backs, road trips), <strong>Line Movement</strong> (which way the market is pushing), <strong>Trends</strong> (recent form), <strong>Bookmaker</strong> (price and value), and <strong>Trade Impact</strong> (recent trades and the rotation holes they leave — it votes only when a trade touches the player's team). A green chip means that desk <strong>supports</strong> the play, brick means it <strong>opposes</strong> — tap a card open and each vote gives its reason.</p>
+              <h3>The nine analysts</h3>
+              <p>Every prop card is voted on by nine desks: <strong>Stats</strong> (averages vs line), <strong>Matchup</strong> (opponent and pace), <strong>Injury &amp; Availability</strong>, <strong>Rest &amp; Travel</strong> (back-to-backs, road trips), <strong>Line Movement</strong> (which way the market is pushing), <strong>Trends</strong> (recent form), <strong>Bookmaker</strong> (price and value), <strong>Trade Impact</strong> (recent trades and the rotation holes they leave — it votes only when a trade touches the player's team), and <strong>End of Day</strong> (the post-mortem desk — it votes from the desk's own graded results and the adjustments in effect, and only where a real pattern exists). A green chip means that desk <strong>supports</strong> the play, brick means it <strong>opposes</strong> — tap a card open and each vote gives its reason.</p>
+            </div>
+            <div class="card">
+              <h3>End of Day analyst</h3>
+              <p>The desk's ninth analyst works the night shift. After the final whistle it grades <strong>every pick against the final box scores</strong> — each prop marked hit or miss on the number the player actually posted — and writes the review in the <strong>End of Day</strong> section: the day's record, how the Best Picks sets did, and a <strong>cause for every miss</strong> with the number behind it (minutes lost, a line that moved away before tip, an availability surprise, a teammate's return cutting usage — never just "an off night"). The patterns it finds become the <strong>adjustments in effect</strong>, which stand until a later review replaces them. From the next day, the End of Day desk also <strong>votes on prop cards</strong>: where a stored pattern fits — same player, stat type, side or league — it votes with the pattern and cites the actual graded record behind it (a pattern that went 1–4 gets an oppose with the 1–4 in the reason). Where no pattern exists, its take says so plainly instead of inventing one. And nothing is graded retroactively: the day's grades stay exactly as they were when posted — the review only changes what the desk does next.</p>
             </div>
             <div class="card">
               <h3>How the book sees it</h3>
@@ -1736,6 +1748,56 @@
       /* Game-specific trade context for matchup cards, keyed by game label. */
       var TRADE_GAME_NOTES = {
         "ATL @ DEN · Thu 9:00pm ET": "The deal (Dec 16): Denver sent Aaron Gordon and Zeke Nnaji to the LA Clippers for Rui Hachimura, Derrick Jones Jr. and Kris Dunn, plus an unprotected 2031 first-round pick (via Cleveland) and a 2032 second-round pick (via Sacramento). Tonight Gordon is gone from Denver's rotation and all three incoming players are listed Out for Denver on this game's injury report, so Denver is shorthanded up front — Gordon's 28.2 minutes a game fall to the Nuggets who remain, Cam Johnson first among them. None of the five has debuted for his new team, so there are no new-team numbers to grade from yet."
+      };
+      /* =====================================================================
+         End of Day — the ninth analyst's post-mortem store. The nightly
+         End of Day job fills this in AFTER a day's games are final, by
+         editing this data only; the 30-minute refresh never writes here.
+         It grades every pick against the final box scores, explains each
+         miss, and turns the lessons into patterns and adjustments.
+
+         Shape the nightly job writes:
+           status: "waiting" until the first real review exists, then
+             "reviewed".
+           dayLabel: the day the pending review covers (waiting state) or
+             the most recent reviewed day.
+           waitingNote: shown verbatim in the End of Day section while
+             no review exists.
+           patterns: graded pattern history the voting desk matches
+             against props. Each entry:
+               { match: { player?, stat?, side?, league? },
+                 hits: n, misses: n,
+                 verdict: "support" | "oppose",
+                 note: "what the review found, citing the actual results" }
+             A pattern fits a prop when EVERY key present in match equals
+             the prop's field (player = p.p, stat = p.s, league = p.l;
+             side matches by group — "Over"/"More" are the over group,
+             "Under"/"Less" the under group). First fitting pattern with
+             a verdict wins the desk's vote.
+           adjustments: the standing "Adjustments in effect" list, carried
+             forward until a later review replaces it. Plain strings are
+             display-only; an entry may instead be an object
+             { text, match, verdict, hits, misses, note } with the same
+             match shape as patterns, in which case it can also cast the
+             desk's vote when no pattern fits.
+           review: null until a review exists, then:
+             { date: "Thu Dec 17, 2026",
+               record: { hits: n, misses: n },
+               sets: [ { name: "Best Picks 5", result: "3 of 5 legs hit" } ],
+               results: [ { player, stat, side, line, actual,
+                            hit: true | false,
+                            cause: "misses only — the number behind it" } ],
+               lessons: [ "pattern-level takeaway", ... ] }
+         Tonight's games have not been played, so this launches in the
+         waiting state with NO results — nothing below is a result.
+      ===================================================================== */
+      var EOD = {
+        status: "waiting",
+        dayLabel: "Thu Dec 17, 2026",
+        waitingNote: "Tonight's review lands after the final whistle — the End of Day analyst grades every pick against the final box scores, explains each miss, and posts what the desk is changing.",
+        patterns: [],
+        adjustments: [],
+        review: null
       };
     </script>
 

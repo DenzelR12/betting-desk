@@ -4,6 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#060b16" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Betting Desk" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="icon" href="data:," />
     <title>Betting Desk Tester</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -68,6 +75,12 @@
       a.navlink:hover, a.navlink:focus-visible { background: var(--surface2); color: var(--accent); }
       a.navlink .cnt { margin-left: auto; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--dim); }
       .side .note { margin-top: 18px; font-size: 12.5px; color: var(--dim); line-height: 1.45; border-top: 1px solid var(--border); padding-top: 12px; }
+      .a2hs-wrap { margin-top: 16px; }
+      .a2hs-btn { display: block; width: 100%; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 8px; padding: 10px 12px; font-family: "Barlow", sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; }
+      .topnav .a2hs-btn { width: auto; display: inline-flex; align-items: center; min-height: 2.25rem; padding: 6px 12px; border-radius: 999px; }
+      #a2hs-panel { background: var(--surface); border-bottom: 1px solid var(--border); border-left: 3px solid var(--accent); color: var(--text); padding: 12px 16px; font-size: 14px; line-height: 1.55; }
+      #a2hs-panel p { margin: 0 0 6px; }
+      #a2hs-panel p:last-child { margin-bottom: 0; }
       main { flex: 1 1 auto; min-width: 0; padding: 18px 18px 0; max-width: 1180px; margin: 0 auto; width: 100%; }
       .topnav { display: none; }
 
@@ -356,6 +369,11 @@
       <a href="#board">Prop Board</a>
       <a href="#eod">End of Day</a>
       <a href="#help">Help</a>
+      <button type="button" class="a2hs-btn" data-a2hs>Add to Home Screen</button>
+    </div>
+    <div id="a2hs-panel" hidden role="note">
+      <p><strong>Install the Betting Desk:</strong> tap the Share button, then “Add to Home Screen” — the desk opens full-screen like an app, with its own icon.</p>
+      <p style="color:var(--dim);">On Android and Chrome, this button installs the desk directly whenever the browser offers it — no panel needed.</p>
     </div>
     <div class="shell">
       <nav class="side" aria-label="Desk sections">
@@ -375,6 +393,7 @@
           <a class="navlink" href="#eod">End of Day — The Post-Mortem</a>
           <a class="navlink" href="#help">Help — What It All Means</a>
         </div>
+        <div class="a2hs-wrap"><button type="button" class="a2hs-btn" data-a2hs>Add to Home Screen</button></div>
         <p class="note">Read-only tester copy. Browse the picks, build sets, and open matchups — the board itself is a fixed snapshot and can't be changed from here.</p>
       </nav>
 
@@ -2815,6 +2834,58 @@
           poll();
           setInterval(poll, 60000);
         } catch (e) { /* the graded snapshot stays as-is */ }
+      })();
+    </script>
+
+    <script>
+      "use strict";
+      /* ---------- add to home screen (PWA install) ----------
+         The desk ships a manifest (manifest.json) and icons, so it can be
+         installed like an app. Android/Chrome fire beforeinstallprompt —
+         the buttons stash it and trigger the real install dialog. iOS
+         Safari has no such event, so the buttons open the instruction
+         panel instead. When the page already runs standalone (installed),
+         the buttons hide. Everything is wrapped so a failure here can
+         never break the board. */
+      (function () {
+        try {
+          var standalone = false;
+          try {
+            standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+          } catch (e) {}
+          var btns = Array.prototype.slice.call(document.querySelectorAll("[data-a2hs]"));
+          var panel = document.getElementById("a2hs-panel");
+          if (standalone) {
+            btns.forEach(function (b) { b.style.display = "none"; });
+            return;
+          }
+          var deferred = null;
+          window.addEventListener("beforeinstallprompt", function (e) {
+            try { e.preventDefault(); deferred = e; } catch (err) {}
+          });
+          window.addEventListener("appinstalled", function () {
+            try {
+              deferred = null;
+              btns.forEach(function (b) { b.style.display = "none"; });
+              if (panel) panel.hidden = true;
+            } catch (err) {}
+          });
+          btns.forEach(function (b) {
+            b.addEventListener("click", function () {
+              try {
+                if (deferred) {
+                  var d = deferred;
+                  deferred = null;
+                  d.prompt();
+                  if (d.userChoice && d.userChoice.then) d.userChoice.then(function () {}, function () {});
+                } else if (panel) {
+                  panel.hidden = !panel.hidden;
+                  if (!panel.hidden && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }
+              } catch (err) {}
+            });
+          });
+        } catch (e) { /* the install UI must never break the board */ }
       })();
     </script>
   </body>

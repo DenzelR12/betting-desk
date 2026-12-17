@@ -264,6 +264,20 @@
       .team .role { font-family: "Barlow Condensed", sans-serif; font-size: 19px; font-weight: 600; text-transform: uppercase; line-height: 1.15; }
       .team .vote { font-size: 14px; margin-top: 4px; }
 
+      /* analyst calls — every desk's every call, by name */
+      .tag.bp { background: var(--accent); color: var(--on-accent); margin-left: 6px; }
+      .calldesk { margin-top: 12px; }
+      .calldesk .role { font-family: "Barlow Condensed", sans-serif; font-size: 22px; font-weight: 600; text-transform: uppercase; line-height: 1.15; }
+      .calldesk .vote { font-size: 14px; margin-top: 4px; }
+      .callgrp { margin-top: 12px; }
+      .callgh { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); margin-bottom: 2px; }
+      .callrow { padding: 7px 0; border-top: 1px solid var(--border); font-size: 14.5px; line-height: 1.5; }
+      .callwhy { color: var(--dim); font-size: 13.5px; line-height: 1.55; margin-top: 2px; }
+      .callempty { margin: 2px 0 0; font-size: 13.5px; color: var(--dim); }
+      .callmix { margin-top: 12px; }
+      .callmix summary { cursor: pointer; font-size: 13.5px; color: var(--dim); }
+      .callnames { font-size: 13px; color: var(--dim); line-height: 1.6; margin-top: 6px; }
+
       /* matchups */
       .matchup { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
       .matchup + .matchup { margin-top: 12px; }
@@ -364,6 +378,7 @@
     <div class="topnav" role="navigation" aria-label="Desk sections">
       <a href="#home">Floor</a>
       <a href="#best">Best Picks</a>
+      <a href="#calls">Analyst Calls</a>
       <a href="#builder">Pick Builder</a>
       <a href="#matchups">Matchups</a>
       <a href="#board">Prop Board</a>
@@ -382,6 +397,7 @@
         <div class="navlist">
           <a class="navlink" href="#home">The Floor</a>
           <a class="navlink" href="#best">Best Picks of the Day</a>
+          <a class="navlink" href="#calls">Analyst Calls</a>
           <a class="navlink" href="#builder">Pick Builder</a>
           <a class="navlink" href="#matchups">Matchups <span class="cnt" id="nav-games"></span></a>
           <a class="navlink" href="#board">Prop Board <span class="cnt" id="nav-props"></span></a>
@@ -465,6 +481,13 @@
           </div>
         </section>
 
+        <!-- ============ ANALYST CALLS ============ -->
+        <section class="block" id="calls">
+          <h2 class="secttl">Analyst Calls — Every Vote by Name</h2>
+          <p class="sectsub">Every call every desk made on today's full board, listed by name — computed from the same verdicts printed on the prop cards, so this page never counts a vote it does not list. The team panel in Best Picks counts only the legs in the selected set; this section covers all 32 props. Rows tagged <strong>Best Picks</strong> are legs in the set currently selected in the builder — change the set size up there and the tags follow.</p>
+          <div id="callsbody" style="margin-top:14px;"></div>
+        </section>
+
         <!-- ============ MATCHUPS ============ -->
         <section class="block" id="matchups">
           <h2 class="secttl">Matchups</h2>
@@ -543,7 +566,7 @@
             </div>
             <div class="card">
               <h3>The ten analysts</h3>
-              <p>Every prop card is voted on by ten desks: <strong>Stats</strong> (averages vs line), <strong>Matchup</strong> (opponent and pace), <strong>Injury &amp; Availability</strong>, <strong>Rest &amp; Travel</strong> (back-to-backs, road trips), <strong>Line Movement</strong> (which way the market is pushing), <strong>Trends</strong> (recent form), <strong>Bookmaker</strong> (price and value), <strong>Trade Impact</strong> (recent trades and the rotation holes they leave — it votes only when a trade touches the player's team), <strong>End of Day</strong> (the post-mortem desk — it votes from the desk's own graded results and the adjustments in effect, and only where a real pattern exists), and <strong>Usage</strong> (minutes and usage redistribution — it votes only where an absence or pace read is on record for the player). A green chip means that desk <strong>supports</strong> the play, brick means it <strong>opposes</strong> — tap a card open and each vote gives its reason.</p>
+              <p>Every prop card is voted on by ten desks: <strong>Stats</strong> (averages vs line), <strong>Matchup</strong> (opponent and pace), <strong>Injury &amp; Availability</strong>, <strong>Rest &amp; Travel</strong> (back-to-backs, road trips), <strong>Line Movement</strong> (which way the market is pushing), <strong>Trends</strong> (recent form), <strong>Bookmaker</strong> (price and value), <strong>Trade Impact</strong> (recent trades and the rotation holes they leave — it votes only when a trade touches the player's team), <strong>End of Day</strong> (the post-mortem desk — it votes from the desk's own graded results and the adjustments in effect, and only where a real pattern exists), and <strong>Usage</strong> (minutes and usage redistribution — it votes only where an absence or pace read is on record for the player). A green chip means that desk <strong>supports</strong> the play, brick means it <strong>opposes</strong> — tap a card open and each vote gives its reason. And the <strong>Analyst Calls</strong> section lists every desk's every call by name — who it backed, who it rejected, and the reason for each — so a count like "2 against" never stands on this page without the names behind it.</p>
             </div>
             <div class="card">
               <h3>End of Day analyst</h3>
@@ -2675,7 +2698,8 @@
             var opp = takes.filter(function (a) { return a.verdict === "oppose"; }).length;
             var mix = takes.filter(function (a) { return a.verdict === "mixed"; }).length;
             return '<div class="card"><div class="role">' + esc(role) + '</div><div class="vote"><span class="pos" style="font-weight:700;">' + sup + ' for</span> · <span class="neg" style="font-weight:700;">' + opp + ' against</span> · <span style="color:var(--dim);">' + mix + " mixed</span></div></div>";
-          }).join("") + "</div>";
+          }).join("") + "</div>" +
+          '<p style="color:var(--dim);font-size:13.5px;margin:10px 0 0;">Those counts cover only the set above. Every vote on the full board — who each desk backed, who it rejected, and why — is listed by name in <a href="#calls">Analyst Calls</a>.</p>';
       }
       (function () {
         $("sizes").innerHTML = PICK_SIZES.map(function (n) {
@@ -2685,6 +2709,59 @@
           b.addEventListener("click", function () { currentSize = parseInt(b.getAttribute("data-size"), 10); renderSet(); });
         });
         renderSet();
+      })();
+
+      /* ---------- analyst calls: every desk's every call, by name ---------- */
+      (function () {
+        var host = $("callsbody");
+        if (!host) return;
+        var roles = ["Stats", "Trends", "Matchup", "Injury & Availability", "Rest & Travel", "Line Movement", "Bookmaker", "Trade Impact", "End of Day", "Usage"];
+        function pickTxt(p) {
+          return "<strong>" + esc(p.p) + "</strong> — " + esc(p.sd) + " " + p.ln + " " + esc(p.s) +
+            ' <span style="color:var(--dim)">(' + esc(p.bk) + ")</span>";
+        }
+        function renderCalls() {
+          var legs = buildLegs(currentSize);
+          var inSet = function (p) { return legs.indexOf(p) >= 0; };
+          host.innerHTML = roles.map(function (role) {
+            var sup = [], opp = [], mix = [];
+            RANKED.forEach(function (p) {
+              var t = null;
+              p.analysts.forEach(function (a) { if (a.role === role) t = a; });
+              if (!t) return;
+              var row = { p: p, t: t };
+              if (t.verdict === "support") sup.push(row);
+              else if (t.verdict === "oppose") opp.push(row);
+              else mix.push(row);
+            });
+            function callRow(r, cls) {
+              return '<div class="callrow"><span class="verdict ' + cls + '">' + (cls === "support" ? "FOR" : "AGAINST") + "</span>" + pickTxt(r.p) +
+                (inSet(r.p) ? ' <span class="tag bp">Best Picks</span>' : "") +
+                '<div class="callwhy">' + esc(r.t.reason) + "</div></div>";
+            }
+            function group(rows, label, cls, emptyTxt) {
+              return '<div class="callgrp"><div class="callgh">' + label + " (" + rows.length + ")</div>" +
+                (rows.length ? rows.map(function (r) { return callRow(r, cls); }).join("")
+                  : '<p class="callempty">' + emptyTxt + "</p>") + "</div>";
+            }
+            var mixNames = mix.map(function (r) {
+              return esc(r.p.p) + " " + esc(r.p.sd) + " " + r.p.ln + " " + esc(r.p.s) + (inSet(r.p) ? " (Best Picks)" : "");
+            }).join(" · ");
+            return '<div class="card calldesk"><div class="role">' + esc(role) + '</div>' +
+              '<div class="vote"><span class="pos" style="font-weight:700;">' + sup.length + ' for</span> · <span class="neg" style="font-weight:700;">' + opp.length + ' against</span> · <span style="color:var(--dim);">' + mix.length + ' mixed</span> <span style="color:var(--dim);">— on the full board</span></div>' +
+              group(sup, "Supports", "support", "No supports on today's board — this desk backed nothing.") +
+              group(opp, "Opposes", "oppose", "No opposes on today's board — this desk rejected nothing.") +
+              (mix.length ? '<details class="callmix"><summary>' + mix.length + ' mixed — no edge either way (tap for the names)</summary><div class="callnames">' + mixNames + "</div></details>" : "") +
+              (sup.length + opp.length + mix.length < RANKED.length
+                ? '<p class="callempty" style="margin-top:10px;">This desk votes only where its read applies — it made no call on the other ' + (RANKED.length - sup.length - opp.length - mix.length) + ' props, and those props\' cards carry no take from it.</p>'
+                : "") +
+              "</div>";
+          }).join("");
+        }
+        renderCalls();
+        Array.prototype.forEach.call($("sizes").querySelectorAll("button"), function (b) {
+          b.addEventListener("click", renderCalls);
+        });
       })();
 
       /* ---------- end of day: the post-mortem section ---------- */

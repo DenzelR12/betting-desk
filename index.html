@@ -295,6 +295,12 @@
       .leaderbar .lr { font-size: 13px; margin-top: 10px; min-width: 0; }
       .leaderbar .lr .who { display: block; line-height: 1.45; overflow-wrap: break-word; }
       .leaderbar .lr .who .side { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 700; margin-right: 6px; }
+      .histbox { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; }
+      .histp { margin: 0 0 6px; font-size: 13.5px; line-height: 1.55; }
+      .histbox .histp:last-child { margin-bottom: 0; }
+      .livestat { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 700; color: var(--accent); margin: 8px 0 0; }
+      .livestat-live { color: var(--accent); font-weight: 700; }
+      #livestamp { color: var(--accent); font-weight: 700; }
       .desks > *, .tiles > *, .team > *, .grid2 > *, .grid3 > *, .setsummary .grid4 > * { min-width: 0; }
       .muted-note { font-size: 13.5px; color: var(--dim); line-height: 1.55; }
 
@@ -371,8 +377,9 @@
           <div class="snapbar" role="status">
             <span class="gold">BOARD SNAPSHOT</span>
             <span><strong>Thu Dec 17, 2026</strong> games · <strong>32 graded props</strong></span>
-            <span class="snap-hide">Lines &amp; averages checked <strong>Thu Dec 17, 2026, 2:00pm ET</strong> (FanDuel + ESPN odds feed re-checked at 2:00–2:08pm ET; PrizePicks full board is still app-gated on web — only its Popular Picks strip is visible — so its graded lines are unchanged from the Dec 16 grading)</span>
+            <span class="snap-hide">Lines &amp; averages checked <strong>Thu Dec 17, 2026, 2:30pm ET</strong> (FanDuel + ESPN odds feed re-checked at 2:28–2:34pm ET; PrizePicks full board is still app-gated on web — only its Popular Picks strip is visible — so its graded lines are unchanged from the Dec 16 grading)</span>
             <span>Lines move — confirm at your book before betting.</span>
+            <span id="livestamp" style="display:none;"></span>
           </div>
 
           <section aria-label="Today at a glance — best picks, slate, live window, analysts">
@@ -471,6 +478,14 @@
               <p style="margin:4px 0 0;">Blue bar = <strong>season average</strong>, white tick = <strong>the line</strong>. Fill past the tick: his average clears the line (good for an Over). Fill short of the tick: his average stays under it (good for an Under).</p>
             </div>
             <div class="card">
+              <h3>History vs opponent &amp; live scores</h3>
+              <p>Each matchup card carries a <strong>History vs opponent</strong> block: how many times the teams have met this season and last with the recent scores, each team's home and road record this season with points scored and allowed per game, and each graded leader's own average against this opponent plus his home/away split for that stat. All of it is read from ESPN schedules and game logs — where the teams have not met, the card says so instead of guessing. Once games start, a gold line under the matchup header updates from ESPN about every minute with the live score, period and clock, or Final when the game ends. Live scores never change a grade — the board underneath stays the graded snapshot.</p>
+            </div>
+            <div class="card">
+              <h3>Injury impact — with / without</h3>
+              <p>When a player is Out or on Injured Reserve, the <strong>Injury impact</strong> block under a game's injury report shows how his teammates with graded props have actually performed in games he missed vs games he played this season, in the format "without him: 24.8 in 9 games · with him: 19.2 in 21 · line 21.5". Books usually price the teammate off his normal (with-him) average, so when the without-him data says he does more, that gap is the edge. Splits only appear with at least 3 games on each side and a 10% swing, and the Injury &amp; Availability analyst votes them on the prop cards — support when the without-him average clears the prop's side of the line, against when it falls short, both cited when different absences pull opposite ways.</p>
+            </div>
+            <div class="card">
               <h3>Averages &amp; hit rate</h3>
               <p><strong>Season avg</strong> is the player's average for the season. <strong>L10 / L5 / L2</strong> are his averages over his last 10, 5 and 2 games — recent form vs the whole season. <strong>Hit rate</strong> ("7 of last 10") counts how many of his last 10 games cleared the side shown. An average above the line plus a high hit rate is the desk's favorite shape.</p>
             </div>
@@ -524,7 +539,7 @@
             ncpgambling.org. Betting involves risk: set a budget, stick to it, and treat every pick — including the
             highest-graded ones — as entertainment, not income.
           </p>
-          <p style="font-size:12.5px;">Tester copy — board snapshot re-checked Thu Dec 17, 2026, 12:00pm ET, for games on Thu Dec 17, 2026. FanDuel has since moved Keenan Allen to 35.5 receiving yards (graded at 29.5) and George Kittle to 55.5 (graded at 53.5); Mike Evans remains Questionable (Achilles). Lines and prices will have moved again — confirm at your book.</p>
+          <p style="font-size:12.5px;">Tester copy — board snapshot re-checked Thu Dec 17, 2026, 2:30pm ET, for games on Thu Dec 17, 2026. FanDuel has since moved Keenan Allen to 35.5 receiving yards (graded at 29.5), George Kittle to 55.5 (graded at 53.5), and Mike Evans to 53.5 (graded at 55.5); Mike Evans remains Questionable (Achilles, re-verified on ESPN at 2:34pm ET). Lines and prices will have moved again — confirm at your book.</p>
         </footer>
       </main>
     </div>
@@ -535,21 +550,22 @@
          Data snapshot — the Betting Desk's verified graded prop board for
          Thu Dec 17, 2026 (32 props), graded Wed Dec 16, 2026 evening ET from
          FanDuel / PrizePicks / Underdog boards against game-log averages,
-         and re-checked Thu Dec 17, 2026, 12:00pm ET and again 2:00pm ET
+         and re-checked Thu Dec 17, 2026, 12:00pm ET, 2:00pm ET and again 2:30pm ET
          against FanDuel and the ESPN odds feed (PrizePicks full board
          is app-gated on web; only its Popular Picks strip is visible).
          Keenan Allen: graded at Over 29.5 receiving yards (7/10 last-10 hit
          rate) in the evening's verified checks; FanDuel has since moved his
-         line to 35.5 by the Dec 17 noon ET re-check (still 35.5 at 2:00pm ET) — the grade stays on 29.5 and the move is carried in
+         line to 35.5 by the Dec 17 noon ET re-check (still 35.5 at 2:30pm ET) — the grade stays on 29.5 and the move is carried in
          the `mv` field and shown as line movement, never as the graded line.
          Mike Evans: graded at Under 55.5 receiving yards; FanDuel moved his
-         line down to 53.5 by the Dec 17 2:00pm ET re-check — the grade stays
+         line down to 53.5 by the Dec 17 2:00pm ET re-check (still 53.5 at 2:30pm ET) — the grade stays
          on 55.5 and the move is carried in the `mv` field. His Questionable
-         status could not be re-verified at 2:00pm (no injury tag on the
-         ESPN feed or the FanDuel event page), so the graded availability
-         note is unchanged. NHL shots prices also moved at 2:00pm ET and
-         the `pr` fields carry the new prices (Seider -146, Robertson
-         -140, Svechnikov -130, Jarvis +142); Kittle held at 55.5/-113.
+         status was re-verified at 2:30pm ET on the ESPN game page
+         (Questionable — Achilles, Est. Return Dec 17), so the graded availability
+         note is unchanged. NHL shots prices at 2:30pm ET: Seider -146 and
+         Jarvis +142 held; Robertson moved -140 to -135 (3+ threshold on
+         FanDuel) and the `pr` field carries -135; Svechnikov -130 unchanged
+         as no direct Under price was shown (3+ was +102); Kittle held at 55.5/-113.
          No women's college basketball player props were posted on any board
          checked, so NCAAW honestly carries 0 graded props.
          Fields: p player, t team, o opponent, l league, s stat, ln graded
@@ -583,7 +599,7 @@
         {p:"Luguentz Dort",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points",ln:11.5,sd:"Less",pr:null,bk:"Underdog",gl:"ATL @ DEN · Thu 9:00pm ET",sa:9.6,a10:9.9,a5:9.6,a2:4,h:6,g:10,hm:false,rd:2,bb:false,g7:1},
         {p:"Artemi Panarin",t:"Los Angeles Kings",o:"Pittsburgh Penguins",l:"NHL",s:"Assists",ln:0.5,sd:"More",pr:null,bk:"PrizePicks",gl:"LA @ PIT · Thu 7:00pm ET",sa:0.74,a10:0.9,a5:0.8,a2:0.5,h:8,g:10,hm:false,rd:1,bb:false,g7:3},
         {p:"Moritz Seider",t:"Detroit Red Wings",o:"Washington Capitals",l:"NHL",s:"Shots",ln:1.5,sd:"Over",pr:-146,bk:"FanDuel",gl:"DET @ WSH · Thu 7:00pm ET",sa:2.12,a10:2.9,a5:3.6,a2:3.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
-        {p:"Jason Robertson",t:"Dallas Stars",o:"Edmonton Oilers",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:-140,bk:"FanDuel",gl:"DAL @ EDM · Thu 8:00pm ET",sa:3.38,a10:3.6,a5:3.8,a2:4.5,h:7,g:10,hm:false,rd:1,bb:false,g7:2},
+        {p:"Jason Robertson",t:"Dallas Stars",o:"Edmonton Oilers",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:-135,bk:"FanDuel",gl:"DAL @ EDM · Thu 8:00pm ET",sa:3.38,a10:3.6,a5:3.8,a2:4.5,h:7,g:10,hm:false,rd:1,bb:false,g7:2},
         {p:"Andrei Svechnikov",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Shots",ln:2.5,sd:"Under",pr:-130,bk:"FanDuel",gl:"CAR @ UTA · Thu 9:00pm ET",sa:2.81,a10:2.4,a5:3.2,a2:1.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
         {p:"Seth Jarvis",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:142,bk:"FanDuel",gl:"CAR @ UTA · Thu 9:00pm ET",sa:2.5,a10:3.4,a5:3.2,a2:2.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
         {p:"Connor McDavid",t:"Edmonton Oilers",o:"Dallas Stars",l:"NHL",s:"Points",ln:1.5,sd:"Less",pr:null,bk:"PrizePicks",gl:"DAL @ EDM · Thu 8:00pm ET",sa:2.08,a10:1.7,a5:1.6,a2:1,h:6,g:10,hm:true,rd:2,bb:false,g7:3},
@@ -746,6 +762,832 @@
           ]
         }
       };
+
+      /* =====================================================================
+         History vs opponent — head-to-head meetings (this season and last,
+         with recent scores), each team's home/away splits this season, and
+         each graded leader's average vs this opponent plus his home/away
+         split for the stat. All read from ESPN team schedules and player
+         game logs, checked Thu Dec 17, 2026; games on/before Dec 17 only.
+         Where a team pair has not met or a split could not be verified,
+         the field is absent and the card says so — nothing is invented.
+      ===================================================================== */
+      var HIST = {
+      "SF @ LAC · Thu 8:15pm ET": {
+            "nhl": false,
+            "away": {
+                  "team": "San Francisco 49ers",
+                  "home": {
+                        "w": 8,
+                        "l": 0,
+                        "otl": 0,
+                        "n": 8,
+                        "pf": 29.8,
+                        "pa": 16.2
+                  },
+                  "road": {
+                        "w": 4,
+                        "l": 1,
+                        "otl": 0,
+                        "n": 5,
+                        "pf": 31.6,
+                        "pa": 25.6
+                  }
+            },
+            "home": {
+                  "team": "Los Angeles Chargers",
+                  "home": {
+                        "w": 0,
+                        "l": 6,
+                        "otl": 0,
+                        "n": 6,
+                        "pf": 16.8,
+                        "pa": 30.2
+                  },
+                  "road": {
+                        "w": 2,
+                        "l": 5,
+                        "otl": 0,
+                        "n": 7,
+                        "pf": 18.6,
+                        "pa": 22.6
+                  }
+            },
+            "h2h": {
+                  "nThis": 0,
+                  "nLast": 0,
+                  "meetings": []
+            },
+            "players": {
+                  "Justin Herbert": {
+                        "haTxt": "home 194 · road 240.9 (pass+rush yards per game, this season; 5 home / 7 road games)"
+                  },
+                  "Omarion Hampton": {
+                        "haTxt": "home 8.3 · road 6.1 (receiving yards per game, this season; 6 home / 7 road games)"
+                  },
+                  "Keenan Allen": {
+                        "haTxt": "home 40.4 · road 51.3 (receiving yards per game, this season; 7 home / 6 road games)"
+                  },
+                  "Ladd McConkey": {
+                        "haTxt": "home 48 · road 56.8 (receiving yards per game, this season; 4 home / 6 road games)"
+                  }
+            }
+      },
+      "ATL @ DEN · Thu 9:00pm ET": {
+            "nhl": false,
+            "away": {
+                  "team": "Atlanta Hawks",
+                  "home": {
+                        "w": 6,
+                        "l": 5,
+                        "otl": 0,
+                        "n": 11,
+                        "pf": 114.8,
+                        "pa": 115.3
+                  },
+                  "road": {
+                        "w": 9,
+                        "l": 5,
+                        "otl": 0,
+                        "n": 14,
+                        "pf": 113.6,
+                        "pa": 109.7
+                  }
+            },
+            "home": {
+                  "team": "Denver Nuggets",
+                  "home": {
+                        "w": 5,
+                        "l": 4,
+                        "otl": 0,
+                        "n": 9,
+                        "pf": 116.9,
+                        "pa": 117.8
+                  },
+                  "road": {
+                        "w": 9,
+                        "l": 6,
+                        "otl": 0,
+                        "n": 15,
+                        "pf": 114.7,
+                        "pa": 114.8
+                  }
+            },
+            "h2h": {
+                  "nThis": 0,
+                  "nLast": 2,
+                  "meetings": [
+                        {
+                              "d": "Jan 10, 2026",
+                              "txt": "ATL 110 @ DEN 87",
+                              "season": "last"
+                        },
+                        {
+                              "d": "Dec 6, 2025",
+                              "txt": "DEN 134 @ ATL 133",
+                              "season": "last"
+                        }
+                  ]
+            },
+            "players": {
+                  "Nickeil Alexander-Walker": {
+                        "vsTxt": "vs Denver Nuggets: 26 points per game in 2 games (last season)",
+                        "haTxt": "home 20.7 · road 19.9 (points per game, this season; 11 home / 14 road games)"
+                  },
+                  "Aaron Wiggins": {
+                        "vsTxt": "vs Denver Nuggets: 12 points+rebounds+assists per game in 4 games (last season)",
+                        "haTxt": "home 23.1 · road 17.2 (points+rebounds+assists per game, this season; 11 home / 14 road games)"
+                  },
+                  "Onyeka Okongwu": {
+                        "vsTxt": "vs Denver Nuggets: 9 rebounds+assists per game in 2 games (last season)",
+                        "haTxt": "home 10.1 · road 10.8 (rebounds+assists per game, this season; 11 home / 14 road games)"
+                  },
+                  "Luguentz Dort": {
+                        "vsTxt": "vs Denver Nuggets: 6.2 points per game in 4 games (last season)",
+                        "haTxt": "home 8.1 · road 10.8 (points per game, this season; 10 home / 13 road games)"
+                  }
+            }
+      },
+      "LA @ PIT · Thu 7:00pm ET": {
+            "nhl": true,
+            "away": {
+                  "team": "Los Angeles Kings",
+                  "home": {
+                        "w": 6,
+                        "l": 10,
+                        "otl": 0,
+                        "n": 16,
+                        "pf": 3.0,
+                        "pa": 3.4
+                  },
+                  "road": {
+                        "w": 7,
+                        "l": 6,
+                        "otl": 2,
+                        "n": 15,
+                        "pf": 2.9,
+                        "pa": 3.1
+                  }
+            },
+            "home": {
+                  "team": "Pittsburgh Penguins",
+                  "home": {
+                        "w": 8,
+                        "l": 8,
+                        "otl": 1,
+                        "n": 17,
+                        "pf": 3.2,
+                        "pa": 3.5
+                  },
+                  "road": {
+                        "w": 6,
+                        "l": 10,
+                        "otl": 1,
+                        "n": 17,
+                        "pf": 3.0,
+                        "pa": 3.3
+                  }
+            },
+            "h2h": {
+                  "nThis": 1,
+                  "nLast": 2,
+                  "meetings": [
+                        {
+                              "d": "Nov 8, 2026",
+                              "txt": "PIT 5 @ LA 2",
+                              "season": "this"
+                        },
+                        {
+                              "d": "Nov 9, 2025",
+                              "txt": "LA 3 @ PIT 2",
+                              "season": "last"
+                        },
+                        {
+                              "d": "Oct 17, 2025",
+                              "txt": "PIT 4 @ LA 2",
+                              "season": "last"
+                        }
+                  ]
+            },
+            "players": {
+                  "Artemi Panarin": {
+                        "vsTxt": "vs Pittsburgh Penguins: 1 assists per game in 1 game (this season)",
+                        "haTxt": "home 0.9 · road 0.6 (assists per game, this season; 15 home / 12 road games)"
+                  }
+            }
+      },
+      "DET @ WSH · Thu 7:00pm ET": {
+            "nhl": true,
+            "away": {
+                  "team": "Detroit Red Wings",
+                  "home": {
+                        "w": 6,
+                        "l": 10,
+                        "otl": 3,
+                        "n": 19,
+                        "pf": 2.7,
+                        "pa": 3.1
+                  },
+                  "road": {
+                        "w": 5,
+                        "l": 7,
+                        "otl": 2,
+                        "n": 14,
+                        "pf": 2.4,
+                        "pa": 3.3
+                  }
+            },
+            "home": {
+                  "team": "Washington Capitals",
+                  "home": {
+                        "w": 9,
+                        "l": 7,
+                        "otl": 0,
+                        "n": 16,
+                        "pf": 3.8,
+                        "pa": 3.6
+                  },
+                  "road": {
+                        "w": 9,
+                        "l": 6,
+                        "otl": 0,
+                        "n": 15,
+                        "pf": 3.7,
+                        "pa": 3.0
+                  }
+            },
+            "h2h": {
+                  "nThis": 0,
+                  "nLast": 3,
+                  "meetings": [
+                        {
+                              "d": "Jan 30, 2026",
+                              "txt": "WSH 4 @ DET 3",
+                              "season": "last"
+                        },
+                        {
+                              "d": "Dec 21, 2025",
+                              "txt": "WSH 2 @ DET 3",
+                              "season": "last"
+                        },
+                        {
+                              "d": "Dec 20, 2025",
+                              "txt": "DET 5 @ WSH 2",
+                              "season": "last"
+                        }
+                  ]
+            },
+            "players": {
+                  "Moritz Seider": {
+                        "vsTxt": "vs Washington Capitals: 2.7 shots per game in 3 games (last season)",
+                        "haTxt": "home 2.3 · road 1.9 (shots per game, this season; 19 home / 14 road games)"
+                  }
+            }
+      },
+      "DAL @ EDM · Thu 8:00pm ET": {
+            "nhl": true,
+            "away": {
+                  "team": "Dallas Stars",
+                  "home": {
+                        "w": 12,
+                        "l": 7,
+                        "otl": 0,
+                        "n": 19,
+                        "pf": 3.0,
+                        "pa": 2.7
+                  },
+                  "road": {
+                        "w": 8,
+                        "l": 3,
+                        "otl": 2,
+                        "n": 13,
+                        "pf": 3.3,
+                        "pa": 2.5
+                  }
+            },
+            "home": {
+                  "team": "Edmonton Oilers",
+                  "home": {
+                        "w": 9,
+                        "l": 5,
+                        "otl": 2,
+                        "n": 16,
+                        "pf": 3.4,
+                        "pa": 3.3
+                  },
+                  "road": {
+                        "w": 15,
+                        "l": 3,
+                        "otl": 2,
+                        "n": 20,
+                        "pf": 3.8,
+                        "pa": 2.4
+                  }
+            },
+            "h2h": {
+                  "nThis": 0,
+                  "nLast": 3,
+                  "meetings": [
+                        {
+                              "d": "Mar 13, 2026",
+                              "txt": "EDM 2 @ DAL 7",
+                              "season": "last"
+                        },
+                        {
+                              "d": "Nov 26, 2025",
+                              "txt": "DAL 8 @ EDM 3",
+                              "season": "last"
+                        },
+                        {
+                              "d": "Nov 5, 2025",
+                              "txt": "EDM 3 @ DAL 4",
+                              "season": "last"
+                        }
+                  ]
+            },
+            "players": {
+                  "Jason Robertson": {
+                        "vsTxt": "vs Dallas Stars: 4 shots per game in 3 games (last season)",
+                        "haTxt": "home 3 · road 3.9 (shots per game, this season; 19 home / 13 road games)"
+                  },
+                  "Connor McDavid": {
+                        "vsTxt": "vs Dallas Stars: 1 points per game in 3 games (last season)",
+                        "haTxt": "home 2.1 · road 2 (points per game, this season; 16 home / 20 road games)"
+                  }
+            }
+      },
+      "CAR @ UTA · Thu 9:00pm ET": {
+            "nhl": true,
+            "away": {
+                  "team": "Carolina Hurricanes",
+                  "home": {
+                        "w": 13,
+                        "l": 2,
+                        "otl": 2,
+                        "n": 17,
+                        "pf": 4.1,
+                        "pa": 1.9
+                  },
+                  "road": {
+                        "w": 13,
+                        "l": 2,
+                        "otl": 1,
+                        "n": 16,
+                        "pf": 4.3,
+                        "pa": 2.2
+                  }
+            },
+            "home": {
+                  "team": "Utah Mammoth",
+                  "home": {
+                        "w": 9,
+                        "l": 3,
+                        "otl": 3,
+                        "n": 15,
+                        "pf": 3.3,
+                        "pa": 2.9
+                  },
+                  "road": {
+                        "w": 10,
+                        "l": 10,
+                        "otl": 1,
+                        "n": 21,
+                        "pf": 3.3,
+                        "pa": 3.8
+                  }
+            },
+            "h2h": {
+                  "nThis": 0,
+                  "nLast": 2,
+                  "meetings": [
+                        {
+                              "d": "Apr 11, 2026",
+                              "txt": "CAR 4 @ UTA 1",
+                              "season": "last"
+                        },
+                        {
+                              "d": "Jan 30, 2026",
+                              "txt": "UTA 4 @ CAR 5",
+                              "season": "last"
+                        }
+                  ]
+            },
+            "players": {
+                  "Sebastian Aho": {
+                        "vsTxt": "vs Utah Mammoth: 0 assists per game in 2 games (last season)",
+                        "haTxt": "home 0.8 · road 0.8 (assists per game, this season; 18 home / 15 road games)"
+                  },
+                  "Seth Jarvis": {
+                        "vsTxt": "vs Utah Mammoth: 2 shots per game in 2 games (last season)",
+                        "haTxt": "home 2.5 · road 2.5 (shots per game, this season; 14 home / 8 road games)"
+                  },
+                  "Andrei Svechnikov": {
+                        "vsTxt": "vs Utah Mammoth: 4.5 shots per game in 2 games (last season)",
+                        "haTxt": "home 3.2 · road 2.4 (shots per game, this season; 16 home / 15 road games)"
+                  }
+            }
+      },
+      "Grambling @ Duke · Thu 8:00pm ET": {
+            "nhl": false,
+            "away": {
+                  "team": "Grambling Tigers",
+                  "home": {
+                        "w": 4,
+                        "l": 1,
+                        "otl": 0,
+                        "n": 5,
+                        "pf": 94.8,
+                        "pa": 73.2
+                  },
+                  "road": {
+                        "w": 2,
+                        "l": 4,
+                        "otl": 0,
+                        "n": 6,
+                        "pf": 66.5,
+                        "pa": 77.5
+                  }
+            },
+            "home": {
+                  "team": "Duke Blue Devils",
+                  "home": {
+                        "w": 7,
+                        "l": 2,
+                        "otl": 0,
+                        "n": 9,
+                        "pf": 83.1,
+                        "pa": 64.3
+                  },
+                  "road": {
+                        "w": 2,
+                        "l": 0,
+                        "otl": 0,
+                        "n": 2,
+                        "pf": 75.5,
+                        "pa": 63.0
+                  }
+            },
+            "h2h": {
+                  "nThis": 0,
+                  "nLast": 0,
+                  "meetings": []
+            },
+            "players": {
+                  "Joaquim Boumtje Boumtje": {
+                        "haTxt": "home 6.5 · road 1 (rebounds per game, this season; 10 home / 1 road games)"
+                  },
+                  "Dame Sarr": {
+                        "haTxt": "home 9.9 · road 10 (points per game, this season; 10 home / 1 road games)"
+                  },
+                  "John Blackwell": {
+                        "haTxt": "home 12 · road 11 (points per game, this season; 10 home / 1 road games)"
+                  }
+            }
+      },
+      "Bethune-Cookman @ Iowa · Thu 9:00pm ET": {
+            "nhl": false,
+            "away": {
+                  "team": "Bethune-Cookman Wildcats",
+                  "home": {
+                        "w": 1,
+                        "l": 1,
+                        "otl": 0,
+                        "n": 2,
+                        "pf": 79.0,
+                        "pa": 71.5
+                  },
+                  "road": {
+                        "w": 0,
+                        "l": 8,
+                        "otl": 0,
+                        "n": 8,
+                        "pf": 68.5,
+                        "pa": 83.5
+                  }
+            },
+            "home": {
+                  "team": "Iowa Hawkeyes",
+                  "home": {
+                        "w": 5,
+                        "l": 4,
+                        "otl": 0,
+                        "n": 9,
+                        "pf": 78.6,
+                        "pa": 63.6
+                  },
+                  "road": {
+                        "w": 2,
+                        "l": 0,
+                        "otl": 0,
+                        "n": 2,
+                        "pf": 75.0,
+                        "pa": 65.5
+                  }
+            },
+            "h2h": {
+                  "nThis": 0,
+                  "nLast": 0,
+                  "meetings": []
+            },
+            "players": {
+                  "Tate Sage": {
+                        "haTxt": "home 9.4 · road 8 (points per game, this season; 9 home / 2 road games)"
+                  },
+                  "Isaia Howard": {
+                        "haTxt": "home 7.8 · road 7.5 (rebounds+assists per game, this season; 9 home / 2 road games)"
+                  }
+            }
+      }
+};
+
+      /* =====================================================================
+         With/without splits — for teammates of players listed Out or on
+         Injured Reserve: the graded player's average in games the out
+         player MISSED (wAvg, wN games) vs games he PLAYED (vAvg, vN),
+         this season, from ESPN game logs checked Thu Dec 17, 2026.
+         Only splits with at least 3 games on each side are stored.
+      ===================================================================== */
+      var WW = {
+      "Justin Herbert": [
+            {
+                  "out": "Daiyan Henley",
+                  "wAvg": 231.7,
+                  "wN": 3,
+                  "vAvg": 217.9,
+                  "vN": 9
+            },
+            {
+                  "out": "Derwin James Jr.",
+                  "wAvg": 220.1,
+                  "wN": 9,
+                  "vAvg": 225.0,
+                  "vN": 3
+            }
+      ],
+      "Omarion Hampton": [
+            {
+                  "out": "Daiyan Henley",
+                  "wAvg": 7.5,
+                  "wN": 4,
+                  "vAvg": 7.0,
+                  "vN": 9
+            },
+            {
+                  "out": "Derwin James Jr.",
+                  "wAvg": 7.2,
+                  "wN": 10,
+                  "vAvg": 7.0,
+                  "vN": 3
+            }
+      ],
+      "Ladd McConkey": [
+            {
+                  "out": "Daiyan Henley",
+                  "wAvg": 61.8,
+                  "wN": 4,
+                  "vAvg": 47.7,
+                  "vN": 6
+            },
+            {
+                  "out": "Derwin James Jr.",
+                  "wAvg": 50.0,
+                  "wN": 7,
+                  "vAvg": 61.0,
+                  "vN": 3
+            }
+      ],
+      "Quentin Johnston": [
+            {
+                  "out": "Daiyan Henley",
+                  "wAvg": 46.5,
+                  "wN": 4,
+                  "vAvg": 33.2,
+                  "vN": 8
+            },
+            {
+                  "out": "Derwin James Jr.",
+                  "wAvg": 43.1,
+                  "wN": 9,
+                  "vAvg": 21.3,
+                  "vN": 3
+            }
+      ],
+      "Charlie Kolar": [
+            {
+                  "out": "Daiyan Henley",
+                  "wAvg": 5.5,
+                  "wN": 4,
+                  "vAvg": 20.7,
+                  "vN": 7
+            }
+      ],
+      "Keaton Mitchell": [
+            {
+                  "out": "Daiyan Henley",
+                  "wAvg": 1.0,
+                  "wN": 3,
+                  "vAvg": 20.2,
+                  "vN": 9
+            },
+            {
+                  "out": "Derwin James Jr.",
+                  "wAvg": 11.1,
+                  "wN": 9,
+                  "vAvg": 28.3,
+                  "vN": 3
+            }
+      ],
+      "Nickeil Alexander-Walker": [
+            {
+                  "out": "Jalen Johnson",
+                  "wAvg": 25.8,
+                  "wN": 4,
+                  "vAvg": 19.2,
+                  "vN": 21
+            },
+            {
+                  "out": "CJ McCollum",
+                  "wAvg": 18.9,
+                  "wN": 11,
+                  "vAvg": 21.4,
+                  "vN": 14
+            },
+            {
+                  "out": "Asa Newell",
+                  "wAvg": 20.4,
+                  "wN": 20,
+                  "vAvg": 19.6,
+                  "vN": 5
+            }
+      ],
+      "Aaron Wiggins": [
+            {
+                  "out": "Jalen Johnson",
+                  "wAvg": 20.0,
+                  "wN": 4,
+                  "vAvg": 19.8,
+                  "vN": 21
+            },
+            {
+                  "out": "CJ McCollum",
+                  "wAvg": 19.5,
+                  "wN": 11,
+                  "vAvg": 20.1,
+                  "vN": 14
+            },
+            {
+                  "out": "Asa Newell",
+                  "wAvg": 20.4,
+                  "wN": 20,
+                  "vAvg": 17.2,
+                  "vN": 5
+            }
+      ],
+      "Onyeka Okongwu": [
+            {
+                  "out": "Jalen Johnson",
+                  "wAvg": 12.8,
+                  "wN": 4,
+                  "vAvg": 10.0,
+                  "vN": 21
+            },
+            {
+                  "out": "CJ McCollum",
+                  "wAvg": 10.3,
+                  "wN": 11,
+                  "vAvg": 10.6,
+                  "vN": 14
+            },
+            {
+                  "out": "Asa Newell",
+                  "wAvg": 10.2,
+                  "wN": 20,
+                  "vAvg": 11.8,
+                  "vN": 5
+            }
+      ],
+      "Luguentz Dort": [
+            {
+                  "out": "Jalen Johnson",
+                  "wAvg": 12.5,
+                  "wN": 4,
+                  "vAvg": 9.0,
+                  "vN": 19
+            },
+            {
+                  "out": "CJ McCollum",
+                  "wAvg": 10.7,
+                  "wN": 9,
+                  "vAvg": 8.9,
+                  "vN": 14
+            },
+            {
+                  "out": "Asa Newell",
+                  "wAvg": 9.4,
+                  "wN": 18,
+                  "vAvg": 10.2,
+                  "vN": 5
+            }
+      ],
+      "Dyson Daniels": [
+            {
+                  "out": "Jalen Johnson",
+                  "wAvg": 12.2,
+                  "wN": 4,
+                  "vAvg": 7.5,
+                  "vN": 21
+            },
+            {
+                  "out": "CJ McCollum",
+                  "wAvg": 9.3,
+                  "wN": 11,
+                  "vAvg": 7.4,
+                  "vN": 14
+            },
+            {
+                  "out": "Asa Newell",
+                  "wAvg": 8.4,
+                  "wN": 20,
+                  "vAvg": 7.6,
+                  "vN": 5
+            }
+      ],
+      "Nikola Jokic": [
+            {
+                  "out": "Spencer Jones",
+                  "wAvg": 23.6,
+                  "wN": 13,
+                  "vAvg": 24.6,
+                  "vN": 11
+            }
+      ],
+      "Jamal Murray": [
+            {
+                  "out": "Spencer Jones",
+                  "wAvg": 25.0,
+                  "wN": 12,
+                  "vAvg": 26.3,
+                  "vN": 11
+            }
+      ],
+      "Cam Johnson": [
+            {
+                  "out": "Spencer Jones",
+                  "wAvg": 3.5,
+                  "wN": 10,
+                  "vAvg": 3.2,
+                  "vN": 11
+            }
+      ],
+      "Moritz Seider": [
+            {
+                  "out": "Mason Appleton",
+                  "wAvg": 2.1,
+                  "wN": 25,
+                  "vAvg": 2.2,
+                  "vN": 8
+            }
+      ],
+      "Connor McDavid": [
+            {
+                  "out": "Zach Hyman",
+                  "wAvg": 2.0,
+                  "wN": 22,
+                  "vAvg": 2.2,
+                  "vN": 14
+            },
+            {
+                  "out": "Filip Hallander",
+                  "wAvg": 2.0,
+                  "wN": 21,
+                  "vAvg": 2.1,
+                  "vN": 15
+            }
+      ],
+      "Jason Robertson": [
+            {
+                  "out": "Tyler Myers",
+                  "wAvg": 3.2,
+                  "wN": 4,
+                  "vAvg": 3.4,
+                  "vN": 28
+            },
+            {
+                  "out": "Radek Faksa",
+                  "wAvg": 3.3,
+                  "wN": 9,
+                  "vAvg": 3.4,
+                  "vN": 23
+            },
+            {
+                  "out": "Lian Bichsel",
+                  "wAvg": 3.6,
+                  "wN": 14,
+                  "vAvg": 3.2,
+                  "vN": 18
+            }
+      ]
+};
     </script>
 
     <script>
@@ -907,6 +1749,55 @@
           takes.push({ role: "Injury & Availability", verdict: "mixed",
             reason: p.p + " carries no availability flag on the graded board, and this game is not on the desk's ESPN feed, so no injury report was returned for it — no injury concern on file, so no injury edge either way. Re-check the report before tip." });
         }
+
+        // With/without splits — this player's production in games a teammate
+        // listed Out/IR missed vs played (ESPN game logs, this season).
+        // Stored splits already carry >=3 games a side; a >=10% swing is
+        // material. The desk supports the prop when the without-him average
+        // lands on the prop's side of the line, opposes when it falls short,
+        // and cites both directions when teammates pull opposite ways. The
+        // player's own availability flag always keeps its verdict.
+        var wwList = (typeof WW !== "undefined" && WW[p.p]) || [];
+        var wwFav = null, wwAgainst = null, wwInfo = null;
+        wwList.forEach(function (s) {
+          if (s.wN < 3 || s.vN < 3 || !s.vAvg) return;
+          var rel = (s.wAvg - s.vAvg) / s.vAvg;
+          if (Math.abs(rel) < 0.10) return;
+          var cls = "info";
+          if (over) {
+            if (s.wAvg > s.vAvg && s.wAvg >= p.ln) cls = "fav";
+            else if (s.wAvg < s.vAvg && s.wAvg <= p.ln) cls = "against";
+          } else {
+            if (s.wAvg < s.vAvg && s.wAvg <= p.ln) cls = "fav";
+            else if (s.wAvg > s.vAvg && s.wAvg >= p.ln) cls = "against";
+          }
+          var mag = Math.abs(rel), slot = cls === "fav" ? wwFav : cls === "against" ? wwAgainst : wwInfo;
+          if (!slot || mag > slot.mag) {
+            var rec = { s: s, mag: mag };
+            if (cls === "fav") wwFav = rec; else if (cls === "against") wwAgainst = rec; else wwInfo = rec;
+          }
+        });
+        if (wwFav || wwAgainst || wwInfo) {
+          var injTake = null;
+          for (var ti = takes.length - 1; ti >= 0; ti--) { if (takes[ti].role === "Injury & Availability") { injTake = takes[ti]; break; } }
+          if (injTake) {
+            var wwTxt = function (s) {
+              return "without " + s.out + " (out for this game) he averages " + s.wAvg + " " + p.s.toLowerCase() + " in " + s.wN + " games this season vs " + s.vAvg + " in " + s.vN + " with him \u2014 the " + p.ln + " line prices his normal, with-him role";
+            };
+            var wwParts = [];
+            if (wwFav) wwParts.push("With/without boost: " + wwTxt(wwFav.s) + ".");
+            if (wwAgainst) wwParts.push("With/without warning: " + wwTxt(wwAgainst.s) + ".");
+            if (!wwFav && !wwAgainst && wwInfo) wwParts.push("With/without note: " + wwTxt(wwInfo.s) + ".");
+            var ownFlag = !!p.av;
+            if (!ownFlag && ctx) ctx.injuries.forEach(function (i) { if (i.player === p.p) ownFlag = true; });
+            if (!ownFlag) {
+              if (wwFav && wwAgainst) injTake.verdict = "mixed";
+              else if (wwFav) injTake.verdict = "support";
+              else if (wwAgainst) injTake.verdict = "oppose";
+            }
+            injTake.reason = wwParts.join(" ") + " " + injTake.reason;
+          }
+        }
         // Rest & Travel
         if (p.bb === true) { takes.push({ role: "Rest & Travel", verdict: "oppose", reason: "Second night of a back-to-back — fatigue risk is priced into the grade." }); }
         else if (p.hm === true && (p.rd || 0) >= 2) { takes.push({ role: "Rest & Travel", verdict: "support", reason: "Home game with " + p.rd + " rest days" + (p.g7 != null ? "; " + p.g7 + " game(s) in the last 7 days" : "") + "." }); }
@@ -1029,7 +1920,7 @@
           "</div>" +
           (p.factors.length ? '<p class="why">Why this grade: ' + esc(p.factors.join(" · ")) + "</p>" : "") +
           '<details class="analysts"><summary>Analyst desk — ' + sup + " support · " + opp + " oppose · " + mix + " mixed</summary><ul>" + lis + "</ul></details>" +
-          '<p class="why" style="margin-top:6px;">Checked Thu Dec 17, 2026, 12:00pm ET · Grade score ' + p.score + "/100</p>" +
+          '<p class="why" style="margin-top:6px;">Checked Thu Dec 17, 2026, 2:30pm ET · Grade score ' + p.score + "/100</p>" +
         "</article>";
       }
 
@@ -1144,7 +2035,8 @@
             '<div class="vs"><div class="teambox" style="background:' + aColor + '"><div class="abbr">' + esc(awayAbbr) + '</div><div class="tn">' + esc(awayName) + '</div><div class="tc">' + (ctx && ctx.awayRec ? "Record " + esc(ctx.awayRec) + " · " : "") + 'Away</div></div>' +
             '<div class="vsmark"><span class="at">@</span><span class="tm">Thu ' + esc(g.time) + "</span></div>" +
             '<div class="teambox" style="background:' + hColor + ';text-align:right;"><div class="abbr">' + esc(homeAbbr) + '</div><div class="tn">' + esc(homeName) + '</div><div class="tc">' + (ctx && ctx.homeRec ? "Record " + esc(ctx.homeRec) + " · " : "") + "Home</div></div></div>" +
-            '<p class="mu-sub">' + esc(LEAGUE_LABEL[g.league]) + (ctx && ctx.venue ? " · " + esc(ctx.venue) : "") + " · " + legs.length + " graded props</p>";
+            '<p class="mu-sub">' + esc(LEAGUE_LABEL[g.league]) + (ctx && ctx.venue ? " · " + esc(ctx.venue) : "") + " · " + legs.length + " graded props</p>" +
+            '<p class="livestat" data-gkey="' + esc(g.label) + '" style="display:none;"></p>';
           var lineTiles =
             '<div class="linetiles">' +
             '<div class="linetile"><div class="lab">Spread</div><div class="v">' + (ctx ? esc(ctx.spread) : "—") + "</div></div>" +
@@ -1178,6 +2070,50 @@
               return '<div class="inj"><span class="pl"><strong>' + esc(inj.player) + "</strong> <span>(" + esc(inj.team) + ')</span></span><span class="st' + (q ? " q" : "") + '">' + esc(inj.status) + "</span></div>";
             }).join("") + "</div>";
           }
+
+          var history = "";
+          var H = (typeof HIST !== "undefined") ? HIST[g.label] : null;
+          if (H) {
+            var recStr = function (sp) { return sp.w + "-" + sp.l + (H.nhl && sp.otl ? "-" + sp.otl : ""); };
+            var splitStr = function (nm, sp) {
+              return "<strong>" + esc(nm) + ":</strong> home " + recStr(sp.home) + " (" + sp.home.pf + " scored, " + sp.home.pa + " allowed per game) \u00b7 road " + recStr(sp.road) + " (" + sp.road.pf + " scored, " + sp.road.pa + " allowed per game)";
+            };
+            var h2hTxt;
+            if (!H.h2h.nThis && !H.h2h.nLast) {
+              h2hTxt = "These two teams have not met this season or last on ESPN's schedules \u2014 no head-to-head history to grade from.";
+            } else {
+              h2hTxt = "Met " + H.h2h.nThis + " time" + (H.h2h.nThis === 1 ? "" : "s") + " this season" +
+                (H.h2h.nLast ? " and " + H.h2h.nLast + " time" + (H.h2h.nLast === 1 ? "" : "s") + " last season" : "") + "." +
+                (H.h2h.meetings.length ? " Recent: " + H.h2h.meetings.map(function (m) { return esc(m.d) + " \u2014 " + esc(m.txt) + (m.season === "last" ? " (last season)" : ""); }).join(" \u00b7 ") + "." : "");
+            }
+            var plines = legs.slice(0, 4).map(function (p) {
+              var ph = H.players[p.p];
+              if (!ph) return "";
+              var bits = [];
+              if (ph.vsTxt) bits.push(esc(ph.vsTxt));
+              if (ph.haTxt) bits.push(esc(ph.haTxt));
+              return bits.length ? '<p class="histp"><strong>' + esc(p.p) + ":</strong> " + bits.join(" \u00b7 ") + "</p>" : "";
+            }).join("");
+            history = '<h4 class="mu-h">History vs opponent</h4><div class="histbox">' +
+              '<p class="histp"><strong>Head-to-head:</strong> ' + h2hTxt + "</p>" +
+              '<p class="histp"><strong>Home/away splits (this season):</strong><br>' + splitStr(H.away.team, H.away) + "<br>" + splitStr(H.home.team, H.home) + "</p>" +
+              (plines ? '<p class="histp" style="margin-bottom:2px;"><strong>Graded leaders vs this opponent:</strong></p>' + plines : "") +
+              '<p class="muted-note" style="margin:6px 0 0;">History from ESPN team schedules and player game logs, checked Thu Dec 17, 2026; averages are per game played.</p></div>';
+          }
+          var injuryImpact = "";
+          var wwLines = [];
+          legs.forEach(function (p) {
+            var list = (typeof WW !== "undefined" && WW[p.p]) || [];
+            list.forEach(function (s) {
+              if (s.wN < 3 || s.vN < 3 || !s.vAvg) return;
+              if (Math.abs(s.wAvg - s.vAvg) / s.vAvg < 0.10) return;
+              wwLines.push('<p class="histp"><strong>' + esc(p.p) + "</strong> without " + esc(s.out) + ": <strong>" + s.wAvg + "</strong> " + esc(p.s.toLowerCase()) + " per game in " + s.wN + " games \u00b7 with him: " + s.vAvg + " in " + s.vN + " \u00b7 line " + p.ln + "</p>");
+            });
+          });
+          if (wwLines.length) {
+            injuryImpact = '<h4 class="mu-h">Injury impact \u2014 with / without</h4><div class="histbox">' + wwLines.join("") +
+              '<p class="muted-note" style="margin:6px 0 0;">From ESPN game logs this season: each graded teammate\'s average in games the out player missed vs games he played. Books usually price the teammate off his normal (with-him) average, so a real gap is the edge. Splits need at least 3 games on each side and a 10% swing to appear.</p></div>';
+          }
           var maxAvg = Math.max.apply(null, legs.map(function (p) { return p.sa || 0; }).concat([1]));
           var bars = legs.slice(0, 4).map(function (p) {
             var isAway = p.t === g.awayTeam;
@@ -1189,7 +2125,7 @@
                 return '<div class="bar avgbar"><i style="width:' + aw + '%;background:var(--sky)"></i><span class="linetick" style="left:' + lw + '%"></span></div>'; })() + "</div>";
           }).join("");
           var graded = '<h4 class="mu-h">Graded leaders on this board</h4><p class="muted-note" style="margin:0 0 2px;">Team-color bar = grade /100 · blue bar = season average, white tick = the line</p><div class="leaderbar">' + bars + "</div>";
-          return '<article class="matchup">' + head + lineTiles + form + leaders + injuries + graded + "</article>";
+          return '<article class="matchup">' + head + lineTiles + form + history + leaders + injuries + injuryImpact + graded + "</article>";
         }).join("");
       })();
 
@@ -1200,7 +2136,7 @@
           var list = RANKED.filter(function (p) { return p.l === lg; });
           var body = list.length
             ? list.map(function (p, i) { return propCard(p, i + 1); }).join("")
-            : '<div class="card" style="color:var(--dim);font-size:14.5px;line-height:1.55;">No graded props for Thu Dec 17 — no women\'s college basketball player props were posted on FanDuel or PrizePicks when the board was re-checked Thu Dec 17, 2026, 12:00pm ET. Nothing is invented to fill this section.</div>';
+            : '<div class="card" style="color:var(--dim);font-size:14.5px;line-height:1.55;">No graded props for Thu Dec 17 — no women\'s college basketball player props were posted on FanDuel or PrizePicks when the board was re-checked Thu Dec 17, 2026, 2:30pm ET. Nothing is invented to fill this section.</div>';
           return '<div id="' + lg.toLowerCase() + '" style="margin-top:22px;"><h3 class="display" style="font-size:24px;text-transform:uppercase;margin:0 0 10px;">' +
             esc(LEAGUE_LABEL[lg]) + ' <span style="color:var(--dim);font-size:16px;">· ' + list.length + " props</span></h3>" + body + "</div>";
         }).join("");
@@ -1325,6 +2261,107 @@
           b.addEventListener("click", function () { currentSize = parseInt(b.getAttribute("data-size"), 10); renderSet(); });
         });
         renderSet();
+      })();
+
+      /* ---------- live scores layer (ESPN scoreboards; scores/status only) ----------
+         Polls the ESPN public scoreboards every 60 seconds while the page is
+         open and updates each matchup card's status line and the Live Window
+         rows in place: live score with period/clock, Final, or the start
+         time. It never touches a graded prop, line or grade — the snapshot
+         stays exactly as graded. Every step is guarded: a failed fetch or
+         any error leaves the page exactly as it was. */
+      (function () {
+        try {
+          if (typeof fetch !== "function") return;
+          var stamp = $("livestamp");
+          var games = gameList();
+          var statusByLabel = {};
+          var PATHS = { NBA: "basketball/nba", NFL: "football/nfl", NHL: "hockey/nhl", NCAAM: "basketball/mens-college-basketball", NCAAW: "basketball/womens-college-basketball" };
+          function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(); }
+          function nameHit(cardName, espnName) {
+            var a = norm(cardName), b = norm(espnName);
+            return !!a && !!b && (a === b || b.indexOf(a) === 0 || a.indexOf(b) === 0);
+          }
+          function findEvent(events, g) {
+            var ctx = GAMECTX[g.label];
+            var awayNames = [g.awayTeam, ctx ? ctx.awayTeam : ""], homeNames = [g.homeTeam, ctx ? ctx.homeTeam : ""];
+            for (var i = 0; i < events.length; i++) {
+              var comp = events[i].competitions && events[i].competitions[0];
+              if (!comp || !comp.competitors) continue;
+              var aw = null, hm = null;
+              comp.competitors.forEach(function (c) { if (c.homeAway === "away") aw = c; else if (c.homeAway === "home") hm = c; });
+              if (!aw || !hm || !aw.team || !hm.team) continue;
+              var aOk = awayNames.some(function (n) { return nameHit(n, aw.team.displayName); });
+              var hOk = homeNames.some(function (n) { return nameHit(n, hm.team.displayName); });
+              if (aOk && hOk) return { ev: events[i], aw: aw, hm: hm };
+            }
+            return null;
+          }
+          function scoreOf(c) {
+            if (c.score == null) return "0";
+            return typeof c.score === "object" ? (c.score.displayValue || "0") : String(c.score);
+          }
+          function statusText(found, g) {
+            var comp = found.ev.competitions[0];
+            var st = comp.status || found.ev.status || {};
+            var type = st.type || {};
+            var line = found.aw.team.displayName + " " + scoreOf(found.aw) + " @ " + found.hm.team.displayName + " " + scoreOf(found.hm);
+            if (type.state === "in") return "LIVE \u00b7 " + line + (type.shortDetail ? " \u00b7 " + type.shortDetail : "");
+            if (type.state === "post") return "Final \u00b7 " + line;
+            return "Starts Thu " + g.time + " ET \u00b7 " + (type.detail || "");
+          }
+          function applyLive() {
+            games.forEach(function (g) {
+              var txt = statusByLabel[g.label];
+              if (!txt) return;
+              var el = document.querySelector('[data-gkey="' + g.label + '"]');
+              if (el) { el.textContent = txt; el.style.display = ""; }
+            });
+            Array.prototype.forEach.call(document.querySelectorAll("#glance-live .lrow"), function (row) {
+              var strong = row.querySelector("strong");
+              if (!strong) return;
+              var key = strong.textContent.trim(), g = null;
+              games.forEach(function (x) { if ((x.awayTeam + " @ " + x.homeTeam) === key) g = x; });
+              if (!g || !statusByLabel[g.label]) return;
+              var s = row.querySelector(".livestat-live");
+              if (!s) { s = document.createElement("span"); s.className = "livestat-live"; row.appendChild(s); }
+              s.textContent = " \u2014 " + statusByLabel[g.label];
+            });
+          }
+          function poll() {
+            try {
+              var leagues = [];
+              games.forEach(function (g) { if (PATHS[g.league] && leagues.indexOf(g.league) < 0) leagues.push(g.league); });
+              if (!leagues.length) return;
+              var remaining = leagues.length, anyOk = false;
+              leagues.forEach(function (lg) {
+                var url = "https://site.api.espn.com/apis/site/v2/sports/" + PATHS[lg] + "/scoreboard?dates=20261217" +
+                  (lg === "NCAAM" || lg === "NCAAW" ? "&groups=50&limit=300" : "&limit=100");
+                fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+                  anyOk = true;
+                  var events = (d && d.events) || [];
+                  games.forEach(function (g) {
+                    if (g.league !== lg) return;
+                    var found = findEvent(events, g);
+                    if (found) statusByLabel[g.label] = statusText(found, g);
+                  });
+                }).catch(function () {}).then(function () {
+                  remaining--;
+                  if (remaining === 0) {
+                    try { applyLive(); } catch (e) {}
+                    if (anyOk && stamp) {
+                      var now = new Date(), pad = function (n) { return String(n).padStart(2, "0"); };
+                      stamp.textContent = "Live scores: updated " + pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+                      stamp.style.display = "";
+                    }
+                  }
+                });
+              });
+            } catch (e) {}
+          }
+          poll();
+          setInterval(poll, 60000);
+        } catch (e) { /* the graded snapshot stays as-is */ }
       })();
     </script>
   </body>

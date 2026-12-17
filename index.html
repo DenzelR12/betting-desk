@@ -371,7 +371,7 @@
           <div class="snapbar" role="status">
             <span class="gold">BOARD SNAPSHOT</span>
             <span><strong>Thu Dec 17, 2026</strong> games · <strong>32 graded props</strong></span>
-            <span class="snap-hide">Lines &amp; averages checked <strong>Wed Dec 16, 2026, evening ET</strong> (FanDuel / PrizePicks / Underdog boards vs game logs)</span>
+            <span class="snap-hide">Lines &amp; averages checked <strong>Thu Dec 17, 2026, 12:00pm ET</strong> (FanDuel + ESPN odds feed re-checked; PrizePicks full board is app-gated on web, so its graded lines are unchanged from the Dec 16 grading)</span>
             <span>Lines move — confirm at your book before betting.</span>
           </div>
 
@@ -524,7 +524,7 @@
             ncpgambling.org. Betting involves risk: set a budget, stick to it, and treat every pick — including the
             highest-graded ones — as entertainment, not income.
           </p>
-          <p style="font-size:12.5px;">Tester copy — board snapshot from Wed Dec 16, 2026, evening ET, for games on Thu Dec 17, 2026. Lines and prices are as checked then and will have moved.</p>
+          <p style="font-size:12.5px;">Tester copy — board snapshot re-checked Thu Dec 17, 2026, 12:00pm ET, for games on Thu Dec 17, 2026. FanDuel has since moved Keenan Allen to 35.5 receiving yards (graded at 29.5) and George Kittle to 55.5 (graded at 53.5); Mike Evans remains Questionable (Achilles). Lines and prices will have moved again — confirm at your book.</p>
         </footer>
       </main>
     </div>
@@ -534,10 +534,12 @@
       /* =====================================================================
          Data snapshot — the Betting Desk's verified graded prop board for
          Thu Dec 17, 2026 (32 props), graded Wed Dec 16, 2026 evening ET from
-         FanDuel / PrizePicks / Underdog boards against game-log averages.
+         FanDuel / PrizePicks / Underdog boards against game-log averages,
+         and re-checked Thu Dec 17, 2026, 12:00pm ET against FanDuel and
+         the ESPN odds feed (PrizePicks full board is app-gated on web).
          Keenan Allen: graded at Over 29.5 receiving yards (7/10 last-10 hit
          rate) in the evening's verified checks; FanDuel has since moved his
-         line to 33.5 — the grade stays on 29.5 and the move is carried in
+         line to 35.5 by the Dec 17 noon ET re-check — the grade stays on 29.5 and the move is carried in
          the `mv` field and shown as line movement, never as the graded line.
          No women's college basketball player props were posted on any board
          checked, so NCAAW honestly carries 0 graded props.
@@ -552,9 +554,9 @@
       var PROPS = [
         {p:"Justin Herbert",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Pass+Rush Yards",ln:248.5,sd:"Less",pr:null,bk:"PrizePicks",gl:"SF @ LAC · Thu 8:15pm ET",sa:221.3,a10:222.4,a5:215,a2:266,h:8,g:10,hm:true,rd:3,bb:false,g7:1},
         {p:"Omarion Hampton",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:8.5,sd:"Less",pr:null,bk:"PrizePicks",gl:"SF @ LAC · Thu 8:15pm ET",sa:7.2,a10:7.2,a5:6,a2:3.5,h:8,g:10,hm:true,rd:3,bb:false,g7:1},
-        {p:"George Kittle",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:53.5,sd:"Over",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",sa:55.7,a10:55,a5:48.2,a2:39,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
+        {p:"George Kittle",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:53.5,sd:"Over",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",mv:55.5,sa:55.7,a10:55,a5:48.2,a2:39,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
         {p:"Brock Purdy",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Pass Attempts",ln:30,sd:"Less",pr:null,bk:"PrizePicks",gl:"SF @ LAC · Thu 8:15pm ET",sa:29.3,a10:29.6,a5:28.2,a2:31,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
-        {p:"Keenan Allen",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:29.5,sd:"Over",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",mv:33.5,sa:45.5,a10:49.1,a5:48,a2:64,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
+        {p:"Keenan Allen",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:29.5,sd:"Over",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",mv:35.5,sa:45.5,a10:49.1,a5:48,a2:64,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
         {p:"Mike Evans",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:55.5,sd:"Under",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",av:"Questionable — Achilles",sa:64,a10:64,a5:62.8,a2:36,h:6,g:10,hm:false,rd:3,bb:false,g7:1},
         {p:"Ladd McConkey",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:63.5,sd:"Under",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",sa:53.3,a10:53.3,a5:66.6,a2:86,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
         {p:"Quentin Johnston",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:42.5,sd:"Under",pr:-113,bk:"FanDuel",gl:"SF @ LAC · Thu 8:15pm ET",sa:37.7,a10:42.8,a5:38.4,a2:77.5,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
@@ -625,7 +627,7 @@
         "ATL @ DEN · Thu 9:00pm ET": {
           awayTeam: "Atlanta Hawks", homeTeam: "Denver Nuggets",
           awayAbbr: "ATL", homeAbbr: "DEN", awayRec: "15-10", homeRec: "14-10",
-          venue: "Ball Arena", spread: "DEN -5.5", total: 233.5, mlAway: 165, mlHome: -198, provider: "DraftKings",
+          venue: "Ball Arena", spread: "DEN -4.5", total: 233.5, mlAway: 165, mlHome: -198, provider: "DraftKings",
           formAway: "L 127-119 vs IND · W 107-98 vs PHI · L 111-97 vs BOS · W 121-114 vs POR · L 124-106 vs PHX",
           formHome: "L 119-103 vs PHI · W 115-102 vs SAC · L 142-117 vs GS · W 137-123 vs UTAH · W 120-111 vs POR",
           injuries: [
@@ -724,7 +726,7 @@
         "Grambling @ Duke · Thu 8:00pm ET": {
           awayTeam: "Grambling Tigers", homeTeam: "Duke Blue Devils",
           awayAbbr: "GRAM", homeAbbr: "DUKE", awayRec: "6-5", homeRec: "9-2",
-          venue: "Cameron Indoor Stadium", spread: "DUKE -34.5", total: 147.5, mlAway: 7800, mlHome: null, provider: "DraftKings",
+          venue: "Cameron Indoor Stadium", spread: "DUKE -35.5", total: 147.5, mlAway: 7800, mlHome: null, provider: "DraftKings",
           formAway: "W 70-59 vs USM · L 81-71 vs HOW · L 64-56 vs TNST · W 78-51 vs JVCU · W 81-80 OT vs NOLA",
           formHome: "W 77-63 vs CONN · W 74-63 vs FLA · W 78-46 vs HARV · W 74-63 vs UGA · W 80-69 vs CAM",
           injuries: [],
@@ -1018,7 +1020,7 @@
           "</div>" +
           (p.factors.length ? '<p class="why">Why this grade: ' + esc(p.factors.join(" · ")) + "</p>" : "") +
           '<details class="analysts"><summary>Analyst desk — ' + sup + " support · " + opp + " oppose · " + mix + " mixed</summary><ul>" + lis + "</ul></details>" +
-          '<p class="why" style="margin-top:6px;">Checked Wed Dec 16, 2026, evening ET · Grade score ' + p.score + "/100</p>" +
+          '<p class="why" style="margin-top:6px;">Checked Thu Dec 17, 2026, 12:00pm ET · Grade score ' + p.score + "/100</p>" +
         "</article>";
       }
 
@@ -1189,7 +1191,7 @@
           var list = RANKED.filter(function (p) { return p.l === lg; });
           var body = list.length
             ? list.map(function (p, i) { return propCard(p, i + 1); }).join("")
-            : '<div class="card" style="color:var(--dim);font-size:14.5px;line-height:1.55;">No graded props for Thu Dec 17 — no women\'s college basketball player props were posted on FanDuel, PrizePicks or Underdog when the board was checked Wed Dec 16 evening ET. Nothing is invented to fill this section.</div>';
+            : '<div class="card" style="color:var(--dim);font-size:14.5px;line-height:1.55;">No graded props for Thu Dec 17 — no women\'s college basketball player props were posted on FanDuel or PrizePicks when the board was re-checked Thu Dec 17, 2026, 12:00pm ET. Nothing is invented to fill this section.</div>';
           return '<div id="' + lg.toLowerCase() + '" style="margin-top:22px;"><h3 class="display" style="font-size:24px;text-transform:uppercase;margin:0 0 10px;">' +
             esc(LEAGUE_LABEL[lg]) + ' <span style="color:var(--dim);font-size:16px;">· ' + list.length + " props</span></h3>" + body + "</div>";
         }).join("");

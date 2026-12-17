@@ -343,6 +343,7 @@
       <a href="#builder">Pick Builder</a>
       <a href="#matchups">Matchups</a>
       <a href="#board">Prop Board</a>
+      <a href="#help">Help</a>
     </div>
     <div class="shell">
       <nav class="side" aria-label="Desk sections">
@@ -359,6 +360,7 @@
           <a class="navlink" href="#nhl">NHL</a>
           <a class="navlink" href="#ncaam">Men's CBB</a>
           <a class="navlink" href="#ncaaw">Women's CBB</a>
+          <a class="navlink" href="#help">Help — What It All Means</a>
         </div>
         <p class="note">Read-only tester copy. Browse the picks, build sets, and open matchups — the board itself is a fixed snapshot and can't be changed from here.</p>
       </nav>
@@ -442,6 +444,69 @@
           <h2 class="secttl">The Full Board — 32 Graded Props</h2>
           <p class="sectsub">Every prop on the snapshot, grouped by league and ranked by grade. Each card shows season, last 10, last 5 and last 2 averages against the line, the last-10 hit rate, travel/rest context, and all seven analyst desks' verdicts with their reasons.</p>
           <div id="leagueboards"></div>
+        </section>
+
+
+        <!-- ============ HELP ============ -->
+        <section class="block" id="help">
+          <h2 class="secttl">Help — What Everything Means</h2>
+          <p class="sectsub">Every number, bar, color and label on this desk, explained in plain language. If a symbol is not covered here, it is decoration.</p>
+
+          <div class="grid2" style="margin-top:14px;">
+            <div class="card">
+              <h3>The grade (0–100)</h3>
+              <p>Each prop gets one score out of 100. It blends: the player's average against the line, how often he has cleared that line in his last 10 games, his last 5 and last 2 form, the matchup, injuries, and rest/travel. <strong>95 is an elite edge, 55 is a coin flip with a lean, under 50 the desk would pass.</strong> The grade is the desk's opinion score — it is not a win percentage and it is never a guarantee.</p>
+            </div>
+            <div class="card">
+              <h3>Confidence pills</h3>
+              <p><span class="pill high">High</span> the desk's strongest grades. <span class="pill medium">Medium</span> a real lean, worth a look. <span class="pill low">Low</span> close to a coin flip — in a set only as a payout booster, never as an anchor.</p>
+            </div>
+            <div class="card">
+              <h3>The bars in Matchups</h3>
+              <p><strong>Leader bars (Assists, Rebounds, …)</strong> compare the two teams' leaders head-to-head: the bigger average gets a full bar, the other fills in proportion. Green vs blue is just away vs home colors.</p>
+              <p style="margin-top:8px;"><strong>Graded leaders</strong> carry two bars per player:</p>
+              <div class="bar"><i style="width:95%;background:#7c3aed"></i></div>
+              <p style="margin:4px 0 0;">Team-color bar = <strong>the grade</strong>. 95 fills 95%.</p>
+              <div class="bar avgbar"><i style="width:62%;background:var(--sky)"></i><span class="linetick" style="left:80%"></span></div>
+              <p style="margin:4px 0 0;">Blue bar = <strong>season average</strong>, white tick = <strong>the line</strong>. Fill past the tick: his average clears the line (good for an Over). Fill short of the tick: his average stays under it (good for an Under).</p>
+            </div>
+            <div class="card">
+              <h3>Averages &amp; hit rate</h3>
+              <p><strong>Season avg</strong> is the player's average for the season. <strong>L10 / L5 / L2</strong> are his averages over his last 10, 5 and 2 games — recent form vs the whole season. <strong>Hit rate</strong> ("7 of last 10") counts how many of his last 10 games cleared the side shown. An average above the line plus a high hit rate is the desk's favorite shape.</p>
+            </div>
+            <div class="card">
+              <h3>Lines, sides &amp; prices</h3>
+              <p>The <strong>line</strong> is the number to beat (29.5 receiving yards). <strong>Over</strong> means he finishes above it, <strong>Under</strong> below it. The <strong>price</strong> is the cost: −114 means risk $114 to win $100; +150 means $100 wins $150. A line with a tag like "33.5" struck through moved since the board was graded — the graded play is the number the card is built on.</p>
+            </div>
+            <div class="card">
+              <h3>Form strips (W / L chips)</h3>
+              <p>Under each team in Matchups, the strip is its last five games in order: green <strong>W</strong> chips are wins, brick <strong>L</strong> chips are losses, with the scores. It shows who is hot and who is stumbling into the game — the same form the Matchup analyst grades from.</p>
+            </div>
+            <div class="card">
+              <h3>Injuries</h3>
+              <p>Chips show each player's status: <strong>Out</strong> and <strong>Injured Reserve</strong> — he is not playing. <strong>Questionable</strong> and <strong>Day-To-Day</strong> (amber) — a game-time decision; a prop on a questionable player can die at warmups, so the desk grades it down. "No injuries listed" means the feed carried none for that game, not a promise everyone is healthy.</p>
+            </div>
+            <div class="card">
+              <h3>The seven analysts</h3>
+              <p>Every prop card is voted on by seven desks: <strong>Stats</strong> (averages vs line), <strong>Matchup</strong> (opponent and pace), <strong>Injury &amp; Availability</strong>, <strong>Rest &amp; Travel</strong> (back-to-backs, road trips), <strong>Line Movement</strong> (which way the market is pushing), <strong>Trends</strong> (recent form), and <strong>Bookmaker</strong> (price and value). A green chip means that desk <strong>supports</strong> the play, brick means it <strong>opposes</strong> — tap a card open and each vote gives its reason.</p>
+            </div>
+            <div class="card">
+              <h3>How the book sees it</h3>
+              <p>The bookmaker panel prices your set the way the sportsbook does. <strong>Implied probability</strong> is the chance the price itself claims. <strong>Vig (juice)</strong> is the book's built-in cut — around 4–6% is normal. <strong>Payout vs true odds</strong> compares what the set pays against the desk's own estimate of its real chance; when legs share a game, a <strong>correlation</strong> warning appears, because one game script can lift or sink those legs together.</p>
+            </div>
+            <div class="card">
+              <h3>Pick sets</h3>
+              <p><strong>Best Picks (3–9)</strong> are the day's highest-graded props, one leg per player, built at the size you choose. The <strong>20-pick lottery</strong> is exactly that — a long-shot ticket with a big payout and a small real chance, included because it is fun, not because it is likely. Combined odds and the desk's honest chance estimate sit under every set.</p>
+            </div>
+            <div class="card">
+              <h3>Game tiles</h3>
+              <p><strong>Spread</strong> — the favorite's handicap (win by more than this). <strong>Total</strong> — combined points, bet over or under. <strong>Moneyline</strong> — who wins, straight up. A dash (—) means that market was not on the feed for that game when the board was checked.</p>
+            </div>
+            <div class="card">
+              <h3>Freshness</h3>
+              <p>The board is a <strong>snapshot</strong>: the time at the top is when lines and averages were checked. The page is rebuilt about every 2 hours — reload it to see the newest board. Lines move constantly and can differ at your book, so always confirm the number before you bet. Nothing on this desk is a lock; the full disclaimer sits at the bottom of the page.</p>
+            </div>
+          </div>
         </section>
 
         <footer class="disc" aria-label="Responsible gambling disclaimer">

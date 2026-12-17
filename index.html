@@ -81,6 +81,9 @@
       #a2hs-panel { background: var(--surface); border-bottom: 1px solid var(--border); border-left: 3px solid var(--accent); color: var(--text); padding: 12px 16px; font-size: 14px; line-height: 1.55; }
       #a2hs-panel p { margin: 0 0 6px; }
       #a2hs-panel p:last-child { margin-bottom: 0; }
+      #ptr-pill { position: fixed; top: 10px; left: 50%; transform: translate(-50%, -64px); z-index: 1200; background: var(--surface); color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 7px 16px; font-family: "Barlow", sans-serif; font-size: 13.5px; font-weight: 700; white-space: nowrap; opacity: 0; pointer-events: none; box-shadow: 0 6px 18px rgba(0,0,0,.4); transition: opacity .15s ease; }
+      #ptr-pill.on { opacity: 1; }
+      html.ptr-app { overscroll-behavior-y: none; }
       main { flex: 1 1 auto; min-width: 0; padding: 18px 18px 0; max-width: 1180px; margin: 0 auto; width: 100%; }
       .topnav { display: none; }
 
@@ -386,6 +389,7 @@
       <a href="#help">Help</a>
       <button type="button" class="a2hs-btn" data-a2hs>Add to Home Screen</button>
     </div>
+    <div id="ptr-pill" aria-hidden="true">Pull to refresh</div>
     <div id="a2hs-panel" hidden role="note">
       <p><strong>Install the Betting Desk:</strong> tap the Share button, then “Add to Home Screen” — the desk opens full-screen like an app, with its own icon.</p>
       <p style="color:var(--dim);">On Android and Chrome, this button installs the desk directly whenever the browser offers it — no panel needed.</p>
@@ -590,7 +594,7 @@
             </div>
             <div class="card">
               <h3>Freshness</h3>
-              <p>The board is a <strong>snapshot</strong>: the time at the top is when lines and averages were checked. The page is rebuilt about every 2 hours — reload it to see the newest board. Lines move constantly and can differ at your book, so always confirm the number before you bet. Nothing on this desk is a lock; the full disclaimer sits at the bottom of the page.</p>
+              <p>The board is a <strong>snapshot</strong>: the time at the top is when lines and averages were checked. The page is rebuilt about every 2 hours — reload it to see the newest board. Lines move constantly and can differ at your book, so always confirm the number before you bet. Nothing on this desk is a lock; the full disclaimer sits at the bottom of the page. In the home-screen app, pull down from the top to reload the latest board.</p>
             </div>
           </div>
         </section>
@@ -2963,6 +2967,69 @@
             });
           });
         } catch (e) { /* the install UI must never break the board */ }
+      })();
+
+      /* ---------- pull to refresh (home-screen app only) ----------
+         In a regular browser tab, Safari/Chrome already provide their own
+         reload behaviour, so this gesture arms only when the page runs
+         standalone (installed). A pull that starts at the very top and
+         passes ~70px shows the pill — "Release to refresh" past the
+         threshold; releasing there reloads, releasing short of it snaps
+         the pill away with no reload. It never touches the live-scores
+         layer or any graded content. */
+      (function () {
+        try {
+          var standalone = false;
+          try {
+            standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+          } catch (e) {}
+          if (!standalone) return;
+          var pill = document.getElementById("ptr-pill");
+          if (!pill) return;
+          try { document.documentElement.classList.add("ptr-app"); } catch (e) {}
+          var THRESH = 70, startY = null, dist = 0, pulling = false;
+          function showPill(text, dy) {
+            pill.textContent = text;
+            pill.style.transform = "translate(-50%, " + dy + "px)";
+            pill.classList.add("on");
+          }
+          function hidePill() {
+            pill.classList.remove("on");
+            pill.style.transform = "";
+          }
+          document.addEventListener("touchstart", function (e) {
+            try {
+              if (window.scrollY <= 0 && e.touches && e.touches.length === 1) {
+                startY = e.touches[0].clientY; dist = 0; pulling = true;
+              } else { pulling = false; startY = null; }
+            } catch (err) {}
+          }, { passive: true });
+          document.addEventListener("touchmove", function (e) {
+            try {
+              if (!pulling || startY == null || !e.touches || !e.touches.length) return;
+              dist = e.touches[0].clientY - startY;
+              if (dist <= 0 || window.scrollY > 0) { hidePill(); return; }
+              if (e.cancelable) e.preventDefault();
+              var dy = Math.min(dist / 2, 56) - 56;
+              showPill(dist >= THRESH ? "Release to refresh" : "Pull to refresh", dy);
+            } catch (err) {}
+          }, { passive: false });
+          function endPull() {
+            try {
+              if (!pulling) return;
+              pulling = false;
+              if (dist >= THRESH) {
+                showPill("Refreshing…", 0);
+                setTimeout(function () { try { window.location.reload(); } catch (err) {} }, 300);
+              } else {
+                hidePill();
+              }
+              dist = 0; startY = null;
+            } catch (err) {}
+          }
+          document.addEventListener("touchend", endPull, { passive: true });
+          document.addEventListener("touchcancel", endPull, { passive: true });
+        } catch (e) { /* pull-to-refresh must never break the board */ }
       })();
     </script>
   </body>

@@ -456,7 +456,7 @@
         <!-- ============ PROP BOARD ============ -->
         <section class="block" id="board">
           <h2 class="secttl">The Full Board — 32 Graded Props</h2>
-          <p class="sectsub">Every prop on the snapshot, grouped by league and ranked by grade. Each card shows season, last 10, last 5 and last 2 averages against the line, the last-10 hit rate, travel/rest context, and all nine analyst desks' verdicts with their reasons.</p>
+          <p class="sectsub">Every prop on the snapshot, grouped by league and ranked by grade. Each card shows season, last 10, last 5 and last 2 averages against the line, the last-10 hit rate, travel/rest context, and all ten analyst desks' verdicts with their reasons.</p>
           <div id="leagueboards"></div>
         </section>
 
@@ -523,12 +523,16 @@
               <p>Chips show each player's status: <strong>Out</strong> and <strong>Injured Reserve</strong> — he is not playing. <strong>Questionable</strong> and <strong>Day-To-Day</strong> (amber) — a game-time decision; a prop on a questionable player can die at warmups, so the desk grades it down. "No injuries listed" means the feed carried none for that game, not a promise everyone is healthy.</p>
             </div>
             <div class="card">
-              <h3>The nine analysts</h3>
-              <p>Every prop card is voted on by nine desks: <strong>Stats</strong> (averages vs line), <strong>Matchup</strong> (opponent and pace), <strong>Injury &amp; Availability</strong>, <strong>Rest &amp; Travel</strong> (back-to-backs, road trips), <strong>Line Movement</strong> (which way the market is pushing), <strong>Trends</strong> (recent form), <strong>Bookmaker</strong> (price and value), <strong>Trade Impact</strong> (recent trades and the rotation holes they leave — it votes only when a trade touches the player's team), and <strong>End of Day</strong> (the post-mortem desk — it votes from the desk's own graded results and the adjustments in effect, and only where a real pattern exists). A green chip means that desk <strong>supports</strong> the play, brick means it <strong>opposes</strong> — tap a card open and each vote gives its reason.</p>
+              <h3>The ten analysts</h3>
+              <p>Every prop card is voted on by ten desks: <strong>Stats</strong> (averages vs line), <strong>Matchup</strong> (opponent and pace), <strong>Injury &amp; Availability</strong>, <strong>Rest &amp; Travel</strong> (back-to-backs, road trips), <strong>Line Movement</strong> (which way the market is pushing), <strong>Trends</strong> (recent form), <strong>Bookmaker</strong> (price and value), <strong>Trade Impact</strong> (recent trades and the rotation holes they leave — it votes only when a trade touches the player's team), <strong>End of Day</strong> (the post-mortem desk — it votes from the desk's own graded results and the adjustments in effect, and only where a real pattern exists), and <strong>Usage</strong> (minutes and usage redistribution — it votes only where an absence or pace read is on record for the player). A green chip means that desk <strong>supports</strong> the play, brick means it <strong>opposes</strong> — tap a card open and each vote gives its reason.</p>
             </div>
             <div class="card">
               <h3>End of Day analyst</h3>
               <p>The desk's ninth analyst works the night shift. After the final whistle it grades <strong>every pick against the final box scores</strong> — each prop marked hit or miss on the number the player actually posted — and writes the review in the <strong>End of Day</strong> section: the day's record, how the Best Picks sets did, and a <strong>cause for every miss</strong> with the number behind it (minutes lost, a line that moved away before tip, an availability surprise, a teammate's return cutting usage — never just "an off night"). The patterns it finds become the <strong>adjustments in effect</strong>, which stand until a later review replaces them. From the next day, the End of Day desk also <strong>votes on prop cards</strong>: where a stored pattern fits — same player, stat type, side or league — it votes with the pattern and cites the actual graded record behind it (a pattern that went 1–4 gets an oppose with the 1–4 in the reason). Where no pattern exists, its take says so plainly instead of inventing one. And nothing is graded retroactively: the day's grades stay exactly as they were when posted — the review only changes what the desk does next.</p>
+            </div>
+            <div class="card">
+              <h3>Usage analyst</h3>
+              <p>The <strong>Usage</strong> analyst — the desk's tenth — reads <strong>minutes and usage redistribution</strong>. When a rotation player is Out, his minutes, shots, rebounds and assists do not vanish — they flow to the teammates who remain, and their props were priced for the full-strength rotation. The desk votes that flow: a teammate in line for elevated minutes and volume gets an <strong>oppose</strong> on his Unders (more run pushes him over the number) and the reverse when a role shrinks — a starter returning from injury, or a bench player dropping back out of the starting five, cuts the minutes of the players who covered for him. <strong>Opponent pace</strong> is the counterweight: a slow, controlled half-court opponent trims possessions for everyone, which can blunt a minutes bump without erasing it — tonight's Atlanta reads say exactly that about Denver. The full note for a game sits in the <strong>Usage</strong> block on its matchup card. The desk votes <strong>only where a read is on record</strong> — an absence on the game's injury report or a pace note for the game — and it never projects a minutes number or a usage rate, because it has no such feed: its reasons cite the absence and pace facts only. Where nothing is on record for a player, its take says so.</p>
             </div>
             <div class="card">
               <h3>How the book sees it</h3>
@@ -1818,6 +1822,43 @@
         adjustments: [],
         review: null
       };
+      /* =====================================================================
+         Usage — the tenth analyst's reads. The desk's lens is minutes and
+         usage redistribution: when a rotation player is OUT, his minutes,
+         shots, rebounds and assists flow to the teammates who remain, and
+         their props were priced for the full-strength rotation. Opponent
+         pace is the counterweight — a slow, half-court opponent trims
+         possessions for everyone. Role shifts (new starter, a return from
+         injury cutting others' usage) are the same read in reverse.
+
+         USAGE is keyed by player name: { game, stat, side,
+         verdict: "support" | "oppose" | "mixed", note }. The Usage
+         analyst votes the stored verdict when the read fits the prop
+         (player match; stat and side also match where present) and
+         quotes the note as its reason. USAGE_GAME_NOTES holds the full
+         per-game usage note, keyed by game label, rendered as the Usage
+         block on that game's matchup card. The desk NEVER projects a
+         minutes number or a usage rate — it has no such feed; every read
+         cites only the absence and pace facts on record. Carried forward
+         by the 30-minute refresh, which refreshes a game's reads when
+         that game's OUT list changes in its injury re-check.
+         Seeded Dec 17, 2026 from Denzel's usage note for ATL @ DEN,
+         cross-checked against this game's injury report in GAMECTX
+         (Jalen Johnson and CJ McCollum both Out for Atlanta).
+      ===================================================================== */
+      var USAGE = {
+        "Nickeil Alexander-Walker": { game: "ATL @ DEN · Thu 9:00pm ET", stat: "Points", side: "Less", verdict: "oppose",
+          note: "Atlanta is short-handed on the wing and in the backcourt — Jalen Johnson and CJ McCollum are both Out on this game's injury report — so Alexander-Walker stands to see elevated minutes and shot volume, which works against the Less on his points (graded 21.5 on this board; the 20.5 Demon under is tighter still). Denver plays at a slower, more controlled half-court pace, which trims possessions — a real counterweight, but it does not erase the minutes bump." },
+        "Aaron Wiggins": { game: "ATL @ DEN · Thu 9:00pm ET", stat: "Points+Rebounds+Assists", side: "Less", verdict: "oppose",
+          note: "Same short-handed Atlanta rotation: with Jalen Johnson and CJ McCollum Out on this game's injury report, Wiggins is in line for elevated minutes and shot volume, which works against the Under 22.5 on his points + rebounds + assists. Denver's slower, controlled half-court pace is the counterweight, but the extra run comes first." },
+        "Onyeka Okongwu": { game: "ATL @ DEN · Thu 9:00pm ET", stat: "Rebounds+Assists", side: "Less", verdict: "oppose",
+          note: "Jalen Johnson's absence opens up extra rebounding opportunities for Okongwu in the frontcourt — Johnson is Atlanta's top rebounder on this game's leader board at 8.9 a game, and those boards have to land somewhere — even against a tough matchup with Nikola Jokic. More glass chances work against the Less 11.5 on his rebounds + assists." }
+      };
+      /* Per-game usage notes for matchup cards, keyed by game label —
+         Denzel's Dec 17 note for ATL @ DEN, lightly formatted. */
+      var USAGE_GAME_NOTES = {
+        "ATL @ DEN · Thu 9:00pm ET": "Usage considerations: because Atlanta is short-handed on the wing and in the backcourt, Aaron Wiggins (Under 22.5 PRA) and Nickeil Alexander-Walker (Under 20.5 Points — Demon) could see elevated minutes and shot volume, though Denver plays at a slower, more controlled half-court pace. For Onyeka Okongwu (Under 11.5 Rebounds + Assists), the absence of Jalen Johnson opens up extra rebounding opportunities in the frontcourt, even against a tough matchup with Nikola Jokić."
+      };
     </script>
 
     <script>
@@ -1891,7 +1932,7 @@
           : { form: ctx.formHome, rec: ctx.homeRec, name: p.o, teamName: ctx.homeTeam };
       }
 
-      /* ---------- analyst team (same nine desks, same rules as the main desk) ----------
+      /* ---------- analyst team (same ten desks, same rules as the main desk) ----------
          Every desk returns a real verdict with a reason on every prop.
          Matchup grades from the opponent's last-five form and season record
          in GAMECTX; Injury & Availability grades from the same game's injury
@@ -2116,6 +2157,37 @@
           } else {
             takes.push({ role: "End of Day", verdict: "mixed",
               reason: "No graded history on this pattern yet — the first review lands after tonight's games. Once the End of Day analyst has graded a night, patterns like this one get a real vote here, with the record behind it." });
+          }
+        })();
+        // Usage — the tenth desk. It reads minutes and usage
+        // redistribution: when a rotation player is out, his minutes,
+        // shots, rebounds and assists flow to the teammates who remain,
+        // with opponent pace as the counterweight. It votes the stored
+        // verdict where a USAGE read fits this prop (player match; stat
+        // and side also match where the read carries them) and quotes
+        // the read as its reason. Where only a game usage note exists,
+        // or nothing is on record at all, it renders an explicit mixed
+        // take — it never projects a minutes number or a usage rate,
+        // because the desk has no such feed.
+        (function () {
+          var u = (typeof USAGE !== "undefined" && USAGE) ? USAGE[p.p] : null;
+          if (u) {
+            var fitsStat = !u.stat || u.stat === p.s;
+            var grp = (p.sd === "Over" || p.sd === "More") ? "over" : "under";
+            var want = u.side ? String(u.side).toLowerCase() : null;
+            var fitsSide = !want || ((want === "over" || want === "more") ? grp === "over" : (want === "under" || want === "less") ? grp === "under" : u.side === p.sd);
+            if (fitsStat && fitsSide) {
+              takes.push({ role: "Usage", verdict: u.verdict, reason: u.note });
+              return;
+            }
+          }
+          var hasGameNote = (typeof USAGE_GAME_NOTES !== "undefined" && USAGE_GAME_NOTES) ? !!USAGE_GAME_NOTES[p.gl] : false;
+          if (hasGameNote) {
+            takes.push({ role: "Usage", verdict: "mixed",
+              reason: "A usage note is on record for this game (see the Usage block on the matchup card), but no read in it names " + p.p + " — this desk votes only where a read names the player, so no vote on this prop." });
+          } else {
+            takes.push({ role: "Usage", verdict: "mixed",
+              reason: "No minutes/usage shift on record for this player tonight — no absence, role change or pace note on file moves his minutes or volume, so this desk has nothing to vote on." });
           }
         })();
         return takes;
@@ -2441,6 +2513,12 @@
                 '<p class="muted-note" style="margin:6px 0 0;">Old-team lines are 2026-27 per-game averages from Basketball-Reference / ESPN season data, checked Thu Dec 17, 2026 (games through Dec 16). A new-team line appears only after a player actually plays for his new team — the desk never projects post-trade numbers.</p></div>';
             }
           }
+          var usageImpact = "";
+          if (typeof USAGE_GAME_NOTES !== "undefined" && USAGE_GAME_NOTES[g.label]) {
+            usageImpact = '<h4 class="mu-h">Usage</h4><div class="histbox">' +
+              '<p class="histp">' + esc(USAGE_GAME_NOTES[g.label]) + "</p>" +
+              '<p class="muted-note" style="margin:6px 0 0;">The Usage desk (the tenth analyst) reads minutes and usage redistribution: when a rotation player is out, his minutes, shots, rebounds and assists flow to the teammates who remain. It votes only from absences and pace on record — it never projects a minutes number or a usage rate.</p></div>';
+          }
           var maxAvg = Math.max.apply(null, legs.map(function (p) { return p.sa || 0; }).concat([1]));
           var bars = legs.slice(0, 4).map(function (p) {
             var isAway = p.t === g.awayTeam;
@@ -2452,7 +2530,7 @@
                 return '<div class="bar avgbar"><i style="width:' + aw + '%;background:var(--sky)"></i><span class="linetick" style="left:' + lw + '%"></span></div>'; })() + "</div>";
           }).join("");
           var graded = '<h4 class="mu-h">Graded leaders on this board</h4><p class="muted-note" style="margin:0 0 2px;">Team-color bar = grade /100 · blue bar = season average, white tick = the line</p><div class="leaderbar">' + bars + "</div>";
-          return '<article class="matchup">' + head + lineTiles + form + history + leaders + injuries + injuryImpact + tradeImpact + graded + "</article>";
+          return '<article class="matchup">' + head + lineTiles + form + history + leaders + injuries + injuryImpact + tradeImpact + usageImpact + graded + "</article>";
         }).join("");
       })();
 
@@ -2569,9 +2647,9 @@
           '<p style="font-size:12.5px;color:var(--dim);line-height:1.6;margin:14px 0 0;">Why the payout is set where it is: the advertised number looks big because the joint chance shrinks with every leg — but the payout is set <em>below</em> the fair odds for that chance. Each priced leg already carries juice (a −113 leg implies 53.1% for a coin-flip market), pick\'em platforms pay from a fixed table that sits below true odds, and correlated legs let the book pay less than the independent math says. That difference, multiplied across the set, is how the book wins long-term even when it loses individual sets.</p></div>';
       }
       function renderTeam(legs) {
-        var roles = ["Stats", "Trends", "Matchup", "Injury & Availability", "Rest & Travel", "Line Movement", "Bookmaker", "Trade Impact", "End of Day"];
+        var roles = ["Stats", "Trends", "Matchup", "Injury & Availability", "Rest & Travel", "Line Movement", "Bookmaker", "Trade Impact", "End of Day", "Usage"];
         $("teampanel").innerHTML = '<h3 class="display" style="font-size:24px;text-transform:uppercase;margin:22px 0 0;">The analyst team on this set</h3>' +
-          '<p style="color:var(--dim);font-size:14px;margin:4px 0 0;">Nine desks read every pick, and every desk gives a verdict with a reason — open any pick\'s “Analyst desk” line to read them. This is the team\'s vote on the set above.</p>' +
+          '<p style="color:var(--dim);font-size:14px;margin:4px 0 0;">Ten desks read every pick, and every desk gives a verdict with a reason — open any pick\'s “Analyst desk” line to read them. This is the team\'s vote on the set above.</p>' +
           '<div class="team">' + roles.map(function (role) {
             var takes = legs.map(function (p) { return p.analysts.filter(function (a) { return a.role === role; })[0]; }).filter(Boolean);
             var sup = takes.filter(function (a) { return a.verdict === "support"; }).length;

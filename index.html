@@ -1103,7 +1103,7 @@
           var maxAvg = Math.max.apply(null, legs.map(function (p) { return p.sa || 0; }).concat([1]));
           var bars = legs.slice(0, 4).map(function (p) {
             var isAway = p.t === g.awayTeam;
-            var w = Math.max(6, Math.round((p.sa / maxAvg) * 100));
+            var w = Math.max(6, Math.min(100, Math.round(p.score)));
             return '<div class="lr"><span class="who"><span class="side" style="color:' + teamColor(p.t) + '">' + (isAway ? "AWAY" : "HOME") + "</span>" +
               esc(p.p) + " — " + esc(p.s) + " · season avg " + p.sa + " vs line " + p.ln + " · grade " + p.score + "/100</span>" +
               '<div class="bar"><i style="width:' + w + "%;background:" + teamColor(p.t) + '"></i></div></div>';

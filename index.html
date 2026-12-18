@@ -413,6 +413,7 @@
       <a href="#board">Prop Board</a>
       <a href="#teampicks">Team Picks</a>
       <a href="#eod">End of Day</a>
+      <a href="#history">History</a>
       <a href="#help">Help</a>
       <button type="button" class="a2hs-btn" data-a2hs>Add to Home Screen</button>
     </div>
@@ -440,6 +441,7 @@
           <a class="navlink" href="#ncaam">Men's CBB</a>
           <a class="navlink" href="#ncaaw">Women's CBB</a>
           <a class="navlink" href="#eod">End of Day — The Post-Mortem</a>
+          <a class="navlink" href="#history">History — Past Days, Archived</a>
           <a class="navlink" href="#help">Help — What It All Means</a>
         </div>
         <div class="a2hs-wrap"><button type="button" class="a2hs-btn" data-a2hs>Add to Home Screen</button></div>
@@ -562,6 +564,13 @@
           <h2 class="secttl">End of Day — The Post-Mortem</h2>
           <p class="sectsub">After the final whistle, the desk grades itself. Every pick is checked against the final box scores, every miss gets a cause with the number behind it, and the lessons are written down as adjustments the desk actually plays by — the End of Day analyst also votes on the next day's cards wherever a graded pattern fits. The day's grades stay exactly as they were posted; nothing here is re-graded after the fact.</p>
           <div id="eodbody" style="margin-top:14px;"></div>
+        </section>
+
+        <!-- ============ HISTORY ============ -->
+        <section class="block" id="history">
+          <h2 class="secttl">History — Past Days, Archived</h2>
+          <p class="sectsub">Every finished day is saved in full when its End of Day analysis runs — every graded prop and team call exactly as posted, with the grades, the caps, all twelve analysts' takes, the market record and the settled results — before anything is reset, pruned or overwritten. Nothing here is re-graded after the fact. The full archived board for each day lives in the desk's repo file linked from its card.</p>
+          <div id="historybody" style="margin-top:14px;"></div>
         </section>
 
         <!-- ============ HELP ============ -->
@@ -2254,6 +2263,15 @@
          Tonight's games have not been played, so this launches in the
          waiting state with NO results — nothing below is a result.
       ===================================================================== */
+      /* ---------- history: one compact entry per archived day ----------
+         Written ONLY by the End of Day job (its archive step): when a
+         day's review runs, the day's full board is saved to
+         history/<date>.json in the repo and one entry is PREPENDED
+         here. Entries are never edited or removed afterwards; the
+         refresh jobs carry this list forward unchanged. */
+      var HISTORY_DAYS = [
+        { date: "2026-12-17", dayLabel: "Thu Dec 17, 2026", propsRecord: "12\u201320", teamRecord: "19\u20139", sets: "All Best Picks sets lost \u00b7 lottery 9/20 legs", topPicks7: 0, file: "history/2026-12-17.json" }
+      ];
       var EOD = {
         "status": "reviewed",
         "dayLabel": "Thu Dec 17, 2026",
@@ -4694,6 +4712,25 @@
         Array.prototype.forEach.call($("sizes").querySelectorAll("button"), function (b) {
           b.addEventListener("click", renderCalls);
         });
+      })();
+
+      /* ---------- history: archived past days ---------- */
+      (function () {
+        var host = $("historybody");
+        if (!host) return;
+        var days = (typeof HISTORY_DAYS !== "undefined" && HISTORY_DAYS) || [];
+        if (!days.length) {
+          host.innerHTML = '<div class="card"><p style="margin:0;font-size:14px;line-height:1.6;">No archived days yet \u2014 the first one lands when the next End of Day review runs.</p></div>';
+          return;
+        }
+        host.innerHTML = days.map(function (d) {
+          return '<div class="card" style="margin-top:12px;"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;"><strong>' + esc(d.dayLabel || d.date || "") + '</strong>' +
+            '<span style="font-size:13px;color:var(--dim);">Top picks (7+ analysts): <strong>' + (d.topPicks7 != null ? d.topPicks7 : "\u2014") + '</strong></span></div>' +
+            '<p style="margin:6px 0 0;font-size:14px;">Graded props: <strong>' + esc(d.propsRecord || "\u2014") + '</strong> \u00b7 Team calls: <strong>' + esc(d.teamRecord || "\u2014") + '</strong></p>' +
+            (d.sets ? '<p style="margin:4px 0 0;font-size:13.5px;color:var(--dim);">' + esc(d.sets) + '</p>' : "") +
+            (d.file ? '<p style="margin:8px 0 0;font-size:13.5px;"><a href="https://github.com/DenzelR12/betting-desk/blob/main/' + esc(d.file) + '" target="_blank" rel="noopener">Full archived board \u2014 ' + esc(d.file) + '</a></p>' : "") +
+            "</div>";
+        }).join("");
       })();
 
       /* ---------- end of day: the post-mortem section ---------- */

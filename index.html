@@ -414,6 +414,7 @@
       <a href="#teampicks">Team Picks</a>
       <a href="#eod">End of Day</a>
       <a href="#history">History</a>
+      <a href="#coaches">Coaches</a>
       <a href="#help">Help</a>
       <button type="button" class="a2hs-btn" data-a2hs>Add to Home Screen</button>
     </div>
@@ -442,6 +443,7 @@
           <a class="navlink" href="#ncaaw">Women's CBB</a>
           <a class="navlink" href="#eod">End of Day — The Post-Mortem</a>
           <a class="navlink" href="#history">History — Past Days, Archived</a>
+          <a class="navlink" href="#coaches">Coaches &amp; Schemes</a>
           <a class="navlink" href="#help">Help — What It All Means</a>
         </div>
         <div class="a2hs-wrap"><button type="button" class="a2hs-btn" data-a2hs>Add to Home Screen</button></div>
@@ -571,6 +573,13 @@
           <h2 class="secttl">History — Past Days, Archived</h2>
           <p class="sectsub">Every finished day is saved in full when its End of Day analysis runs — every graded prop and team call exactly as posted, with the grades, the caps, all twelve analysts' takes, the market record and the settled results — before anything is reset, pruned or overwritten. Nothing here is re-graded after the fact. The full archived board for each day lives in the desk's repo file linked from its card. The analysts read this archive — every desk votes with the desk's own graded history where its lens applies, and cites the record it used.</p>
           <div id="historybody" style="margin-top:14px;"></div>
+        </section>
+
+        <!-- ============ COACHES ============ -->
+        <section class="block" id="coaches">
+          <h2 class="secttl">Coaches &amp; Schemes</h2>
+          <p class="sectsub">Who coaches each team, how their teams play, and the schemes the Matchup desk reads when it grades a game — head coaches, coordinators, style, offensive and defensive identity, pace and sourced tendencies, each stamped with the date it was verified. Where a field could not be verified it is left out rather than guessed, and the desks say nothing about a team that has no entry. College teams join this list as they first carry graded props.</p>
+          <div id="coachesbody" style="margin-top:14px;"></div>
         </section>
 
         <!-- ============ HELP ============ -->
@@ -2518,6 +2527,1369 @@
         }
       };
 
+      var COACHES = {
+       "Atlanta Hawks": {
+        "league": "NBA",
+        "headCoach": "Quin Snyder",
+        "styleTags": [
+         "fast pace",
+         "ball movement",
+         "three-point volume"
+        ],
+        "schemeOffense": "fast, assisted, three-point-oriented offense",
+        "schemeDefense": "top-five-rated defense by points allowed per 100",
+        "pace": "fast",
+        "tendencies": "League-fastest pace in StatsNext (101.5, 1st) and 102.9 on Hashtag (1st), with a 70.0% assist rate (3rd) and 42.2 threes attempted per game (5th). TSN (Dec 2) noted a top defense but a persistent failure to get to the free-throw line, trailing only Oklahoma City and Charlotte for the season.",
+        "asOf": "2026-12-17"
+       },
+       "Boston Celtics": {
+        "league": "NBA",
+        "headCoach": "Joe Mazzulla",
+        "styleTags": [
+         "three-point-heavy",
+         "slow pace",
+         "paint protection"
+        ],
+        "schemeOffense": "three-point-heavy offense (43.3 attempts per game, 3rd)",
+        "schemeDefense": "league-best defensive rating, fewest paint points allowed",
+        "pace": "slow",
+        "tendencies": "Slow pace (96.8-98.0, bottom four) but 43.3 three-point attempts per game (3rd) and a 49.4% three-point attempt rate; TSN said Boston lives and dies beyond the arc under Mazzulla. Defensively Boston allowed the fewest points per game (102.5) and fewest paint points (37.2, 1st) through Dec 16.",
+        "asOf": "2026-12-17"
+       },
+       "Brooklyn Nets": {
+        "league": "NBA",
+        "headCoach": "Jordi Fernández",
+        "styleTags": [
+         "three-point volume",
+         "turnover-prone"
+        ],
+        "schemeOffense": "three-point-oriented offense (40.7 attempts per game, 8th)",
+        "schemeDefense": "porous defense, worst defensive rating in the StatsNext table",
+        "pace": "slow",
+        "tendencies": "Brooklyn attempted 40.7 threes per game (8th) but ranked 29th in turnovers per TSN and last in overall defense, with coach Jordi Fernandez lamenting a 142-point concession to Minnesota. Pace was slow at 97.6-99.1.",
+        "asOf": "2026-12-17"
+       },
+       "Charlotte Hornets": {
+        "league": "NBA",
+        "headCoach": "Charles Lee",
+        "styleTags": [
+         "slow pace",
+         "offensive rebounding",
+         "three-point rate"
+        ],
+        "schemeOffense": "league-highest three-point attempt rate, offensive-rebound-driven offense",
+        "schemeDefense": "mid-pack points-allowed defense despite league-best defensive rebound rate",
+        "pace": "slow",
+        "tendencies": "Slowest pace in the league (94.8-96.2, 30th) with the highest three-point attempt rate (50.1%) and league-best offensive (37.9%) and defensive (71.7%) rebound rates in StatsNext. TSN noted Charlotte ranked 30th in effective field-goal percentage and turnover rate.",
+        "asOf": "2026-12-17"
+       },
+       "Chicago Bulls": {
+        "league": "NBA",
+        "headCoach": "Tiago Splitter",
+        "styleTags": [
+         "fast pace",
+         "three-point volume"
+        ],
+        "schemeOffense": "fast, three-point-oriented offense",
+        "schemeDefense": "weak point-of-attack defense, bottom-five efficiency",
+        "pace": "fast",
+        "tendencies": "Fast pace (101.0-102.7, top three) and 41.0 threes attempted per game (7th), but TSN flagged weak point-of-attack defense from an offense-first backcourt as a reason Chicago sat in the bottom five in defensive efficiency. This is Splitter's first season after his 2025-26 interim stint in Portland.",
+        "asOf": "2026-12-17"
+       },
+       "Cleveland Cavaliers": {
+        "league": "NBA",
+        "headCoach": "Kenny Atkinson",
+        "styleTags": [
+         "three-point volume",
+         "paint scoring"
+        ],
+        "schemeOffense": "balanced three-point and paint offense",
+        "schemeDefense": "struggling defense, especially in lone-big minutes",
+        "pace": "medium",
+        "tendencies": "Medium pace (99.6-101.3); Cleveland ranked 11th in three-point attempts (39.4) and scored 47.4 paint points per game. TSN rated the offense fifth but the defense 24th, noting particular struggles in Jarrett Allen's lone-big minutes with Evan Mobley injured.",
+        "asOf": "2026-12-17"
+       },
+       "Dallas Mavericks": {
+        "league": "NBA",
+        "headCoach": "Dusty May",
+        "styleTags": [
+         "transition scoring",
+         "paint scoring"
+        ],
+        "schemeOffense": "fast-break-led offense (league-best 18.5 fast-break points per game)",
+        "schemeDefense": "mid-table defense by rating",
+        "pace": "medium",
+        "tendencies": "Medium pace (99.3-100.0); Dallas led the league in fast-break points (18.5 per game) and scored 49.8 paint points per game (8th). TSN flagged point-guard depth behind Kyrie Irving: 11-5 with Irving, 1-3 when he rested. May is a first-year NBA head coach hired June 23, 2026 from Michigan.",
+        "asOf": "2026-12-17"
+       },
+       "Denver Nuggets": {
+        "league": "NBA",
+        "headCoach": "David Adelman",
+        "styleTags": [
+         "half-court efficiency",
+         "low three-point volume",
+         "paint scoring"
+        ],
+        "schemeOffense": "efficient half-court offense built on low three-point volume",
+        "schemeDefense": "below-average defense by rating this season",
+        "pace": "medium",
+        "tendencies": "Medium pace (99.1-100.4) with the second-fewest three-point attempts (31.7 per game, 29th) but high efficiency (54.8% eFG, 6th). TSN noted Denver's fast-break output had fallen to 11.7 points per game (25th), leaving scoring to half-court skill.",
+        "asOf": "2026-12-17"
+       },
+       "Detroit Pistons": {
+        "league": "NBA",
+        "headCoach": "J. B. Bickerstaff",
+        "styleTags": [
+         "transition scoring",
+         "ball movement",
+         "physical defense"
+        ],
+        "schemeOffense": "assisted, transition-oriented offense",
+        "schemeDefense": "top-five defense by rating, weak defensive rebounding",
+        "pace": "slow",
+        "tendencies": "Slow pace (97.2-97.9) despite 17.6 fast-break points per game (2nd) and a 69.4% assist rate (4th). TSN called Detroit a top-five defense but 27th in defensive rebounding rate, a problem worsened by Jalen Duren's hamstring absence and smaller lineups.",
+        "asOf": "2026-12-17"
+       },
+       "Golden State Warriors": {
+        "league": "NBA",
+        "headCoach": "Steve Kerr",
+        "styleTags": [
+         "motion offense",
+         "ball movement",
+         "three-point volume"
+        ],
+        "schemeOffense": "high-assist, three-point-oriented motion-style offense",
+        "schemeDefense": "mid-table defense by rating",
+        "pace": "medium",
+        "tendencies": "Golden State led the league in assist rate (70.7% in StatsNext) and attempted 41.6 threes per game (6th) at a medium pace (99.1-100.2). TSN flagged turnovers as the standing weakness: 16.7 per game, fifth-most in the league, up from 15.7 last season.",
+        "asOf": "2026-12-17"
+       },
+       "Houston Rockets": {
+        "league": "NBA",
+        "headCoach": "Ime Udoka",
+        "styleTags": [
+         "paint scoring",
+         "offensive rebounding",
+         "efficiency-first"
+        ],
+        "schemeOffense": "league-best offensive rating, paint and offensive-rebound driven",
+        "schemeDefense": "top-half defense by rating",
+        "pace": "medium",
+        "tendencies": "Houston had the league's best offensive rating (121.1) and best eFG% (56.4%) through Dec 16, with 51.0 paint points (4th) and a 35.1% offensive rebound rate (2nd), at a medium-slow pace (97.5-99.2). TSN noted Kevin Durant's career-low 13.1 shots per game as defences scheme to stop him.",
+        "asOf": "2026-12-17"
+       },
+       "Indiana Pacers": {
+        "league": "NBA",
+        "headCoach": "Rick Carlisle",
+        "styleTags": [
+         "fast pace",
+         "paint scoring",
+         "ball security"
+        ],
+        "schemeOffense": "fast, paint-oriented, low-turnover offense",
+        "schemeDefense": "mid-table defense by rating",
+        "pace": "medium",
+        "tendencies": "Borderline fast/medium pace (100.7-101.3) with 51.5 paint points per game (3rd) and a strong 2.10 assist-to-turnover ratio (7th). TSN said Indiana went 4-12 without primary initiator Tyrese Haliburton and depended heavily on his return and on T.J. McConnell's reserve minutes.",
+        "asOf": "2026-12-17"
+       },
+       "Los Angeles Clippers": {
+        "league": "NBA",
+        "headCoach": "Tyronn Lue",
+        "styleTags": [
+         "half-court offense",
+         "low second-chance scoring"
+        ],
+        "schemeOffense": "half-court offense with low three-point and second-chance volume",
+        "schemeDefense": "below-average defense, poor late-game execution",
+        "pace": "medium",
+        "tendencies": "Medium pace (98.8-100.0); the Clippers scored only 12.4 second-chance points per game (29th). TSN reported a league-worst clutch record of 1-7 with a minus-4.6 plus-minus in those games. Listed as 'LA Clippers' in StatsNext and 'Los Angeles Clippers' on the coaching lists.",
+        "asOf": "2026-12-17"
+       },
+       "Los Angeles Lakers": {
+        "league": "NBA",
+        "headCoach": "JJ Redick",
+        "styleTags": [
+         "free-throw generation",
+         "paint scoring",
+         "efficiency-first"
+        ],
+        "schemeOffense": "high-efficiency, free-throw-heavy offense",
+        "schemeDefense": "improved defense mixing zone and selective contesting",
+        "pace": "medium",
+        "tendencies": "Medium pace (99.4-100.8) with the league's best true shooting (60.2%) and 33.1 free-throw rate figure (2nd in StatsNext), plus 48.1 paint points per game. TSN said Redick mixes in zone coverages and concedes shots to designated poor shooters, ranking only 28th in contested shots despite a No. 9 defensive rating.",
+        "asOf": "2026-12-17"
+       },
+       "Memphis Grizzlies": {
+        "league": "NBA",
+        "headCoach": "Tuomas Iisalo",
+        "styleTags": [
+         "depth rotation",
+         "ball movement",
+         "quick decisions"
+        ],
+        "schemeOffense": "deep-rotation, ball-movement offense in short stints",
+        "schemeDefense": "top-six defense by rating",
+        "pace": "medium",
+        "tendencies": "Medium pace (98.4-99.6) with a top-three offensive rating (117.6) and 48.6 paint points per game. TSN described Memphis's unconventional style under Iisalo as depth, ball movement, quick decision-making and short, all-out stints producing unusual substitution patterns.",
+        "asOf": "2026-12-17"
+       },
+       "Miami Heat": {
+        "league": "NBA",
+        "headCoach": "Erik Spoelstra",
+        "styleTags": [
+         "fast pace",
+         "ball movement",
+         "clutch three-point volume"
+        ],
+        "schemeOffense": "fast, high-assist, league-highest scoring offense",
+        "schemeDefense": "below-average defense by rating despite high scoring",
+        "pace": "fast",
+        "tendencies": "Fast pace (101.1-102.5, top three) and the league's most points per game (118.5), with a 70.1% assist rate (2nd). TSN noted Miami averages the most clutch points in the East but had made only 19.4% of a league-high volume of clutch three-point attempts.",
+        "asOf": "2026-12-17"
+       },
+       "Milwaukee Bucks": {
+        "league": "NBA",
+        "headCoach": "Taylor Jenkins",
+        "styleTags": [
+         "three-point volume",
+         "fast pace"
+        ],
+        "schemeOffense": "three-point-oriented offense (42.4 attempts per game, 4th)",
+        "schemeDefense": "league-worst defense by points allowed per 100",
+        "pace": "medium",
+        "tendencies": "Medium-fast pace (100.4-101.3) and 42.4 threes attempted per game (4th), but the worst defensive rating in StatsNext (120.3) and most points allowed per game (120.7). TSN said, without a superstar's gravity, Milwaukee was second-last in field-goal percentage and 27th in true shooting and points per 100. Jenkins is in his first season, hired April 30, 2026.",
+        "asOf": "2026-12-17"
+       },
+       "Minnesota Timberwolves": {
+        "league": "NBA",
+        "headCoach": "Chris Finch",
+        "styleTags": [
+         "fast pace",
+         "paint scoring",
+         "elite defense"
+        ],
+        "schemeOffense": "paint and transition offense",
+        "schemeDefense": "league-best defense by defensive rating in the TSN/StatsNext tables",
+        "pace": "fast",
+        "tendencies": "Fast pace (100.4-101.7, top seven) with 50.9 paint points (6th) and 17.3 fast-break points (4th) per game. TSN called Minnesota the NBA's best defense (106.9 defensive rating, 2nd in StatsNext) while noting a league-worst 68.9% free-throw shooting mark.",
+        "asOf": "2026-12-17"
+       },
+       "New Orleans Pelicans": {
+        "league": "NBA",
+        "headCoach": "Jamahl Mosley",
+        "styleTags": [
+         "paint-first",
+         "fast pace",
+         "free-throw generation"
+        ],
+        "schemeOffense": "paint-first offense, league-most paint points",
+        "schemeDefense": "porous defense, most points allowed per game in early tables",
+        "pace": "fast",
+        "tendencies": "Fast pace (100.6-101.9) and a paint-first profile: a league-high 53.2 paint points per game but the fewest three-point attempts (30.7, 30th) and highest free-throw figure (34.7, 1st). TSN flagged clutch struggles, opening 2-6 in clutch games. Mosley is in his first season in New Orleans, hired May 18, 2026 after coaching Orlando.",
+        "asOf": "2026-12-17"
+       },
+       "New York Knicks": {
+        "league": "NBA",
+        "headCoach": "Mike Brown",
+        "styleTags": [
+         "slow pace",
+         "paint protection",
+         "second-chance scoring"
+        ],
+        "schemeOffense": "slow-paced, low-turnover half-court offense",
+        "schemeDefense": "strong paint-protecting defense, few points allowed",
+        "pace": "slow",
+        "tendencies": "Slow pace (95.6-97.3, 29th in TSN, to coach Mike Brown's stated chagrin) with slow starts and comeback reliance noted by TSN. New York allowed the second-fewest paint points (42.6, 4th-ranked figure) and 106.5 points per game (3rd-fewest) through Dec 16.",
+        "asOf": "2026-12-17"
+       },
+       "Oklahoma City Thunder": {
+        "league": "NBA",
+        "headCoach": "Mark Daigneault",
+        "styleTags": [
+         "swarming defense",
+         "deep bench",
+         "on-ball creation"
+        ],
+        "schemeOffense": "on-ball creation-led offense, low three-point volume",
+        "schemeDefense": "swarming, stunting and blitzing defense with fast rotations",
+        "pace": "medium",
+        "tendencies": "Medium pace (98.6-100.4) and low three-point volume (32.6 attempts, 28th; TSN: 26th in makes). SI (opened) described the defensive identity as fast rotations, quick hands, stunting and blitzing by guards with weak-side rim protection, and noted Daigneault going deep into the bench and staggering lineups during an injury stretch.",
+        "asOf": "2026-12-17"
+       },
+       "Orlando Magic": {
+        "league": "NBA",
+        "headCoach": "Sean Sweeney",
+        "styleTags": [
+         "switch-heavy options",
+         "multiple coverages",
+         "point-of-attack pressure"
+        ],
+        "schemeOffense": "assisted offense with improving three-point shooting",
+        "schemeDefense": "multiple-coverage defense: switching as one of many options, plus zone and drop looks",
+        "pace": "slow",
+        "tendencies": "Slow pace (96.6-97.7). SI (opened, Oct 2026 camp reporting) quoted Sweeney saying switching is 'one of many options' alongside other coverages, with a long, switchable roster and drop used with Nikola Vucevic; TSN noted Orlando's three-point percentage had ranked 23rd early after finishing 27th and 30th the prior two seasons. Sweeney is a first-year head coach, hired June 1, 2026.",
+        "asOf": "2026-12-17"
+       },
+       "Philadelphia 76ers": {
+        "league": "NBA",
+        "headCoach": "Nick Nurse",
+        "styleTags": [
+         "ball security",
+         "fast-break scoring"
+        ],
+        "schemeOffense": "low-turnover offense (league-best turnover rate figure)",
+        "schemeDefense": "mid-table defense, poor offensive rebounding conceded/created profile",
+        "pace": "medium",
+        "tendencies": "Medium pace (98.7-99.4) with the league's lowest turnover rate figure (12.4%, 1st in StatsNext) and a 2.23 assist-to-turnover ratio (2nd). TSN called Philadelphia the NBA's worst offensive rebounding team (9.7 per game, the only team under 10), a weakness coach Nick Nurse acknowledged. RealGM lists the team as 'Philadelphia Sixers'; the full name used here is from the Wikipedia coaching list.",
+        "asOf": "2026-12-17"
+       },
+       "Phoenix Suns": {
+        "league": "NBA",
+        "headCoach": "Jordan Ott",
+        "styleTags": [
+         "three-point shooting efficiency"
+        ],
+        "schemeOffense": "efficient-shooting offense",
+        "schemeDefense": "defense undermined by conceding offensive rebounds",
+        "pace": "slow",
+        "tendencies": "Pace ranged 97.6-99.2 across the two opened tables, in the league's bottom half with a 115.5 offensive rating (9th). TSN said Phoenix ranked last in opponents' offensive rebound rate (37.2%), repeatedly extending possessions, and 25th in opponent three-point percentage (36.6%).",
+        "asOf": "2026-12-17"
+       },
+       "Portland Trail Blazers": {
+        "league": "NBA",
+        "headCoach": "Micah Nori",
+        "styleTags": [
+         "three-point volume",
+         "fast pace",
+         "foul-prone"
+        ],
+        "schemeOffense": "league-highest three-point volume offense",
+        "schemeDefense": "foul-prone defense conceding free throws",
+        "pace": "fast",
+        "tendencies": "Fast pace (100.0-101.4) and a league-high 44.0 three-point attempts per game (50.0% attempt rate, 2nd). TSN noted Portland ranks third in free-throw attempts drawn but 27th in free-throw attempts conceded, with several rotation players averaging over four fouls per 36 minutes. Nori is a first-year head coach, hired June 23, 2026.",
+        "asOf": "2026-12-17"
+       },
+       "Sacramento Kings": {
+        "league": "NBA",
+        "headCoach": "Mike Woodson (interim) — since December 3, 2026",
+        "styleTags": [
+         "interim coach",
+         "rebuilding rotation"
+        ],
+        "schemeOffense": "league-lowest-rated offense, low three-point volume",
+        "schemeDefense": "league-worst-tier defense by rating",
+        "pace": "medium",
+        "tendencies": "Medium pace (100.0-101.0) but the league's lowest offensive rating (106.3, 30th) and 34.8 three-point attempts with poor accuracy per TSN. Sacramento fired Doug Christie on Dec 3, 2026 at 2-19 and named associate head coach Mike Woodson interim for the rest of the season (ESPN Dec 4 and the Dec 5 fired-coaches list, both opened).",
+        "asOf": "2026-12-17"
+       },
+       "San Antonio Spurs": {
+        "league": "NBA",
+        "headCoach": "Mitch Johnson",
+        "styleTags": [
+         "elite defense",
+         "fast-break scoring",
+         "ball security"
+        ],
+        "schemeOffense": "efficient, low-turnover, paint and transition offense",
+        "schemeDefense": "elite defense built around Wembanyama minutes",
+        "pace": "medium",
+        "tendencies": "Medium pace (98.7-99.9) with the league's best net rating (+10.5), a 2.30 assist-to-turnover ratio (1st), 50.9 paint points and 17.5 fast-break points per game. TSN said San Antonio 'falls off a cliff on both ends' in non-Wembanyama minutes and needs more from backup center Luke Kornet.",
+        "asOf": "2026-12-17"
+       },
+       "Toronto Raptors": {
+        "league": "NBA",
+        "headCoach": "Darko Rajaković",
+        "styleTags": [
+         "aggressive defense",
+         "turnover forcing",
+         "second-chance scoring"
+        ],
+        "schemeOffense": "assisted offense with high offensive rebounding",
+        "schemeDefense": "aggressive, turnover-forcing but foul-heavy defense",
+        "pace": "slow",
+        "tendencies": "Slow pace (97.2-98.7). Toronto forced the fourth-most turnovers (17.3 per game per TSN) and grabbed a 34.6% offensive rebound rate (4th), but TSN called the Raptors the league's second most foul-happy team at 24.5 fouls per game, slowing an already stagnant half-court offense.",
+        "asOf": "2026-12-17"
+       },
+       "Utah Jazz": {
+        "league": "NBA",
+        "headCoach": "Will Hardy",
+        "styleTags": [
+         "fast pace",
+         "low defensive disruption"
+        ],
+        "schemeOffense": "fast-paced offense with high turnover rate",
+        "schemeDefense": "poor, low-disruption defense",
+        "pace": "fast",
+        "tendencies": "Fast pace (100.6-101.6, top six) but a 17.2% turnover rate (28th). TSN said Utah ranked last in points off turnovers (15.3 per game) and near-worst in opponent turnover percentage, with coach Will Hardy repeatedly demanding harder play in timeouts; the absence of Jaren Jackson Jr. (knee) was also noted.",
+        "asOf": "2026-12-17"
+       },
+       "Washington Wizards": {
+        "league": "NBA",
+        "headCoach": "Adam Caporn (interim) — since November 28, 2026",
+        "styleTags": [
+         "interim coach",
+         "rebounding weakness"
+        ],
+        "schemeOffense": "mid-volume offense with strong assist-to-turnover in spots",
+        "schemeDefense": "poor defense and rebounding",
+        "pace": "medium",
+        "tendencies": "Medium pace (98.5-99.4). Washington fired Brian Keefe on Nov 28, 2026 (7-13) and named assistant Adam Caporn interim head coach for the rest of the season (ESPN Dec 4 and the Dec 5 fired-coaches list, both opened). TSN ranked Washington 28th in offensive rebounding rate and 24th in defensive rebounding rate despite a big starting lineup.",
+        "asOf": "2026-12-17"
+       },
+       "Arizona Cardinals": {
+        "league": "NFL",
+        "headCoach": "Mike LaFleur",
+        "coordinators": {
+         "offensiveCoordinator": "Nathaniel Hackett",
+         "defensiveCoordinator": "Teryl Austin (interim, since Nov 23, 2026; replaced Nick Rallis)"
+        },
+        "styleTags": [
+         "pass-heavy",
+         "zone coverage"
+        ],
+        "schemeOffense": "pass-heavy offense",
+        "schemeDefense": "zone-heavy defense",
+        "pace": "medium",
+        "tendencies": "Offense had a 58.1% pass share through Dec 14 (StatsNext). Defense blitzed on 32.5% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 81.5% / man on 10.4% of plays (Sharp Football, updated Dec 15). Nick Rallis was fired Nov 23, 2026 after allowing 30+ points in eight of 11 games; senior defensive assistant Teryl Austin moved into the interim DC role for the balance of the season, per the team site.",
+        "asOf": "2026-12-17"
+       },
+       "Atlanta Falcons": {
+        "league": "NFL",
+        "headCoach": "Kevin Stefanski",
+        "coordinators": {
+         "offensiveCoordinator": "Tommy Rees",
+         "defensiveCoordinator": "Jeff Ulbrich"
+        },
+        "styleTags": [
+         "balanced offense",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense",
+        "schemeDefense": "balanced zone defense",
+        "pace": "medium",
+        "tendencies": "Offense had a 53.9% pass share through Dec 14 (StatsNext). Defense blitzed on 27.9% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 71.5% / man on 20.9% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Baltimore Ravens": {
+        "league": "NFL",
+        "headCoach": "Jesse Minter",
+        "coordinators": {
+         "offensiveCoordinator": "Declan Doyle",
+         "defensiveCoordinator": "Anthony Weaver"
+        },
+        "styleTags": [
+         "balanced offense",
+         "blitz-leaning",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense, played at a slow neutral pace",
+        "schemeDefense": "pressure-leaning zone defense",
+        "pace": "slow",
+        "tendencies": "Offense had a 52.0% pass share through Dec 14 (StatsNext). Defense blitzed on 32.5% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 76.8% / man on 16.0% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Buffalo Bills": {
+        "league": "NFL",
+        "headCoach": "Joe Brady",
+        "coordinators": {
+         "offensiveCoordinator": "Pete Carmichael",
+         "defensiveCoordinator": "Jim Leonhard"
+        },
+        "styleTags": [
+         "run-leaning",
+         "blitz-leaning",
+         "zone coverage"
+        ],
+        "schemeOffense": "run-leaning, balanced offense",
+        "schemeDefense": "pressure-leaning zone defense",
+        "pace": "medium",
+        "tendencies": "Offense had a 48.3% pass share through Dec 14 (StatsNext). Defense blitzed on 35.2% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 73.4% / man on 19.9% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Carolina Panthers": {
+        "league": "NFL",
+        "headCoach": "Dave Canales",
+        "coordinators": {
+         "offensiveCoordinator": "Brad Idzik",
+         "defensiveCoordinator": "Todd Wash (interim, since Oct 30, 2026; replaced Ejiro Evero)"
+        },
+        "styleTags": [
+         "pass-heavy",
+         "zone coverage"
+        ],
+        "schemeOffense": "pass-heavy offense, played at a fast neutral pace",
+        "schemeDefense": "zone-heavy defense",
+        "pace": "fast",
+        "tendencies": "Offense had a 58.2% pass share through Dec 14 (StatsNext). Defense blitzed on 27.8% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 84.6% / man on 10.4% of plays (Sharp Football, updated Dec 15). Ejiro Evero was fired Oct 30, 2026; defensive line coach Todd Wash was named interim DC and play-caller, and Bleacher Report's Dec 2 grading still listed him as interim DC.",
+        "asOf": "2026-12-17"
+       },
+       "Chicago Bears": {
+        "league": "NFL",
+        "headCoach": "Ben Johnson",
+        "coordinators": {
+         "offensiveCoordinator": "Press Taylor",
+         "defensiveCoordinator": "Dennis Allen"
+        },
+        "styleTags": [
+         "balanced offense",
+         "blitz-leaning",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense, played at a fast neutral pace",
+        "schemeDefense": "pressure-leaning zone defense",
+        "pace": "fast",
+        "tendencies": "Offense had a 51.2% pass share through Dec 14 (StatsNext). Defense blitzed on 34.2% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 71.3% / man on 23.7% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Cincinnati Bengals": {
+        "league": "NFL",
+        "headCoach": "Zac Taylor",
+        "coordinators": {
+         "offensiveCoordinator": "Dan Pitcher",
+         "defensiveCoordinator": "Al Golden"
+        },
+        "styleTags": [
+         "pass-heavy",
+         "man coverage"
+        ],
+        "schemeOffense": "pass-heavy offense, played at a slow neutral pace",
+        "schemeDefense": "man-heavy coverage defense",
+        "pace": "slow",
+        "tendencies": "Offense had a 61.9% pass share through Dec 14 (StatsNext). Defense blitzed on 18.0% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 64.8% / man on 28.5% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Cleveland Browns": {
+        "league": "NFL",
+        "headCoach": "Todd Monken",
+        "coordinators": {
+         "offensiveCoordinator": "Travis Switzer",
+         "defensiveCoordinator": "Mike Rutenberg"
+        },
+        "styleTags": [
+         "balanced offense",
+         "man coverage",
+         "man-heavy"
+        ],
+        "schemeOffense": "balanced run-pass offense",
+        "schemeDefense": "man-heavy coverage defense",
+        "pace": "medium",
+        "tendencies": "Offense had a 54.5% pass share through Dec 14 (StatsNext). Defense blitzed on 28.6% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 52.7% / man on 43.1% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Dallas Cowboys": {
+        "league": "NFL",
+        "headCoach": "Brian Schottenheimer",
+        "coordinators": {
+         "offensiveCoordinator": "Klayton Adams",
+         "defensiveCoordinator": "Christian Parker"
+        },
+        "styleTags": [
+         "balanced offense",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense, played at a fast neutral pace",
+        "schemeDefense": "balanced zone defense",
+        "pace": "fast",
+        "tendencies": "Offense had a 57.5% pass share through Dec 14 (StatsNext). Defense blitzed on 22.9% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 69.7% / man on 21.5% of plays (Sharp Football, updated Dec 15). Christian Parker retained the DC title but senior defensive assistant Mike Pettine took over defensive play-calling on Nov 18, 2026 and remained the play-caller on Dec 15.",
+        "asOf": "2026-12-17"
+       },
+       "Denver Broncos": {
+        "league": "NFL",
+        "headCoach": "Sean Payton",
+        "coordinators": {
+         "offensiveCoordinator": "Davis Webb",
+         "defensiveCoordinator": "Vance Joseph"
+        },
+        "styleTags": [
+         "balanced offense",
+         "blitz-leaning",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense",
+        "schemeDefense": "pressure-leaning zone defense",
+        "pace": "medium",
+        "tendencies": "Offense had a 55.4% pass share through Dec 14 (StatsNext). Defense blitzed on 35.4% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 72.3% / man on 23.9% of plays (Sharp Football, updated Dec 15). Head coach Sean Payton retook offensive play-calling from Davis Webb on Oct 8, 2026 after four games; Webb remained offensive coordinator.",
+        "asOf": "2026-12-17"
+       },
+       "Detroit Lions": {
+        "league": "NFL",
+        "headCoach": "Dan Campbell",
+        "coordinators": {
+         "offensiveCoordinator": "Drew Petzing",
+         "defensiveCoordinator": "Kelvin Sheppard"
+        },
+        "styleTags": [
+         "balanced offense",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense",
+        "schemeDefense": "balanced zone defense",
+        "pace": "medium",
+        "tendencies": "Offense had a 52.8% pass share through Dec 14 (StatsNext). Defense blitzed on 27.6% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 71.9% / man on 23.6% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Green Bay Packers": {
+        "league": "NFL",
+        "headCoach": "Matt LaFleur",
+        "coordinators": {
+         "offensiveCoordinator": "Adam Stenavich",
+         "defensiveCoordinator": "Jonathan Gannon"
+        },
+        "styleTags": [
+         "pass-heavy",
+         "blitz-leaning",
+         "zone coverage"
+        ],
+        "schemeOffense": "pass-heavy offense",
+        "schemeDefense": "pressure-leaning zone defense",
+        "pace": "medium",
+        "tendencies": "Offense had a 62.0% pass share through Dec 14 (StatsNext). Defense blitzed on 36.6% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 76.7% / man on 15.4% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Houston Texans": {
+        "league": "NFL",
+        "headCoach": "DeMeco Ryans",
+        "coordinators": {
+         "offensiveCoordinator": "Nick Caley",
+         "defensiveCoordinator": "Matt Burke"
+        },
+        "styleTags": [
+         "pass-heavy",
+         "zone coverage"
+        ],
+        "schemeOffense": "pass-heavy offense",
+        "schemeDefense": "zone-heavy defense",
+        "pace": "medium",
+        "tendencies": "Offense had a 59.5% pass share through Dec 14 (StatsNext). Defense blitzed on 25.7% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 80.2% / man on 15.7% of plays (Sharp Football, updated Dec 15). Head coach DeMeco Ryans retook defensive play-calling from Matt Burke on Oct 7, 2026; Burke remained defensive coordinator.",
+        "asOf": "2026-12-17"
+       },
+       "Indianapolis Colts": {
+        "league": "NFL",
+        "headCoach": "Shane Steichen",
+        "coordinators": {
+         "offensiveCoordinator": "Jim Bob Cooter",
+         "defensiveCoordinator": "Lou Anarumo"
+        },
+        "styleTags": [
+         "balanced offense",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense",
+        "schemeDefense": "balanced zone defense",
+        "pace": "medium",
+        "tendencies": "Offense had a 52.0% pass share through Dec 14 (StatsNext). Defense blitzed on 20.8% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 71.3% / man on 21.9% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Jacksonville Jaguars": {
+        "league": "NFL",
+        "headCoach": "Liam Coen",
+        "coordinators": {
+         "offensiveCoordinator": "Grant Udinski",
+         "defensiveCoordinator": "Anthony Campanile"
+        },
+        "styleTags": [
+         "balanced offense",
+         "blitz-leaning",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense, played at a slow neutral pace",
+        "schemeDefense": "pressure-leaning zone defense",
+        "pace": "slow",
+        "tendencies": "Offense had a 52.5% pass share through Dec 14 (StatsNext). Defense blitzed on 32.7% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 77.2% / man on 17.6% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Kansas City Chiefs": {
+        "league": "NFL",
+        "headCoach": "Andy Reid",
+        "coordinators": {
+         "offensiveCoordinator": "Eric Bieniemy",
+         "defensiveCoordinator": "Steve Spagnuolo"
+        },
+        "styleTags": [
+         "balanced offense",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense, played at a fast neutral pace",
+        "schemeDefense": "balanced zone defense",
+        "pace": "fast",
+        "tendencies": "Offense had a 56.3% pass share through Dec 14 (StatsNext). Defense blitzed on 26.5% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 75.7% / man on 19.9% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Las Vegas Raiders": {
+        "league": "NFL",
+        "headCoach": "Klint Kubiak",
+        "coordinators": {
+         "offensiveCoordinator": "Andrew Janocko",
+         "defensiveCoordinator": "Rob Leonard"
+        },
+        "styleTags": [
+         "balanced offense",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense, played at a fast neutral pace",
+        "schemeDefense": "balanced zone defense",
+        "pace": "fast",
+        "tendencies": "Offense had a 57.7% pass share through Dec 14 (StatsNext). Defense blitzed on 29.9% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 67.9% / man on 23.6% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Los Angeles Chargers": {
+        "league": "NFL",
+        "headCoach": "Jim Harbaugh",
+        "coordinators": {
+         "offensiveCoordinator": "Shane Day (interim, since Dec 7, 2026; replaced Mike McDaniel)",
+         "defensiveCoordinator": "Chris O'Leary"
+        },
+        "styleTags": [
+         "balanced offense",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense",
+        "schemeDefense": "balanced zone defense",
+        "pace": "medium",
+        "tendencies": "Offense had a 50.1% pass share through Dec 14 (StatsNext). Defense blitzed on 25.2% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 75.7% / man on 13.0% of plays (Sharp Football, updated Dec 15). Mike McDaniel was fired as OC on Dec 7, 2026; Shane Day, previously passing game coordinator/QBs coach, was reported as expected interim OC.",
+        "asOf": "2026-12-17"
+       },
+       "Los Angeles Rams": {
+        "league": "NFL",
+        "headCoach": "Sean McVay",
+        "coordinators": {
+         "offensiveCoordinator": "Nathan Scheelhaase",
+         "defensiveCoordinator": "Chris Shula"
+        },
+        "styleTags": [
+         "balanced offense",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense",
+        "schemeDefense": "balanced zone defense",
+        "pace": "medium",
+        "tendencies": "Offense had a 54.4% pass share through Dec 14 (StatsNext). Defense blitzed on 27.7% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 69.6% / man on 23.4% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Miami Dolphins": {
+        "league": "NFL",
+        "headCoach": "Jeff Hafley",
+        "coordinators": {
+         "offensiveCoordinator": "Bobby Slowik",
+         "defensiveCoordinator": "Sean Duggan"
+        },
+        "styleTags": [
+         "balanced offense",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense, played at a slow neutral pace",
+        "schemeDefense": "balanced zone defense",
+        "pace": "slow",
+        "tendencies": "Offense had a 53.8% pass share through Dec 14 (StatsNext). Defense blitzed on 22.1% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 77.7% / man on 13.4% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Minnesota Vikings": {
+        "league": "NFL",
+        "headCoach": "Kevin O'Connell",
+        "coordinators": {
+         "offensiveCoordinator": "Wes Phillips",
+         "defensiveCoordinator": "Brian Flores"
+        },
+        "styleTags": [
+         "balanced offense",
+         "blitz-heavy",
+         "zone coverage",
+         "high blitz rate"
+        ],
+        "schemeOffense": "balanced run-pass offense, played at a slow neutral pace",
+        "schemeDefense": "blitz-heavy zone defense",
+        "pace": "slow",
+        "tendencies": "Offense had a 54.0% pass share through Dec 14 (StatsNext). Defense blitzed on 67.0% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 84.8% / man on 6.9% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "New England Patriots": {
+        "league": "NFL",
+        "headCoach": "Mike Vrabel",
+        "coordinators": {
+         "offensiveCoordinator": "Josh McDaniels",
+         "defensiveCoordinator": "Zak Kuhr"
+        },
+        "styleTags": [
+         "balanced offense",
+         "blitz-leaning",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense",
+        "schemeDefense": "pressure-leaning zone defense",
+        "pace": "medium",
+        "tendencies": "Offense had a 51.7% pass share through Dec 14 (StatsNext). Defense blitzed on 34.1% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 68.8% / man on 25.2% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "New Orleans Saints": {
+        "league": "NFL",
+        "headCoach": "Kellen Moore",
+        "coordinators": {
+         "offensiveCoordinator": "Doug Nussmeier",
+         "defensiveCoordinator": "Brandon Staley"
+        },
+        "styleTags": [
+         "pass-heavy",
+         "blitz-leaning",
+         "zone coverage"
+        ],
+        "schemeOffense": "pass-heavy offense, played at a fast neutral pace",
+        "schemeDefense": "pressure-leaning zone defense",
+        "pace": "fast",
+        "tendencies": "Offense had a 59.2% pass share through Dec 14 (StatsNext). Defense blitzed on 35.5% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 70.8% / man on 20.2% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "New York Giants": {
+        "league": "NFL",
+        "headCoach": "John Harbaugh",
+        "coordinators": {
+         "offensiveCoordinator": "Matt Nagy",
+         "defensiveCoordinator": "Dennard Wilson"
+        },
+        "styleTags": [
+         "balanced offense",
+         "blitz-leaning",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense, played at a slow neutral pace",
+        "schemeDefense": "pressure-leaning zone defense",
+        "pace": "slow",
+        "tendencies": "Offense had a 54.6% pass share through Dec 14 (StatsNext). Defense blitzed on 37.8% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 71.3% / man on 23.3% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "New York Jets": {
+        "league": "NFL",
+        "headCoach": "Aaron Glenn",
+        "coordinators": {
+         "offensiveCoordinator": "Frank Reich",
+         "defensiveCoordinator": "Brian Duker"
+        },
+        "styleTags": [
+         "balanced offense",
+         "blitz-leaning",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense",
+        "schemeDefense": "pressure-leaning zone defense",
+        "pace": "medium",
+        "tendencies": "Offense had a 53.0% pass share through Dec 14 (StatsNext). Defense blitzed on 35.8% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 66.3% / man on 25.1% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Philadelphia Eagles": {
+        "league": "NFL",
+        "headCoach": "Nick Sirianni",
+        "coordinators": {
+         "offensiveCoordinator": "Sean Mannion",
+         "defensiveCoordinator": "Vic Fangio"
+        },
+        "styleTags": [
+         "pass-heavy",
+         "zone coverage"
+        ],
+        "schemeOffense": "pass-heavy offense",
+        "schemeDefense": "balanced zone defense",
+        "pace": "medium",
+        "tendencies": "Offense had a 58.0% pass share through Dec 14 (StatsNext). Defense blitzed on 25.0% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 74.1% / man on 18.2% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Pittsburgh Steelers": {
+        "league": "NFL",
+        "headCoach": "Mike McCarthy",
+        "coordinators": {
+         "offensiveCoordinator": "Brian Angelichio",
+         "defensiveCoordinator": "Patrick Graham"
+        },
+        "styleTags": [
+         "pass-heavy",
+         "zone coverage"
+        ],
+        "schemeOffense": "pass-heavy offense, played at a slow neutral pace",
+        "schemeDefense": "balanced zone defense",
+        "pace": "slow",
+        "tendencies": "Offense had a 58.2% pass share through Dec 14 (StatsNext). Defense blitzed on 30.7% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 79.4% / man on 13.8% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "San Francisco 49ers": {
+        "league": "NFL",
+        "headCoach": "Kyle Shanahan",
+        "coordinators": {
+         "offensiveCoordinator": "Klay Kubiak",
+         "defensiveCoordinator": "Raheem Morris"
+        },
+        "styleTags": [
+         "balanced offense",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense",
+        "schemeDefense": "zone-heavy defense",
+        "pace": "medium",
+        "tendencies": "Offense had a 50.9% pass share through Dec 14 (StatsNext). Defense blitzed on 29.6% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 82.5% / man on 11.8% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Seattle Seahawks": {
+        "league": "NFL",
+        "headCoach": "Mike Macdonald",
+        "coordinators": {
+         "offensiveCoordinator": "Brian Fleury",
+         "defensiveCoordinator": "Aden Durde"
+        },
+        "styleTags": [
+         "run-leaning",
+         "zone coverage"
+        ],
+        "schemeOffense": "run-leaning, balanced offense",
+        "schemeDefense": "zone-heavy defense",
+        "pace": "medium",
+        "tendencies": "Offense had a 48.5% pass share through Dec 14 (StatsNext). Defense blitzed on 24.9% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 85.7% / man on 9.0% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Tampa Bay Buccaneers": {
+        "league": "NFL",
+        "headCoach": "Todd Bowles",
+        "coordinators": {
+         "offensiveCoordinator": "Zac Robinson",
+         "defensiveCoordinator": "Todd Bowles (head coach; no separate defensive coordinator listed in December staff grading)"
+        },
+        "styleTags": [
+         "run-leaning",
+         "blitz-heavy",
+         "zone coverage",
+         "high blitz rate"
+        ],
+        "schemeOffense": "run-leaning, balanced offense, played at a slow neutral pace",
+        "schemeDefense": "blitz-heavy zone defense",
+        "pace": "slow",
+        "tendencies": "Offense had a 49.7% pass share through Dec 14 (StatsNext). Defense blitzed on 41.3% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 80.2% / man on 13.9% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Tennessee Titans": {
+        "league": "NFL",
+        "headCoach": "Robert Saleh",
+        "coordinators": {
+         "offensiveCoordinator": "Brian Daboll",
+         "defensiveCoordinator": "Gus Bradley"
+        },
+        "styleTags": [
+         "balanced offense",
+         "zone coverage"
+        ],
+        "schemeOffense": "balanced run-pass offense, played at a fast neutral pace",
+        "schemeDefense": "balanced zone defense",
+        "pace": "fast",
+        "tendencies": "Offense had a 55.8% pass share through Dec 14 (StatsNext). Defense blitzed on 24.8% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 75.4% / man on 16.2% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Washington Commanders": {
+        "league": "NFL",
+        "headCoach": "Dan Quinn",
+        "coordinators": {
+         "offensiveCoordinator": "David Blough",
+         "defensiveCoordinator": "Daronte Jones"
+        },
+        "styleTags": [
+         "balanced offense",
+         "blitz-heavy",
+         "zone coverage",
+         "high blitz rate"
+        ],
+        "schemeOffense": "balanced run-pass offense, played at a fast neutral pace",
+        "schemeDefense": "blitz-heavy zone defense",
+        "pace": "fast",
+        "tendencies": "Offense had a 53.4% pass share through Dec 14 (StatsNext). Defense blitzed on 43.9% of dropbacks through Week 14 (Muffed/FTN via nflverse, updated Dec 17) and played zone on 77.8% / man on 13.9% of plays (Sharp Football, updated Dec 15).",
+        "asOf": "2026-12-17"
+       },
+       "Anaheim Ducks": {
+        "league": "NHL",
+        "headCoach": "Joel Quenneville",
+        "coordinators": [
+         "Ryan McGill",
+         "Jay Woodcroft",
+         "Tim Army"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "Boston Bruins": {
+        "league": "NHL",
+        "headCoach": "Marco Sturm",
+        "coordinators": [
+         "Steve Spott",
+         "Chris Kelly",
+         "Matt McIlvane"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "Buffalo Sabres": {
+        "league": "NHL",
+        "headCoach": "Lindy Ruff",
+        "coordinators": [
+         "Marty Wilford",
+         "Seth Appert",
+         "Matt Ellis"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "Calgary Flames": {
+        "league": "NHL",
+        "headCoach": "Ryan Huska",
+        "coordinators": [
+         "Dave Lowry",
+         "Cail MacLean",
+         "Trent Cull"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "Carolina Hurricanes": {
+        "league": "NHL",
+        "headCoach": "Rod Brind'Amour",
+        "coordinators": [
+         "Jeff Daniels",
+         "Tim Gleason"
+        ],
+        "styleTags": [
+         "2-1-2 forecheck",
+         "man-to-man defense",
+         "relentless pressure",
+         "high shot volume"
+        ],
+        "schemeOffense": "Two forwards come hard on the forecheck with defensemen pinching down the walls, on both strong and weak sides",
+        "schemeDefense": "Man-on-man defensive-zone coverage backed by high-pressure defense",
+        "pace": "fast",
+        "tendencies": "Pressure is described by NHL.com's Coaches Room as the core of Carolina's identity under Brind'Amour, creating turnovers and limiting odd-man rushes; Bylsma noted Brind'Amour used Jordan Staal's line against Montreal's top line in Game 2 of the 2026 Eastern Final, though hard line-matching is not described as his calling card.",
+        "asOf": "2026-12-18"
+       },
+       "Chicago Blackhawks": {
+        "league": "NHL",
+        "headCoach": "Jeff Blashill",
+        "coordinators": [
+         "Mike Vellucci",
+         "Anders Sorensen",
+         "Michael Peca"
+        ],
+        "styleTags": [
+         "hybrid zone/man defense",
+         "1-1-3 trap",
+         "aggressive pressure penalty kill"
+        ],
+        "schemeDefense": "Hybrid: zone with all five in the puck quadrant when the puck is low, switching to man-on-man when it goes low-to-high; 1-1-3 neutral-zone trap that can morph into a 2-1-2 on a contested puck",
+        "tendencies": "Blashill's penalty kill is a pressure-based hybrid — a diamond when the point man has the puck in the middle, push-down pressure when a winger has it on the flank. Breakouts after dump-ins changed: one defenseman holds above the net instead of both going below the goal line, and there is no D-to-D pass option for the retriever.",
+        "asOf": "2026-12-18"
+       },
+       "Colorado Avalanche": {
+        "league": "NHL",
+        "headCoach": "Jared Bednar",
+        "coordinators": [
+         "Nolan Pratt",
+         "Brett McLean"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "Columbus Blue Jackets": {
+        "league": "NHL",
+        "headCoach": "Rick Bowness (Don Granato acting head coach on the bench during Bowness's health absences, most recently Dec. 17, 2026)",
+        "coordinators": [
+         "Don Granato",
+         "Trent Vogelhuber",
+         "Jared Boll"
+        ],
+        "tendencies": "Head coach Rick Bowness has repeatedly stepped away for an undisclosed health issue (sensitivity to bright light, equilibrium); assistant Don Granato has run the bench as acting coach in his absences — first Nov. 12-17, 2026, again from Nov. 29/30, returned Dec. 13, then stepped back a third time for the Dec. 17 game vs. Seattle, his 10th missed game, with Granato 5-4-0 in the previous nine. Bowness remains head coach of record.",
+        "asOf": "2026-12-18"
+       },
+       "Dallas Stars": {
+        "league": "NHL",
+        "headCoach": "Glen Gulutzan",
+        "coordinators": [
+         "Alain Nasreddine",
+         "Neil Graham",
+         "David Pelletier"
+        ],
+        "styleTags": [
+         "reload pressure",
+         "quick exits"
+        ],
+        "schemeOffense": "Neutral-zone pressure designed to create offense, with quicker exits, longer attacking-end stretches, and forwards reloading to sustain the next attack",
+        "schemeDefense": "Pressure in the neutral zone intended to force turnovers that become attacking possession",
+        "tendencies": "Gulutzan outlined neutral-zone adjustments in camp to create more offense; after a 5-0 win over San Jose, Jason Robertson credited repeated reloading — 'Guys kept reloading and getting it back and getting it back.'",
+        "asOf": "2026-12-18"
+       },
+       "Detroit Red Wings": {
+        "league": "NHL",
+        "headCoach": "Todd McLellan",
+        "coordinators": [
+         "Trent Yawney",
+         "Alex Tanguay"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "Edmonton Oilers": {
+        "league": "NHL",
+        "headCoach": "Mike Babcock",
+        "coordinators": [
+         "D.J. Smith",
+         "Paul McFarland"
+        ],
+        "styleTags": [
+         "F3 protection",
+         "odd-man-rush prevention"
+        ],
+        "schemeOffense": "Highest forward (F3) holds above the puck as an outlet and to protect the middle behind the attack",
+        "schemeDefense": "Smarter five-man decisions to reduce odd-man opportunities when an attacking play breaks down",
+        "tendencies": "GM Stan Bowman set the camp priority of reducing odd-man opportunities through smarter decisions from all five skaters; the analysis stresses support must be in position before a turnover, not arriving as a backchecker after the fact.",
+        "asOf": "2026-12-18"
+       },
+       "Florida Panthers": {
+        "league": "NHL",
+        "headCoach": "Paul Maurice",
+        "coordinators": [
+         "Jamie Kompon",
+         "Sylvain Lefebvre",
+         "Tuomo Ruutu"
+        ],
+        "styleTags": [
+         "aggressive forecheck",
+         "physical",
+         "board battles"
+        ],
+        "schemeOffense": "Heavy, physically aggressive forecheck built on board battles to wear opponents down",
+        "tendencies": "NHL.com's Flyers preview (Dec. 14, 2026) reported Florida ranked 1st in the NHL in credited hits (1,000; 30.5 per game) through 33 games while still ranking sixth in 5-on-5 puck possession, with a top-three penalty kill (84.3%) and a 21.8% power play.",
+        "asOf": "2026-12-18"
+       },
+       "Los Angeles Kings": {
+        "league": "NHL",
+        "headCoach": "Peter Laviolette",
+        "coordinators": [
+         "Phil Housley",
+         "Chris Hajt",
+         "Ray Whitney",
+         "Derik Johnson"
+        ],
+        "styleTags": [
+         "four-man attack",
+         "active defensemen",
+         "neutral-zone pressure"
+        ],
+        "schemeOffense": "Four-man attack: defensemen drive down the wall to keep possession alive, with the high forward (F3) covering behind the pinch",
+        "schemeDefense": "Increased pressure on opposing defensemen through the neutral zone, with forwards filling/covering for advancing defensemen",
+        "tendencies": "Associate coach Phil Housley was quoted: 'We have to create that four-man attack,' with forwards required to support a pinching defenseman; Quinton Byfield described more movement and a greater push to pressure opposing defensemen through the neutral zone in camp.",
+        "asOf": "2026-12-18"
+       },
+       "Minnesota Wild": {
+        "league": "NHL",
+        "headCoach": "John Hynes",
+        "coordinators": [
+         "Jack Capuano",
+         "Patrick Dwyer",
+         "Jason King"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "Montreal Canadiens": {
+        "league": "NHL",
+        "headCoach": "Martin St. Louis",
+        "coordinators": [
+         "Derek Lalonde",
+         "Stéphane Robidas"
+        ],
+        "styleTags": [
+         "five-man defense",
+         "protect the house",
+         "man-on-man defense",
+         "opportunistic"
+        ],
+        "schemeOffense": "Play north and behind the opponent's defense in the neutral zone to create opportunistic chances",
+        "schemeDefense": "Good five-man defense protecting the house; man-on-man defending once the opponent is set up in the offensive zone",
+        "tendencies": "Bylsma (NHL.com Coaches Room, May 2026) described Montreal as bend-and-don't-break and opportunistic, limiting a high-shot-volume team around the net, and noted man-on-man defenders can lose their man when the puck goes low-to-high.",
+        "asOf": "2026-12-18"
+       },
+       "Nashville Predators": {
+        "league": "NHL",
+        "headCoach": "Andrew Brunette",
+        "coordinators": [
+         "Darby Hendrickson",
+         "Luke Richardson",
+         "Derek MacKenzie"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "New Jersey Devils": {
+        "league": "NHL",
+        "headCoach": "Sheldon Keefe",
+        "coordinators": [
+         "Brad Shaw",
+         "AJ MacLean",
+         "Ted Donato"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "New York Islanders": {
+        "league": "NHL",
+        "headCoach": "Peter DeBoer",
+        "coordinators": [
+         "Bob Boughner",
+         "Rocky Thompson"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "New York Rangers": {
+        "league": "NHL",
+        "headCoach": "Mike Sullivan",
+        "coordinators": [
+         "Joe Sacco",
+         "David Quinn",
+         "Ty Hennes"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "Ottawa Senators": {
+        "league": "NHL",
+        "headCoach": "Travis Green",
+        "coordinators": [
+         "Mike Yeo",
+         "Nolan Baumgartner",
+         "Ben Sexton"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "Philadelphia Flyers": {
+        "league": "NHL",
+        "headCoach": "Rick Tocchet",
+        "coordinators": [
+         "Todd Reirden",
+         "Yogi Svejkovský",
+         "Jay Varady"
+        ],
+        "tendencies": "NHL.com's Dec. 14, 2026 Flyers preview listed Philadelphia's power play at 19.0% (25th in the NHL) and its penalty kill at 78.4% (17th) heading into the Florida game. No forecheck or coverage scheme was verified from an opened source.",
+        "asOf": "2026-12-18"
+       },
+       "Pittsburgh Penguins": {
+        "league": "NHL",
+        "headCoach": "Dan Muse",
+        "coordinators": [
+         "Todd Nelson",
+         "Mike Stothers",
+         "Rich Clune",
+         "Nick Bonino"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "San Jose Sharks": {
+        "league": "NHL",
+        "headCoach": "Ryan Warsofsky",
+        "coordinators": [
+         "Doug Houda",
+         "Brian Wiseman",
+         "Jeff Ulmer"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "Seattle Kraken": {
+        "league": "NHL",
+        "headCoach": "Lane Lambert",
+        "coordinators": [
+         "Chris Taylor",
+         "Aaron Schneekloth",
+         "Pascal Vincent"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "St. Louis Blues": {
+        "league": "NHL",
+        "headCoach": "Jim Montgomery",
+        "coordinators": [
+         "Greg Cronin",
+         "Vinny Prospal"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "Tampa Bay Lightning": {
+        "league": "NHL",
+        "headCoach": "Jon Cooper",
+        "coordinators": [
+         "Rob Zettler",
+         "Jeff Halpern",
+         "Dan Hinote"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "Toronto Maple Leafs": {
+        "league": "NHL",
+        "headCoach": "Jim Hiller",
+        "coordinators": [
+         "John Gruden",
+         "Daniel Alfredsson",
+         "Brad Werenka"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "Utah Mammoth": {
+        "league": "NHL",
+        "headCoach": "André Tourigny",
+        "coordinators": [
+         "Blaine Forsythe",
+         "John Madden",
+         "Adam Foote"
+        ],
+        "styleTags": [
+         "gap control"
+        ],
+        "schemeDefense": "Camp work on defensive-zone coverage and the neutral-zone forecheck, emphasising tight gap between the first forechecker and his support",
+        "tendencies": "Barrett Hayton stressed maintaining speed and intensity through Utah's September camp sessions on defensive-zone coverage and the neutral-zone forecheck; the source explicitly does not confirm a change of formation.",
+        "asOf": "2026-12-18"
+       },
+       "Vancouver Canucks": {
+        "league": "NHL",
+        "headCoach": "Manny Malhotra",
+        "coordinators": [
+         "Ryan Mougenel",
+         "Jordan Smith",
+         "Jason Krog"
+        ],
+        "asOf": "2026-12-18"
+       },
+       "Vegas Golden Knights": {
+        "league": "NHL",
+        "headCoach": "Ryan Craig",
+        "coordinators": [
+         "Dominique Ducharme",
+         "John Stevens",
+         "Mark Letestu"
+        ],
+        "styleTags": [
+         "zone defense",
+         "net-front structure"
+        ],
+        "schemeDefense": "Zone defense: defensemen return to the front of the net / blue paint and do not chase up to the blue line",
+        "tendencies": "Daily Faceoff's 2026 Stanley Cup Final analysis contrasted Vegas's zone — 'a lot more structured around the blue paint' — with Carolina's strict man-on-man. Note this source dates to June 2026, under the previous coaching regime; Vegas changed head coach to Ryan Craig for 2026-27, so the scheme is carried over, not re-verified for Craig.",
+        "asOf": "2026-12-18"
+       },
+       "Washington Capitals": {
+        "league": "NHL",
+        "headCoach": "Spencer Carbery",
+        "coordinators": [
+         "Ray Bennett",
+         "Patrick Wellar",
+         "Scott Allen"
+        ],
+        "styleTags": [
+         "structured defense",
+         "neutral-zone clog",
+         "heavy on pucks"
+        ],
+        "schemeOffense": "Strong, sometimes methodical puck-care and controlled play (per opposing coach Jared Bednar, quoted by NHL.com)",
+        "schemeDefense": "Clogs the neutral zone and defensive zone, outnumbers the puck and closes quickly to make defending 'one and done'",
+        "pace": "medium",
+        "tendencies": "Carbery praised his team's outnumbering and closing in a Dec. 2026 NHL.com recap of a shutout of Colorado; Bednar called Washington 'very good defensively, always in the right spots... very good in their systems.' Carbery missed one game with illness on Dec. 1, 2026, with assistant Scott Allen assuming head-coaching duties for that game only (per team announcement reported at the time) — not an interim change.",
+        "asOf": "2026-12-18"
+       },
+       "Winnipeg Jets": {
+        "league": "NHL",
+        "headCoach": "Scott Arniel",
+        "coordinators": [
+         "Davis Payne",
+         "Dean Chynoweth",
+         "Marty Johnston"
+        ],
+        "asOf": "2026-12-18"
+       }
+      };
       var EOD = {
         "status": "reviewed",
         "dayLabel": "Thu Dec 17, 2026",
@@ -3397,6 +4769,35 @@
          Matchup grades from the opponent's last-five form and season record
          in GAMECTX; Injury & Availability grades from the same game's injury
          report in GAMECTX plus the availability flag on the graded row. */
+      /* ---------- coaching knowledge (COACHES, Dec 18) ----------
+         Verified coaching data: head coach, coordinators, style,
+         scheme identity, pace, sourced tendencies, each entry
+         asOf-stamped, keyed by full team name. The desks cite it as
+         annotation only: it never flips a verdict and never moves a
+         grade. Where a team has no entry, or a field is null, the
+         desks say nothing about coaching. */
+      function coachOf(team) {
+        if (!team || typeof COACHES === "undefined" || !COACHES) return null;
+        return COACHES[team] || null;
+      }
+      function schemeClash(awayTeam, homeTeam) {
+        var a = coachOf(awayTeam), h = coachOf(homeTeam);
+        if (!a || !h) return null;
+        var pieces = [];
+        if (a.schemeOffense && h.schemeDefense) pieces.push(awayTeam + " (" + a.headCoach + ") run " + a.schemeOffense + " into " + homeTeam + "'s " + h.schemeDefense + " (" + h.headCoach + ")");
+        if (h.schemeOffense && a.schemeDefense) pieces.push(homeTeam + " run " + h.schemeOffense + " into " + awayTeam + "'s " + a.schemeDefense);
+        if (!pieces.length) return null;
+        return "Coaching/scheme read: " + pieces.join("; ") + ".";
+      }
+      function coachRotationNote(team) {
+        var c = coachOf(team);
+        if (!c || !c.tendencies) return null;
+        var sents = String(c.tendencies).split(/(?<=[.!?])\s+/);
+        for (var i = 0; i < sents.length; i++) {
+          if (/rotation|bench|minutes/i.test(sents[i])) return "Coach note (" + team + ", verified " + (c.asOf || "n/a") + "): " + sents[i];
+        }
+        return null;
+      }
       function analystTakes(p) {
         var over = isOver(p.sd), takes = [];
         // Stats
@@ -3796,6 +5197,28 @@
           var us = take("Usage");
           if (us && typeof USAGE !== "undefined" && USAGE && USAGE[p.p] && us.reason.indexOf(USAGE[p.p].note) === 0) {
             applyBook(us, "Usage", "absence", { flip: false });
+          }
+        })();
+        // Coaching pass (Dec 18): annotation only. The Matchup desk
+        // cites the scheme clash where both teams in the game carry
+        // verified scheme data; the Usage desk appends a coach
+        // rotation tendency where the player's coach's entry records
+        // one. No verdict flips, no grade math.
+        (function () {
+          if (typeof COACHES === "undefined" || !COACHES) return;
+          function take(role) { for (var i = 0; i < takes.length; i++) if (takes[i].role === role) return takes[i]; return null; }
+          var mu = take("Matchup");
+          if (mu) {
+            var ctx = ctxFor(p);
+            if (ctx) {
+              var clash = schemeClash(ctx.awayTeam, ctx.homeTeam);
+              if (clash) mu.reason += " " + clash;
+            }
+          }
+          var us = take("Usage");
+          if (us) {
+            var note = coachRotationNote(p.t);
+            if (note) us.reason += " " + note;
           }
         })();
         return takes;
@@ -4411,6 +5834,19 @@
             if (sig && sig.tag && sig.tag !== "NEUTRAL") applyBook(mk, "Market", "signal:" + sig.tag, { flip: false });
           }
         })();
+        // Coaching pass (Dec 18): annotation only — the Matchup desk
+        // cites the scheme clash on team calls too, where both teams
+        // carry verified scheme data.
+        (function () {
+          if (typeof COACHES === "undefined" || !COACHES) return;
+          function take(role) { for (var i = 0; i < takes.length; i++) if (takes[i].role === role) return takes[i]; return null; }
+          var mu = take("Matchup");
+          var ctx = (typeof GAMECTX !== "undefined" && GAMECTX) ? GAMECTX[D.label] : null;
+          if (mu && ctx) {
+            var clash = schemeClash(ctx.awayTeam, ctx.homeTeam);
+            if (clash) mu.reason += " " + clash;
+          }
+        })();
         return takes;
       }
       function parsePredictsLive(gm) {
@@ -4543,6 +5979,15 @@
             var tgr = clampGrade(50 + 9 * Math.abs(exp.total - dk.total) / units.t);
             tp.total = { pick: over ? "Over" : "Under", line: dk.total, grade: tgr, conf: confOf(tgr),
               reason: "Splits model projects a combined " + fmtN(exp.total) + " against the " + dk.total + " total (" + ctx.homeTeam + " " + fmtN(exp.home) + ", " + ctx.awayTeam + " " + fmtN(exp.away) + " from the home/road scoring splits) — the model lands " + (over ? "over" : "under") + " by " + fmtN(Math.abs(exp.total - dk.total)) + "." };
+            // Coaching pace (Dec 18): where both teams carry a verified
+            // pace, it is noted in the total call's reason — context
+            // only, it does not move the grade.
+            (function () {
+              var ca = coachOf(ctx.awayTeam), ch = coachOf(ctx.homeTeam);
+              if (ca && ch && ca.pace && ch.pace) {
+                tp.total.reason += " Pace read (coaching data, verified " + (ca.asOf || ch.asOf || "n/a") + "): " + ctx.awayTeam + " play at a " + ca.pace + " pace under " + ca.headCoach + "; " + ctx.homeTeam + " play at a " + ch.pace + " pace under " + ch.headCoach + " — pace context for the total, noted only; it does not move the grade.";
+              }
+            })();
             tp.total.takes = dkTeamTakes("total", tp.total, D);
           } else if (fav) {
             var fTeam = fav === "home" ? ctx.homeTeam : ctx.awayTeam;
@@ -4741,14 +6186,39 @@
       (function () {
         var games = gameList();
         var live = games.filter(inLiveWindow);
+        // Final-board heading: when the board's date is before today
+        // (Eastern), the glance must not call a settled yesterday
+        // "today" — the heading reads FINAL BOARD — [date].
+        (function () {
+          var label = (typeof EOD !== "undefined" && EOD && EOD.dayLabel) || null;
+          if (!label) return;
+          var MN = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+          function dval(s) { var m = /([A-Z][a-z]{2}) (\d{1,2}), (\d{4})/.exec(s || ""); if (!m || MN[m[1]] == null) return null; return Date.UTC(parseInt(m[3], 10), MN[m[1]], parseInt(m[2], 10)); }
+          var boardD = dval(label);
+          var todayD = dval(new Date().toLocaleDateString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", year: "numeric" }));
+          if (boardD != null && todayD != null && boardD < todayD) {
+            var h = document.querySelector(".glance-head h2");
+            if (h) h.textContent = "Final board \u2014 " + label;
+            var sec = document.querySelector('section[aria-label^="Today at a glance"]');
+            if (sec) sec.setAttribute("aria-label", "Final board \u2014 " + label);
+          }
+        })();
         $("glance-meta").innerHTML = "Slate for <strong>Thu Dec 17, 2026</strong> · " + games.length + " games · " + PROPS.length + " graded props · " + live.length + " in the 7–9pm ET window";
-        // Best Picks preview — top 5 distinct players by grade
+        // Best Picks preview — top 5 distinct players by grade. On a
+        // settled board this box is a recommendation surface: it shows
+        // the settled notice and the Build-a-set link is hidden.
+        if (boardSettled()) {
+          $("glance-best").innerHTML = '<p class="muted-note" style="margin:4px 0 0;">' + SETTLED_NOTE + "</p>";
+          var buildLink = document.querySelector(".gp-best .gt .go");
+          if (buildLink) buildLink.style.display = "none";
+        } else {
         var seen = {}, best = [];
         RANKED.forEach(function (p) { if (!seen[p.p] && best.length < 5) { seen[p.p] = true; best.push(p); } });
         $("glance-best").innerHTML = best.map(function (p, i) {
           var cls = i === 2 ? " hx-md" : i >= 3 ? " hx-md hx-lg" : "";
           return '<div class="grow' + cls + '"><span class="rk">' + (i + 1) + '.</span><span class="tx"><strong>' + esc(p.p) + "</strong> " + esc(p.sd) + " " + p.ln + ' <span class="d">' + esc(p.s) + '</span></span><span class="pill ' + p.confidence + '">' + p.confidence + '</span><span class="sc hx-md">' + p.score + "</span></div>";
         }).join("");
+        }
         // Slate by league — compact rows
         var order = ["NBA", "NFL", "NHL", "NCAAM", "NCAAW"];
         $("glance-slate").innerHTML = order.map(function (lg) {
@@ -4763,7 +6233,12 @@
           return '<button type="button" class="lrow' + (i >= 1 ? " hx-md" : "") + '" data-go="#matchups"><strong>' + esc(g.awayTeam) + " @ " + esc(g.homeTeam) + '</strong> <span class="d">Thu ' + esc(g.time) + lineTxt + "</span></button>";
         }).join("") + (live.length > 4 ? '<div class="lrow hx-md" style="cursor:default;"><span class="d">+ ' + (live.length - 4) + " more in the window — every game on this slate starts between 7 and 9pm ET.</span></div>" : "")
           : '<p class="muted-note" style="margin:4px 0 0;">No games start in the 7–9pm ET window on this slate.</p>';
-        // Analyst highlights — props with 3+ desks behind them
+        // Analyst highlights — props with 3+ desks behind them. On a
+        // settled board the highlights get the settled framing too:
+        // settled props are never presented as today's highlights.
+        if (boardSettled()) {
+          $("glance-analysts").innerHTML = '<p class="muted-note" style="margin:4px 0 0;">' + SETTLED_NOTE + "</p>";
+        } else {
         var plays = RANKED.map(function (p) { return { p: p, sup: supportCount(p), opp: opposeCount(p) }; })
           .filter(function (x) { return x.sup >= 3; })
           .sort(function (a, b) { return b.sup - a.sup || b.p.score - a.p.score; })
@@ -4771,6 +6246,7 @@
         $("glance-analysts").innerHTML = plays.length ? plays.map(function (x, i) {
           return '<div class="grow' + (i >= 2 ? " hx-md" : "") + '"><span class="tx"><strong>' + esc(x.p.p) + " " + esc(x.p.sd) + " " + x.p.ln + " " + esc(x.p.s) + '</strong> <span class="d">— ' + x.sup + " desks for, " + x.opp + " against · grade " + x.p.score + '/100</span></span></div>';
         }).join("") : '<p class="muted-note" style="margin:4px 0 0;">No prop has three or more analyst desks behind it on this board.</p>';
+        }
         // Top-confidence props — Denzel's 7-analyst rule (Dec 18):
         // this box lists only props with 7+ of the 12 analysts behind
         // them, counts shown; grade alone never headlines it. On a
@@ -4792,7 +6268,7 @@
 
       /* ---------- landing: big board, desks, tape ---------- */
       (function () {
-        $("bigboard").innerHTML = RANKED.slice(0, 6).map(function (p, i) {
+        $("bigboard").innerHTML = boardSettled() ? "<li>" + SETTLED_NOTE + "</li>" : RANKED.slice(0, 6).map(function (p, i) {
           return "<li><b>#" + (i + 1) + " " + esc(p.p) + "</b> " + esc(p.sd) + " " + p.ln + " " + esc(p.s) + " (" + esc(p.bk) + ") — grade " + p.score + "/100, " + p.h + "/" + p.g + " last 10</li>";
         }).join("");
         function deskLine(lg) {
@@ -4809,7 +6285,7 @@
           { label: "NHL", n: "", d: deskLine("NHL"), href: "#nhl", accent: false },
           { label: "CBB", n: "", d: deskLine("NCAAM"), href: "#ncaam", accent: false },
           { label: "WCBB", n: "", d: deskLine("NCAAW"), href: "#ncaaw", accent: false },
-          { label: "VET", n: "32 PROPS", l1: "32 props vetted", l2: "Top grade " + RANKED[0].score + "/100 · " + RANKED[0].p, href: "#board", accent: true },
+          { label: "VET", n: "32 PROPS", l1: "32 props vetted", l2: boardSettled() ? "Final board — settled; the review is in End of Day" : "Top grade " + RANKED[0].score + "/100 · " + RANKED[0].p, href: "#board", accent: true },
           { label: "BUILDER", n: "3–20", l1: "3 · 4 · 5 · 6 · 7 · 8 · 9 · 20", l2: "Tap to build a pick set", href: "#builder", accent: true }
         ];
         $("desks").innerHTML = desks.map(function (d) {
@@ -5360,6 +6836,49 @@
             (d.sets ? '<p style="margin:4px 0 0;font-size:13.5px;color:var(--dim);">' + esc(d.sets) + '</p>' : "") +
             (d.file ? '<p style="margin:8px 0 0;font-size:13.5px;"><a href="https://github.com/DenzelR12/betting-desk/blob/main/' + esc(d.file) + '" target="_blank" rel="noopener">Full archived board \u2014 ' + esc(d.file) + '</a></p>' : "") +
             "</div>";
+        }).join("");
+      })();
+
+
+      /* ---------- coaches & schemes ---------- */
+      (function () {
+        var host = $("coachesbody");
+        if (!host) return;
+        var data = (typeof COACHES !== "undefined" && COACHES) || {};
+        var names = Object.keys(data);
+        if (!names.length) {
+          host.innerHTML = '<div class="card"><p style="margin:0;font-size:14px;line-height:1.6;">No verified coaching data yet.</p></div>';
+          return;
+        }
+        function coordLine(c) {
+          if (!c.coordinators) return "";
+          if (Array.isArray(c.coordinators)) {
+            return '<p style="margin:3px 0 0;font-size:13.5px;color:var(--dim);">Assistants: ' + c.coordinators.map(function (x) { return esc(x); }).join(", ") + "</p>";
+          }
+          var parts = [];
+          if (c.coordinators.offensiveCoordinator) parts.push("OC " + c.coordinators.offensiveCoordinator);
+          if (c.coordinators.defensiveCoordinator) parts.push("DC " + c.coordinators.defensiveCoordinator);
+          return parts.length ? '<p style="margin:3px 0 0;font-size:13.5px;color:var(--dim);">' + esc(parts.join(" \u00b7 ")) + "</p>" : "";
+        }
+        var byLeague = {};
+        names.forEach(function (t) { (byLeague[data[t].league] = byLeague[data[t].league] || []).push(t); });
+        host.innerHTML = ["NFL", "NBA", "NHL"].map(function (lg) {
+          var list = (byLeague[lg] || []).slice().sort();
+          if (!list.length) return "";
+          return '<h3 style="margin:18px 0 4px;">' + lg + " \u2014 " + list.length + " teams</h3>" + list.map(function (t) {
+            var c = data[t];
+            var bits = [];
+            if (c.styleTags && c.styleTags.length) bits.push("Style: " + c.styleTags.join(", "));
+            if (c.schemeOffense) bits.push("Offense: " + c.schemeOffense);
+            if (c.schemeDefense) bits.push("Defense: " + c.schemeDefense);
+            if (c.pace) bits.push("Pace: " + c.pace);
+            return '<div class="card" style="margin-top:10px;"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;"><strong>' + esc(t) + '</strong><span style="font-size:12.5px;color:var(--dim);">verified ' + esc(c.asOf || "") + "</span></div>" +
+              '<p style="margin:4px 0 0;font-size:14px;">Head coach: <strong>' + esc(c.headCoach) + "</strong></p>" +
+              coordLine(c) +
+              (bits.length ? '<p style="margin:4px 0 0;font-size:13.5px;color:var(--dim);">' + esc(bits.join(" \u00b7 ")) + "</p>" : "") +
+              (c.tendencies ? '<p style="margin:4px 0 0;font-size:13.5px;line-height:1.55;">' + esc(c.tendencies) + "</p>" : "") +
+              "</div>";
+          }).join("");
         }).join("");
       })();
 

@@ -6213,6 +6213,67 @@
           document.addEventListener("touchcancel", endPull, { passive: true });
         } catch (e) { /* pull-to-refresh must never break the board */ }
       })();
-    </script>
+    
+      /* ---------- home-screen self-update (Dec 18, F8) ----------
+         An installed home-screen app can sit on a cached copy while
+         the published page moves on. On load, and again whenever the
+         app returns to the foreground, fetch this page's own URL with
+         cache:"no-store", read the snapshot stamp out of the returned
+         HTML, and if it is newer than the stamp on the loaded
+         document, reload ONCE - a sessionStorage guard keyed to the
+         fetched stamp means a CDN-lagged response can never loop the
+         reload. Failures are silent and change nothing. Pages-origin
+         only, so local previews never run it. The service worker
+         (sw.js, a static repo file) is registered under the same
+         guard: network-first for navigations, cache-first for the
+         icons and manifest. */
+      (function () {
+        try {
+          if (window.location.hostname !== "denzelr12.github.io") return;
+          var MONTHS = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+          function stampOf(html) {
+            var m = /averages checked <strong>([^<]+)<\/strong>/.exec(html || "");
+            return m ? m[1] : null;
+          }
+          function stampValue(stamp) {
+            if (!stamp) return null;
+            var m = /([A-Z][a-z]{2}) (\d{1,2}), (\d{4}), (\d{1,2}):(\d{2})(am|pm) ET/.exec(stamp);
+            if (!m || MONTHS[m[1]] == null) return null;
+            var hh = parseInt(m[4], 10) % 12 + (m[6] === "pm" ? 12 : 0);
+            return Date.UTC(parseInt(m[3], 10), MONTHS[m[1]], parseInt(m[2], 10), hh, parseInt(m[5], 10));
+          }
+          var doReload = function () { window.location.reload(); };
+          function checkNow() {
+            if (!window.fetch) return Promise.resolve(false);
+            var bar = document.querySelector(".snapbar");
+            var mine = stampOf(bar ? bar.innerHTML : document.documentElement.outerHTML);
+            if (!mine) return Promise.resolve(false);
+            return fetch(window.location.href, { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+              var remote = stampOf(t);
+              var rv = stampValue(remote), mv = stampValue(mine);
+              if (remote && rv != null && mv != null && rv > mv) {
+                var key = "bd-selfupdate-" + remote;
+                try {
+                  if (window.sessionStorage.getItem(key)) return false;
+                  window.sessionStorage.setItem(key, "1");
+                } catch (e) {}
+                doReload();
+                return true;
+              }
+              return false;
+            }).catch(function () { return false; });
+          }
+          window.__bdSelfUpdate = { stampOf: stampOf, stampValue: stampValue, checkNow: checkNow, setReload: function (f) { doReload = f; } };
+          if ("serviceWorker" in window.navigator) {
+            window.navigator.serviceWorker.register("sw.js").catch(function () {});
+          }
+          if (document.readyState === "complete") checkNow();
+          else window.addEventListener("load", checkNow);
+          document.addEventListener("visibilitychange", function () {
+            if (document.visibilityState === "visible") checkNow();
+          });
+        } catch (e) {}
+      })();
+</script>
   </body>
 </html>

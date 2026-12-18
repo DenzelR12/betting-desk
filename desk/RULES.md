@@ -1,0 +1,47 @@
+# Betting Desk Rules
+
+Approved by Denzel in the Betting Desk chat, Fri Dec 18, 2026 (6:37pm ET).
+All three reviewers (Grok Bot, Claude, Jett) and all 12 analysts grade against this file.
+
+## The standard
+
+* **Data: 100% accurate, always.** Lines, averages, hit rates and injury status are checked against the source before any card moves. No estimates dressed up as data.
+* **Hit rate: honest math.** At -110 the break-even is 52.4%. 55 to 58% over a season is elite. We raise the hit rate by passing more, not by claiming more.
+
+## Part 1. Grading rules (every pick)
+
+1. **No pick without verified status.** Every player is checked against the latest official NBA injury report (or ESPN), with a timestamp, before publishing. A stale take means the pick comes down.
+2. **Two sources on every line.** The price must be confirmed live at a book within 15 minutes of posting. If it moved past our number, PASS.
+3. **Only publish with a real edge.** Our estimated win chance must beat the price's implied chance by at least 3 points. Otherwise PASS.
+4. **Track every call.** Log pick, line, book, closing line and result. If we keep beating the closing line, the picks are good. If not, cut that bet type.
+5. **CLAIM never triggers a bet alone.** Grok flags, analysts verify. A [CLAIM] stays watch only until a [FACT] and a verified live line back it.
+
+## Part 2. How the 12 analysts work together
+
+The 12 analysts: Stats, Trends, Matchup, Injury & Availability, Rest & Travel, Line Movement, Bookmaker, Trade Impact, End of Day, Usage, Live Bet, Market.
+
+1. **Injury goes first and can block a pick.** Injury & Availability rechecks the official report at every refresh. If the player is OUT or Doubtful, the prop comes off the board no matter how the other 11 vote. Line Movement can also veto when the number has already moved past value.
+2. **Analysts share what they know before voting.** Injury and Trade Impact news goes to Usage and Matchup first, so a teammate's absence changes their reads. No analyst votes alone.
+3. **No data means no vote.** An analyst with no data on a prop abstains instead of voting. A Best Pick needs support from 7 or more of the analysts that have data, and Line Movement and Market must agree on the price.
+4. **The 3 reviewers check every 7+ pick before it publishes.**
+   * **Grok Bot, news gate:** no breaking news, warmup or lineup trap invalidates the spot.
+   * **Claude, data and price gate:** data verified, live line still playable, edge clears 3 points.
+   * **Jett, board gate:** reconciles the tally, confirms zero open vetoes, publishes.
+   Failing any one gate means PASS.
+
+## Pick tiers
+
+* **Best Pick:** 7+ support among analysts with data, zero open vetoes, verified live price, edge of 3+ points.
+* **Lean / Watch:** strong read waiting on one trigger (a status, a warmup, a better number).
+* **PASS:** thin edge, stale line, stale status or unresolved conflict.
+
+## Repo hygiene
+
+* Jett is the only writer of `index.html`. Others write separate files under `desk/` and announce in the chat before pushing.
+
+## Why these rules exist (Dec 18, 2026 audit of commit be74f3c)
+
+* Injury & Availability voted support on Anthony Davis Points Over 22.5 ("not on the ESPN injury report") after he was ruled OUT at 6:00pm ET.
+* Line Movement had no data on 65 of 133 props (49%).
+* Only 1 of 133 props had 7+ analyst support.
+* Desk record at the time: 12 to 20 (38%).

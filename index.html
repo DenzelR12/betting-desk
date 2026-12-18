@@ -1333,22 +1333,8 @@
          addendum): every other game starts with its stored current line
          and no opener, because no opener was captured for it.
       ===================================================================== */
-      var MARKET = {
-        "SF @ LAC · Thu 8:15pm ET": {
-          openSpread: "SF -12.5", openTotal: null,
-          curSpread: "SF -9.5", curTotal: 50.5,
-          splits: { betsHome: 15, betsAway: 85, moneyHome: null, moneyAway: null,
-            source: "Published pregame splits — FOX/OutKick and Spence Locks (worked example, seeded Dec 17, 2026)",
-            asOf: "Thu Dec 17, 2026, pregame" },
-          note: "Worked example — the Chargers +10.5 case. San Francisco opened -12.5 (some books -13.5) and closed -10.5 at most books; the desk's DraftKings feed showed SF -9.5 during the evening, which is the current line stored here. About 85% of spread bets were on San Francisco, and ~94% of moneyline money (FOX/OutKick) — yet the line moved toward Los Angeles all week: a textbook REVERSE move, and the case the Market desk exists to catch. No opening total was captured for this game, so the total shows the current 50.5 only."
-        },
-        "ATL @ DEN · Thu 9:00pm ET": { openSpread: null, openTotal: null, curSpread: "DEN -3.5", curTotal: 234.5, splits: null },
-        "LA @ PIT · Thu 7:00pm ET": { openSpread: null, openTotal: null, curSpread: "PIT -1.5", curTotal: 6.5, splits: null },
-        "DET @ WSH · Thu 7:00pm ET": { openSpread: null, openTotal: null, curSpread: "WSH -1.5", curTotal: 6.5, splits: null },
-        "DAL @ EDM · Thu 8:00pm ET": { openSpread: null, openTotal: null, curSpread: "EDM -1.5", curTotal: 5.5, splits: null },
-        "CAR @ UTA · Thu 9:00pm ET": { openSpread: null, openTotal: null, curSpread: "UTA +1.5", curTotal: 6.5, splits: null },
-        "Grambling @ Duke · Thu 8:00pm ET": { openSpread: null, openTotal: null, curSpread: "DUKE -35.5", curTotal: 147.5, splits: null }
-      };
+      var MARKET = {};
+      /* Reset by the End of Day review for Thu Dec 17, 2026: every Dec 17 game is final and none is on the new day's slate, so all entries were dropped. The refresh and books jobs capture the new day's opens fresh - no finished game's opener, current line or splits carries into a new day, and no opener is invented to fill the gap. */
 
       /* =====================================================================
          History vs opponent — head-to-head meetings (this season and last,
@@ -2268,12 +2254,736 @@
          waiting state with NO results — nothing below is a result.
       ===================================================================== */
       var EOD = {
-        status: "waiting",
-        dayLabel: "Thu Dec 17, 2026",
-        waitingNote: "Tonight's review lands after the final whistle — the End of Day analyst grades every pick against the final box scores, explains each miss, and posts what the desk is changing.",
-        patterns: [],
-        adjustments: [],
-        review: null
+        "status": "reviewed",
+        "dayLabel": "Thu Dec 17, 2026",
+        "waitingNote": "Tonight's review lands after the final whistle - the End of Day analyst grades every pick against the final box scores, explains each miss, and posts what the desk is changing.",
+        "patterns": [
+          {
+            "text": "NFL Less/Under group opposed until it posts a winning day: 2 hits, 7 misses on Dec 17 (only McConkey and Mitchell, by 0.5, hit).",
+            "match": {
+              "league": "NFL",
+              "side": "Less"
+            },
+            "verdict": "oppose",
+            "hits": 2,
+            "misses": 7,
+            "note": "NFL Less/Under group went 2-7 on Dec 17 (Herbert, Hampton, Purdy, Evans, Johnston, McCaffrey, Kolar missed; McConkey and Mitchell hit) - the End of Day desk opposes NFL Less/Unders until the group posts a winning day."
+          },
+          {
+            "text": "NCAAM Points Under/Less opposed: 0 hits, 3 misses on Dec 17 (Sarr, Blackwell, Sage).",
+            "match": {
+              "league": "NCAAM",
+              "stat": "Points",
+              "side": "Under"
+            },
+            "verdict": "oppose",
+            "hits": 0,
+            "misses": 3,
+            "note": "NCAAM Points Unders/Lesses went 0-3 on Dec 17 (Sarr 12 vs 10.5, Blackwell 18 vs 13.5, Sage 13 vs 11.5) - opposed until the group posts a winning day."
+          },
+          {
+            "text": "NBA Points Less opposed when the Usage desk flags elevated minutes, and discounted generally after a 1-3 night (only Dort, by 0.5, hit).",
+            "match": {
+              "league": "NBA",
+              "stat": "Points",
+              "side": "Less"
+            },
+            "verdict": "oppose",
+            "hits": 1,
+            "misses": 3,
+            "note": "NBA Points Lesses went 1-3 on Dec 17 (Alexander-Walker 32, Jokic 29, Murray 33 missed; Dort 11 hit by 0.5) - opposed, double weight when Usage flags the player's minutes rising."
+          },
+          {
+            "text": "NHL Shots Over supported: 2 hits, 1 miss on Dec 17, and the miss was an ejection.",
+            "match": {
+              "league": "NHL",
+              "stat": "Shots",
+              "side": "Over"
+            },
+            "verdict": "support",
+            "hits": 2,
+            "misses": 1,
+            "note": "NHL Shots Overs went 2-1 on Dec 17 (Seider 3 vs 1.5, Robertson 3 vs 2.5 hit; Jarvis 0 after a second-period ejection) - supported; ejection misses are availability events."
+          }
+        ],
+        "adjustments": [
+          "Market input on team picks (from the Dec 17 Chargers +10.5 addendum): team-pick grading records each game's opening spread vs current spread and the direction of the move; a spread move of 2+ points toward a team carrying a minority of public bets (reverse line movement) is a graded input for that team's spread call, and at minimum caps confidence in laying the favorite.",
+          "Usage oppose counts double on Less plays: a Less the Usage desk opposes (teammate absences raising the player's minutes and shots) is barred from Best Picks anchor legs (sizes 3-5) until two straight clean days. (Dec 17: Alexander-Walker Less was opposed pregame and missed by 10.5.)",
+          "Last-2 check on Less/Under grades: a Less or Under whose player's last-2 average already sits on the wrong side of the line cannot grade above 55. (Dec 17: Herbert last-2 266 vs a 248.5 Less graded 95, Flemings last-2 31.5 vs a 22.5 Less graded 85, Blackwell last-2 17 vs a 13.5 Under - all missed.)",
+          "Blowout-script cap on NFL Lesses: no Less on a quarterback's volume stats (pass attempts, pass+rush yards) or his receivers when his team is a double-digit underdog - garbage-time volume is the base case, not the tail. (Dec 17: SF led 31-7 and Herbert still threw 45 times; the Chargers scored 14 in the final 1:48.)",
+          "NCAAM blowout Unders capped: individual Under/Less props on a favorite's rotation players in games lined at 30+ points are capped at medium confidence - balanced scoring in blowouts beat three of them on Dec 17.",
+          "NHL Shots Overs stay a preferred family (2-0 on Dec 17, plus Panarin's assist More hit); a miss caused by an ejection or injury exit is logged as an availability event and does not count against the family. (Dec 17: Jarvis, ejected at 7:22 TOI.)",
+          {
+            "text": "NFL Less/Under group opposed until it posts a winning day: 2 hits, 7 misses on Dec 17 (only McConkey and Mitchell, by 0.5, hit).",
+            "match": {
+              "league": "NFL",
+              "side": "Less"
+            },
+            "verdict": "oppose",
+            "hits": 2,
+            "misses": 7,
+            "note": "NFL Less/Under group went 2-7 on Dec 17 (Herbert, Hampton, Purdy, Evans, Johnston, McCaffrey, Kolar missed; McConkey and Mitchell hit) - the End of Day desk opposes NFL Less/Unders until the group posts a winning day."
+          },
+          {
+            "text": "NCAAM Points Under/Less opposed: 0 hits, 3 misses on Dec 17 (Sarr, Blackwell, Sage).",
+            "match": {
+              "league": "NCAAM",
+              "stat": "Points",
+              "side": "Under"
+            },
+            "verdict": "oppose",
+            "hits": 0,
+            "misses": 3,
+            "note": "NCAAM Points Unders/Lesses went 0-3 on Dec 17 (Sarr 12 vs 10.5, Blackwell 18 vs 13.5, Sage 13 vs 11.5) - opposed until the group posts a winning day."
+          },
+          {
+            "text": "NBA Points Less opposed when the Usage desk flags elevated minutes, and discounted generally after a 1-3 night (only Dort, by 0.5, hit).",
+            "match": {
+              "league": "NBA",
+              "stat": "Points",
+              "side": "Less"
+            },
+            "verdict": "oppose",
+            "hits": 1,
+            "misses": 3,
+            "note": "NBA Points Lesses went 1-3 on Dec 17 (Alexander-Walker 32, Jokic 29, Murray 33 missed; Dort 11 hit by 0.5) - opposed, double weight when Usage flags the player's minutes rising."
+          },
+          {
+            "text": "NHL Shots Over supported: 2 hits, 1 miss on Dec 17, and the miss was an ejection.",
+            "match": {
+              "league": "NHL",
+              "stat": "Shots",
+              "side": "Over"
+            },
+            "verdict": "support",
+            "hits": 2,
+            "misses": 1,
+            "note": "NHL Shots Overs went 2-1 on Dec 17 (Seider 3 vs 1.5, Robertson 3 vs 2.5 hit; Jarvis 0 after a second-period ejection) - supported; ejection misses are availability events."
+          }
+        ],
+        "review": {
+          "date": "Thu Dec 17, 2026",
+          "record": {
+            "hits": 12,
+            "misses": 20
+          },
+          "byLeague": {
+            "NFL": {
+              "hits": 2,
+              "misses": 9
+            },
+            "NBA": {
+              "hits": 5,
+              "misses": 4
+            },
+            "NHL": {
+              "hits": 4,
+              "misses": 3
+            },
+            "NCAAM": {
+              "hits": 1,
+              "misses": 4
+            }
+          },
+          "sets": [
+            {
+              "name": "Best Picks 3",
+              "result": "0 of 3 legs hit (Herbert Less, Hampton Less, Allen Over all missed) - set lost"
+            },
+            {
+              "name": "Best Picks 4",
+              "result": "0 of 4 legs hit - set lost"
+            },
+            {
+              "name": "Best Picks 5",
+              "result": "1 of 5 legs hit (only Wiggins Less) - set lost"
+            },
+            {
+              "name": "Best Picks 6",
+              "result": "2 of 6 legs hit - set lost"
+            },
+            {
+              "name": "Best Picks 7",
+              "result": "3 of 7 legs hit - set lost"
+            },
+            {
+              "name": "Best Picks 8",
+              "result": "4 of 8 legs hit - set lost"
+            },
+            {
+              "name": "Best Picks 9",
+              "result": "5 of 9 legs hit - set lost"
+            },
+            {
+              "name": "20-pick lottery",
+              "result": "9 of 20 legs hit - set lost"
+            }
+          ],
+          "results": [
+            {
+              "player": "Justin Herbert",
+              "stat": "Pass+Rush Yards",
+              "side": "Less",
+              "line": 248.5,
+              "actual": 299,
+              "hit": false,
+              "cause": "Finished 50.5 over the line: 291 passing on 45 attempts plus 8 rushing. San Francisco led 31-7 into the fourth, so Herbert threw all night chasing the game, and 14 of Los Angeles' 21 points came in the final 1:48 against backups. His last-2 average (266) was already over this line; the 221.3 season average graded it 95 anyway."
+            },
+            {
+              "player": "Omarion Hampton",
+              "stat": "Receiving Yards",
+              "side": "Less",
+              "line": 8.5,
+              "actual": 22,
+              "hit": false,
+              "cause": "22 receiving yards on 4 catches (5 targets) - 13.5 over the line. Herbert checked down to Hampton all night; the Less needed his receiving role to stay at his 7.2 season average and it nearly tripled."
+            },
+            {
+              "player": "George Kittle",
+              "stat": "Receiving Yards",
+              "side": "Over",
+              "line": 53.5,
+              "actual": 38,
+              "hit": false,
+              "cause": "38 yards on 4 catches (6 targets) - 15.5 short. Purdy spread it around (McCaffrey 113 and Evans 106 receiving yards) and San Francisco led 31-7, so Kittle's volume stopped early; the line had also moved against the Over, from the graded 53.5 to 55.5 at DraftKings/PrizePicks."
+            },
+            {
+              "player": "Brock Purdy",
+              "stat": "Pass Attempts",
+              "side": "Less",
+              "line": 30,
+              "actual": 33,
+              "hit": false,
+              "cause": "33 attempts - 3 over the line. Purdy was efficient (24/33, 327 yards, 3 TD) but 33 attempts is 33 attempts: the Less needed a run-heavy blowout script and San Francisco kept throwing while building the 28-7 lead."
+            },
+            {
+              "player": "Keenan Allen",
+              "stat": "Receiving Yards",
+              "side": "Over",
+              "line": 29.5,
+              "actual": 13,
+              "hit": false,
+              "cause": "13 yards on 2 catches (3 targets) - 16.5 short. Allen was fifth in San Francisco's receiving order (McCaffrey 113, Evans 106, Samuel 51, Kittle 38) despite a 45.5 season average; the targets never came."
+            },
+            {
+              "player": "Mike Evans",
+              "stat": "Receiving Yards",
+              "side": "Under",
+              "line": 55.5,
+              "actual": 106,
+              "hit": false,
+              "cause": "106 yards on 5 catches (7 targets) - 50.5 over the line, nearly double it. Evans was Purdy's deep threat (long of 42) in a 434-yard San Francisco offense; the Under treated his 64.0 season average as support when it was the warning."
+            },
+            {
+              "player": "Ladd McConkey",
+              "stat": "Receiving Yards",
+              "side": "Under",
+              "line": 63.5,
+              "actual": 33,
+              "hit": true
+            },
+            {
+              "player": "Quentin Johnston",
+              "stat": "Receiving Yards",
+              "side": "Under",
+              "line": 42.5,
+              "actual": 62,
+              "hit": false,
+              "cause": "62 yards on 6 catches (9 targets) - 19.5 over. Johnston was Herbert's most-targeted wideout in the comeback script; his last-2 average of 77.5 was on the board and pointed exactly this way."
+            },
+            {
+              "player": "Keaton Mitchell",
+              "stat": "Rushing Yards",
+              "side": "Under",
+              "line": 6.5,
+              "actual": 6,
+              "hit": true
+            },
+            {
+              "player": "Christian McCaffrey",
+              "stat": "Receptions",
+              "side": "Less",
+              "line": 4,
+              "actual": 7,
+              "hit": false,
+              "cause": "7 catches on 7 targets for 113 yards and a TD - 3 over the Less line of 4. McCaffrey was San Francisco's leading receiver, not just its back; the Less needed a ground win and Purdy threw for 313 net yards instead."
+            },
+            {
+              "player": "Charlie Kolar",
+              "stat": "Receiving Yards",
+              "side": "Less",
+              "line": 9.5,
+              "actual": 52,
+              "hit": false,
+              "cause": "52 yards on 5 catches (6 targets) with a TD - 42.5 over the line, the night's worst miss by margin. Kolar was priced off a 15.2-yard season average with a 7.6 last-5, and took the snaps and targets the grade assumed would go elsewhere."
+            },
+            {
+              "player": "Nickeil Alexander-Walker",
+              "stat": "Points",
+              "side": "Less",
+              "line": 21.5,
+              "actual": 32,
+              "hit": false,
+              "cause": "32 points in 33 minutes (10/23, five 3s, 7/7 FT) - 10.5 over. The Usage desk opposed this Less before tip: with Jalen Johnson, CJ McCollum and Aaron Wiggins on Atlanta's Out list, Alexander-Walker's minutes and shots were always going up, and he scored 10 in the fourth as Atlanta rallied from 19 down to win 122-115. The desk graded it 95 anyway."
+            },
+            {
+              "player": "Aaron Wiggins",
+              "stat": "Points+Rebounds+Assists",
+              "side": "Less",
+              "line": 22.5,
+              "actual": 3,
+              "hit": true
+            },
+            {
+              "player": "Kingston Flemings",
+              "stat": "Points+Rebounds+Assists",
+              "side": "Less",
+              "line": 22.5,
+              "actual": 28,
+              "hit": false,
+              "cause": "28 PRA (19 points, 6 rebounds, 3 assists) in 35 minutes - 5.5 over. Flemings played starter's minutes in the comeback, and his last-2 average (31.5) was already over this line; the Less leaned on his 15.8 season average instead."
+            },
+            {
+              "player": "Onyeka Okongwu",
+              "stat": "Rebounds+Assists",
+              "side": "Less",
+              "line": 11.5,
+              "actual": 10,
+              "hit": true
+            },
+            {
+              "player": "Nikola Jokic",
+              "stat": "Points",
+              "side": "Less",
+              "line": 25.5,
+              "actual": 29,
+              "hit": false,
+              "cause": "29 points in 39 minutes (12/20) - 3.5 over. Denver led by 19 and Jokic played his full load in a game that stayed live to the end (122-115); the Less needed a blowout either way to cut his minutes and got a comeback instead."
+            },
+            {
+              "player": "Dyson Daniels",
+              "stat": "Rebounds",
+              "side": "More",
+              "line": 8.5,
+              "actual": 11,
+              "hit": true
+            },
+            {
+              "player": "Cam Johnson",
+              "stat": "Rebounds",
+              "side": "Less",
+              "line": 3.5,
+              "actual": 3,
+              "hit": true
+            },
+            {
+              "player": "Jamal Murray",
+              "stat": "Points",
+              "side": "Less",
+              "line": 24.5,
+              "actual": 33,
+              "hit": false,
+              "cause": "33 points with 10 assists in 39 minutes (11/27, 7/7 FT) - 8.5 over. Same script as Jokic: Denver's stars played 39 minutes each in a close loss, and Murray's 25.6 season average was already over the line the Less was sold at."
+            },
+            {
+              "player": "Luguentz Dort",
+              "stat": "Points",
+              "side": "Less",
+              "line": 11.5,
+              "actual": 11,
+              "hit": true
+            },
+            {
+              "player": "Artemi Panarin",
+              "stat": "Assists",
+              "side": "More",
+              "line": 0.5,
+              "actual": 1,
+              "hit": true
+            },
+            {
+              "player": "Moritz Seider",
+              "stat": "Shots",
+              "side": "Over",
+              "line": 1.5,
+              "actual": 3,
+              "hit": true
+            },
+            {
+              "player": "Jason Robertson",
+              "stat": "Shots",
+              "side": "Over",
+              "line": 2.5,
+              "actual": 3,
+              "hit": true
+            },
+            {
+              "player": "Andrei Svechnikov",
+              "stat": "Shots",
+              "side": "Under",
+              "line": 2.5,
+              "actual": 2,
+              "hit": true
+            },
+            {
+              "player": "Seth Jarvis",
+              "stat": "Shots",
+              "side": "Over",
+              "line": 2.5,
+              "actual": 0,
+              "hit": false,
+              "cause": "0 shots in 7:22 of ice time - Jarvis was ejected at 3:49 of the second period (five-minute boarding major plus a game misconduct on Andrew Peeke), and the major produced Utah's only goal in a 1-0 game. Not a performance miss: an availability event no grade can price, logged so the pattern book does not count it against Shots Overs."
+            },
+            {
+              "player": "Connor McDavid",
+              "stat": "Points",
+              "side": "Less",
+              "line": 1.5,
+              "actual": 3,
+              "hit": false,
+              "cause": "3 points (2 goals, 1 assist) in 23:21 - 1.5 over the Less. McDavid extended his point streak to 13 games in a 5-1 win; the Less bet against the league's points leader (78 points) having a multi-point night at home, on a night Draisaitl put up 4 points through him."
+            },
+            {
+              "player": "Sebastian Aho",
+              "stat": "Assists",
+              "side": "More",
+              "line": 0.5,
+              "actual": 0,
+              "hit": false,
+              "cause": "0 assists - Carolina was shut out 1-0 by Karel Vejmelka (29 saves), so no Hurricane recorded a point of any kind. Aho had 2 shots and a breakaway Vejmelka stopped; the More needed one Carolina goal and the team scored none."
+            },
+            {
+              "player": "Joaquim Boumtje Boumtje",
+              "stat": "Rebounds",
+              "side": "Under",
+              "line": 7.5,
+              "actual": 8,
+              "hit": false,
+              "cause": "8 rebounds - over by 0.5, and he was Duke's leading rebounder in a game Duke won 47-25 on the glass with 23 offensive rebounds. The Under priced his 5.9 season average; a +22 rebounding-margin blowout created extra chances for the whole frontcourt."
+            },
+            {
+              "player": "Tate Sage",
+              "stat": "Points",
+              "side": "Less",
+              "line": 11.5,
+              "actual": 13,
+              "hit": false,
+              "cause": "13 points in 27 minutes - 1.5 over. Sage hit three straight 3-pointers to open the second half (Iowa's first 9 points after halftime) in a 66-58 win; a role player's hot five minutes beat a line set 2.3 points over his 9.2 average."
+            },
+            {
+              "player": "Dame Sarr",
+              "stat": "Points",
+              "side": "Under",
+              "line": 10.5,
+              "actual": 12,
+              "hit": false,
+              "cause": "12 points - 1.5 over. Duke put six players in double figures in a 99-64 blowout; balanced scoring in a 35-point win is exactly the script that beats individual Unders on the favorite's rotation."
+            },
+            {
+              "player": "John Blackwell",
+              "stat": "Points",
+              "side": "Under",
+              "line": 13.5,
+              "actual": 18,
+              "hit": false,
+              "cause": "18 points on 6/12 (four 3s) - 4.5 over, Duke's leading scorer for the second straight game. His last-2 average (17) was already over the line on the board; the Under followed his 11.9 season average against the current form."
+            },
+            {
+              "player": "Isaia Howard",
+              "stat": "Rebounds+Assists",
+              "side": "More",
+              "line": 6.5,
+              "actual": 9,
+              "hit": true
+            }
+          ],
+          "teamRecord": {
+            "hits": 19,
+            "misses": 9
+          },
+          "teamResults": [
+            {
+              "game": "SF @ LAC · Thu 8:15pm ET",
+              "kind": "winner",
+              "pick": "San Francisco 49ers",
+              "line": null,
+              "result": "Final: San Francisco 49ers 31, Los Angeles Chargers 21",
+              "hit": true
+            },
+            {
+              "game": "SF @ LAC · Thu 8:15pm ET",
+              "kind": "spread",
+              "pick": "San Francisco 49ers",
+              "line": -9.5,
+              "result": "Final: San Francisco 49ers 31, Los Angeles Chargers 21 - SF covered the desk's stored -9.5 by 0.5. Addendum (Denzel, Dec 17): the published best bet was Chargers +10.5 (DK Network, TheSpread.com, FOX/OutKick), built on reverse line movement - SF opened -12.5/-13.5, roughly 85% of public tickets were on SF, yet the line moved toward Los Angeles to -10.5 (the desk's own DK feed showed -9.5) - plus the key-number value of +10.5 and the Chargers' 41-point Week 14 game. The desk missed that case because its team-pick grading used team stats/splits only, with no opening-line, line-movement or betting-splits input. Both numbers middled: +10.5 covered too (LAC lost by 10). Honest limit: SF covered for 58 minutes and the +10.5 cover needed a garbage-time TD plus 2-point conversion at 1:48 and a blocked-FG return TD at 1:18 - a process lesson, not a results claim.",
+              "hit": true
+            },
+            {
+              "game": "SF @ LAC · Thu 8:15pm ET",
+              "kind": "total",
+              "pick": "Over",
+              "line": 50.5,
+              "result": "Final: San Francisco 49ers 31, Los Angeles Chargers 21 - combined 52",
+              "hit": true
+            },
+            {
+              "game": "ATL @ DEN · Thu 9:00pm ET",
+              "kind": "winner",
+              "pick": "Atlanta Hawks",
+              "line": null,
+              "result": "Final: Atlanta Hawks 122, Denver Nuggets 115",
+              "hit": true
+            },
+            {
+              "game": "ATL @ DEN · Thu 9:00pm ET",
+              "kind": "spread",
+              "pick": "Atlanta Hawks",
+              "line": 3.5,
+              "result": "Final: Atlanta Hawks 122, Denver Nuggets 115 - Atlanta won outright",
+              "hit": true
+            },
+            {
+              "game": "ATL @ DEN · Thu 9:00pm ET",
+              "kind": "total",
+              "pick": "Under",
+              "line": 234.5,
+              "result": "Final: Atlanta Hawks 122, Denver Nuggets 115 - combined 237",
+              "hit": false,
+              "cause": "Combined 237 - over by 2.5. Atlanta rallied from 19 down and scored 35 and 31 in the last two quarters; the splits model projected a slower Denver home game and got a 122-115 track meet."
+            },
+            {
+              "game": "LA @ PIT · Thu 7:00pm ET",
+              "kind": "winner",
+              "pick": "Los Angeles Kings",
+              "line": null,
+              "result": "Final: Los Angeles Kings 3, Pittsburgh Penguins 2 (OT)",
+              "hit": true
+            },
+            {
+              "game": "LA @ PIT · Thu 7:00pm ET",
+              "kind": "spread",
+              "pick": "Los Angeles Kings",
+              "line": 1.5,
+              "result": "Final: Los Angeles Kings 3, Pittsburgh Penguins 2 (OT)",
+              "hit": true
+            },
+            {
+              "game": "LA @ PIT · Thu 7:00pm ET",
+              "kind": "total",
+              "pick": "Under",
+              "line": 6.5,
+              "result": "Final: Los Angeles Kings 3, Pittsburgh Penguins 2 (OT) - combined 5",
+              "hit": true
+            },
+            {
+              "game": "DET @ WSH · Thu 7:00pm ET",
+              "kind": "winner",
+              "pick": "Washington Capitals",
+              "line": null,
+              "result": "Final: Detroit Red Wings 4, Washington Capitals 1",
+              "hit": false,
+              "cause": "Detroit won 4-1 in Washington, scoring on its first two shots (1:18 and 3:25) and ending the Capitals' five-game win streak; Michal Postava stopped 23 of 24."
+            },
+            {
+              "game": "DET @ WSH · Thu 7:00pm ET",
+              "kind": "spread",
+              "pick": "Detroit Red Wings",
+              "line": 1.5,
+              "result": "Final: Detroit Red Wings 4, Washington Capitals 1",
+              "hit": true
+            },
+            {
+              "game": "DET @ WSH · Thu 7:00pm ET",
+              "kind": "total",
+              "pick": "Over",
+              "line": 6.5,
+              "result": "Final: Detroit Red Wings 4, Washington Capitals 1 - combined 5",
+              "hit": false,
+              "cause": "5 total goals - under by 1.5. Both goalies were sharp (Postava 23 saves, Thompson 19) and neither power play scored."
+            },
+            {
+              "game": "DAL @ EDM · Thu 8:00pm ET",
+              "kind": "winner",
+              "pick": "Dallas Stars",
+              "line": null,
+              "result": "Final: Dallas Stars 1, Edmonton Oilers 5",
+              "hit": false,
+              "cause": "Edmonton won 5-1 at home; the model's low-grade Dallas lean (49) ran into Draisaitl (2 goals, 2 assists) and McDavid (2 goals, 1 assist)."
+            },
+            {
+              "game": "DAL @ EDM · Thu 8:00pm ET",
+              "kind": "spread",
+              "pick": "Dallas Stars",
+              "line": 1.5,
+              "result": "Final: Dallas Stars 1, Edmonton Oilers 5",
+              "hit": false,
+              "cause": "Dallas lost by 4 (5-1) - the +1.5 never had a window after Edmonton led 3-0 early in the second period."
+            },
+            {
+              "game": "DAL @ EDM · Thu 8:00pm ET",
+              "kind": "total",
+              "pick": "Over",
+              "line": 5.5,
+              "result": "Final: Dallas Stars 1, Edmonton Oilers 5 - combined 6",
+              "hit": true
+            },
+            {
+              "game": "CAR @ UTA · Thu 9:00pm ET",
+              "kind": "winner",
+              "pick": "Carolina Hurricanes",
+              "line": null,
+              "result": "Final: Carolina Hurricanes 0, Utah Mammoth 1",
+              "hit": false,
+              "cause": "Utah won 1-0 on a power-play goal off Seth Jarvis's boarding major; Karel Vejmelka shut out Carolina on 29 shots."
+            },
+            {
+              "game": "CAR @ UTA · Thu 9:00pm ET",
+              "kind": "spread",
+              "pick": "Utah Mammoth",
+              "line": 1.5,
+              "result": "Final: Carolina Hurricanes 0, Utah Mammoth 1",
+              "hit": true
+            },
+            {
+              "game": "CAR @ UTA · Thu 9:00pm ET",
+              "kind": "total",
+              "pick": "Under",
+              "line": 6.5,
+              "result": "Final: Carolina Hurricanes 0, Utah Mammoth 1 - combined 1",
+              "hit": true
+            },
+            {
+              "game": "Grambling @ Duke · Thu 8:00pm ET",
+              "kind": "winner",
+              "pick": "Duke Blue Devils",
+              "line": null,
+              "result": "Final: Grambling Tigers 64, Duke Blue Devils 99",
+              "hit": true
+            },
+            {
+              "game": "Grambling @ Duke · Thu 8:00pm ET",
+              "kind": "spread",
+              "pick": "Grambling Tigers",
+              "line": 35.5,
+              "result": "Final: Grambling Tigers 64, Duke Blue Devils 99 - Duke won by 35, Grambling covered by 0.5",
+              "hit": true
+            },
+            {
+              "game": "Grambling @ Duke · Thu 8:00pm ET",
+              "kind": "total",
+              "pick": "Under",
+              "line": 147.5,
+              "result": "Final: Grambling Tigers 64, Duke Blue Devils 99 - combined 163",
+              "hit": false,
+              "cause": "Combined 163 - over by 15.5. Duke scored 99 with a season-high 14 threes, and Grambling kept scoring in garbage time (32 in each half)."
+            },
+            {
+              "game": "Jackson State @ Auburn",
+              "kind": "winner",
+              "pick": "Auburn",
+              "line": null,
+              "result": "Final (FanDuel Predicts game): Jackson State 39, Auburn 75",
+              "hit": true
+            },
+            {
+              "game": "Georgia Tech (W) @ North Carolina (W)",
+              "kind": "winner",
+              "pick": "North Carolina (W)",
+              "line": null,
+              "result": "Final (FanDuel Predicts game): Georgia Tech 61, North Carolina 90",
+              "hit": true
+            },
+            {
+              "game": "Georgia Tech (W) @ North Carolina (W)",
+              "kind": "spread",
+              "pick": "North Carolina (W)",
+              "line": -21.5,
+              "result": "Final (FanDuel Predicts game): Georgia Tech 61, North Carolina 90 - UNC won by 29",
+              "hit": true
+            },
+            {
+              "game": "Georgia Tech (W) @ North Carolina (W)",
+              "kind": "total",
+              "pick": "Over",
+              "line": 154.5,
+              "result": "Final (FanDuel Predicts game): Georgia Tech 61, North Carolina 90 - combined 151",
+              "hit": false,
+              "cause": "Combined 151 - under by 3.5. North Carolina won 90-61 wire to wire and the fourth quarter slowed (17-10)."
+            },
+            {
+              "game": "Norfolk State (W) @ Florida (W)",
+              "kind": "winner",
+              "pick": "Florida (W)",
+              "line": null,
+              "result": "Final (FanDuel Predicts game): Norfolk State 53, Florida 88",
+              "hit": true
+            },
+            {
+              "game": "Norfolk State (W) @ Florida (W)",
+              "kind": "spread",
+              "pick": "Florida (W)",
+              "line": -26.5,
+              "result": "Final (FanDuel Predicts game): Norfolk State 53, Florida 88 - Florida won by 35",
+              "hit": true
+            },
+            {
+              "game": "Norfolk State (W) @ Florida (W)",
+              "kind": "total",
+              "pick": "Under",
+              "line": 136.5,
+              "result": "Final (FanDuel Predicts game): Norfolk State 53, Florida 88 - combined 141",
+              "hit": false,
+              "cause": "Combined 141 - over by 4.5. Florida scored 88, its press forcing a pace the Under did not price."
+            }
+          ],
+          "marketNotes": [
+            {
+              "game": "SF @ LAC · Thu 8:15pm ET",
+              "signal": "REVERSE",
+              "note": "REVERSE - right on the closing number. The line moved 3 points toward Los Angeles (open SF -12.5 to the desk's SF -9.5; closed -10.5 at most books) while Los Angeles carried only 15% of spread bets. The side the line moved toward covered the closing spread: Chargers +10.5 cashed in a 31-21 loss. The desk's spread call (SF -9.5) walked into the reverse move and survived only because its feed number was a point better than the close - SF covered -9.5 by 0.5, so both sides of the middle hit. The desk never graded the +10.5 case itself: its team grading had no opening-line, line-movement or splits input (see the Dec 17 addendum)."
+            },
+            {
+              "game": "ATL @ DEN · Thu 9:00pm ET",
+              "signal": "NEUTRAL",
+              "note": "NEUTRAL - no opening spread or betting splits were captured for this game, so there is no market signal to judge against the final (Atlanta 122, Denver 115)."
+            },
+            {
+              "game": "LA @ PIT · Thu 7:00pm ET",
+              "signal": "NEUTRAL",
+              "note": "NEUTRAL - no opening spread or betting splits were captured for this game, so there is no market signal to judge against the final (Los Angeles 3, Pittsburgh 2 OT)."
+            },
+            {
+              "game": "DET @ WSH · Thu 7:00pm ET",
+              "signal": "NEUTRAL",
+              "note": "NEUTRAL - no opening spread or betting splits were captured for this game, so there is no market signal to judge against the final (Detroit 4, Washington 1)."
+            },
+            {
+              "game": "DAL @ EDM · Thu 8:00pm ET",
+              "signal": "NEUTRAL",
+              "note": "NEUTRAL - no opening spread or betting splits were captured for this game, so there is no market signal to judge against the final (Dallas 1, Edmonton 5)."
+            },
+            {
+              "game": "CAR @ UTA · Thu 9:00pm ET",
+              "signal": "NEUTRAL",
+              "note": "NEUTRAL - no opening spread or betting splits were captured for this game, so there is no market signal to judge against the final (Carolina 0, Utah 1)."
+            },
+            {
+              "game": "Grambling @ Duke · Thu 8:00pm ET",
+              "signal": "NEUTRAL",
+              "note": "NEUTRAL - no opening spread or betting splits were captured for this game, so there is no market signal to judge against the final (Grambling 64, Duke 99)."
+            }
+          ],
+          "lessons": [
+            "Props 12-20 vs team calls 19-9: the splits-based team model (spreads 6-1 on the DraftKings slate) massively outperformed prop grading on day one. Prop grades, not team grades, are where the calibration work goes.",
+            "NFL went 2-9 and all three 95-graded NFL legs missed. The SF @ LAC game script (SF up 31-7, then 14 Chargers points in the final 1:48) plus season-average anchoring killed the Lesses: Herbert's last-2 average (266) was over his Less line before kickoff and the board still graded it 95.",
+            "The Usage desk was right before tip on the night's biggest NBA miss: it opposed the Alexander-Walker Less (he scored 32, 10.5 over the line) because Atlanta's Out list guaranteed him minutes. An opposed Less still anchored the board at 95.",
+            "NBA star Lesses are minutes bets first: Jokic (29 points) and Murray (33) both cleared their Less lines because the game stayed close and both played 39 minutes in a 122-115 comeback game.",
+            "NCAAM Unders on a blowout favorite's rotation went 0-3 (Sarr 12, Blackwell 18, Boumtje Boumtje 8 rebounds): Duke won the glass 47-25 and put six players in double figures. Balanced blowouts beat individual Unders.",
+            "NHL Shots Overs were the board's best prop family (Seider 3 and Robertson 3 both cleared; Panarin's assist More hit too) - the only Shots Over miss was Jarvis, ejected at 7:22 of ice time. Keep the family; log ejections as availability events, not performance misses.",
+            "Market: the day's only graded signal, SF @ LAC REVERSE, was right on the closing number - the line moved 3 points toward Los Angeles (15% of bets) and Chargers +10.5 covered. The desk's own SF -9.5 also covered by 0.5, so both sides of the middle cashed; the process gap (no open/move/splits input on team picks) is the lesson, not the result.",
+            "Team totals were the weakest team category (4-3 on the DraftKings slate and both FanDuel Predicts totals missed): the splits model under-rates comeback pace (ATL @ DEN 237 vs the 234.5 line) and blowout scoring depth (Grambling @ Duke 163 vs 147.5)."
+          ]
+        }
       };
       /* =====================================================================
          Usage — the tenth analyst's reads. The desk's lens is minutes and

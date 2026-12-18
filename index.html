@@ -456,7 +456,7 @@
           <div class="snapbar" role="status">
             <span class="gold">BOARD SNAPSHOT</span>
             <span><strong>Fri Dec 18, 2026</strong> games · <strong>128 graded props</strong></span>
-            <span class="snap-hide">Lines &amp; averages checked <strong>Fri Dec 18, 2026, 8:22am ET</strong> — this page now publishes the <strong>main desk’s board</strong>: the main desk is the source of truth, and its live graded board was read at 8:17am ET and published here at 8:22am ET. 128 graded props (NBA 64, NHL 45, NFL 11, men’s college basketball 8), each carrying the line, price and book the main desk graded it on, with the desk’s season averages and last-10 hit rates; each card’s Lines-by-book strip adds the other books’ quotes the desk holds for the same prop. Grades and analyst takes are computed on this page from those stored numbers. Matchup context, Market Wire, Usage reads, history, record books and coaches are carried from this page’s own daily jobs, unchanged.</span>
+            <span class="snap-hide">Lines &amp; averages checked <strong>Fri Dec 18, 2026, 8:30am ET</strong> — this page now publishes the <strong>main desk’s board</strong>: the main desk is the source of truth, and its live graded board was read at 8:17am ET and published here at 8:30am ET. 128 graded props (NBA 64, NHL 45, NFL 11, men’s college basketball 8), each carrying the line, price and book the main desk graded it on, with the desk’s season averages and last-10 hit rates; each card’s Lines-by-book strip adds the other books’ quotes the desk holds for the same prop. Grades and analyst takes are computed on this page from those stored numbers. Matchup context, Market Wire, Usage reads, history, record books and coaches are carried from this page’s own daily jobs, unchanged.</span>
             <span>Lines move — confirm at your book before betting.</span>
             <span id="livestamp" style="display:none;"></span>
           </div>
@@ -703,7 +703,7 @@
             ncpgambling.org. Betting involves risk: set a budget, stick to it, and treat every pick — including the
             highest-graded ones — as entertainment, not income.
           </p>
-          <p style="font-size:12.5px;">Tester copy — this page publishes the main desk’s board (the main desk is the source of truth). Snapshot for Fri Dec 18, 2026, published Fri Dec 18, 2026, 8:22am ET from the main desk’s live graded board as read at 8:17am ET: 128 graded props (NBA 64, NHL 45, NFL 11, men’s college basketball 8). Lines and prices are the main desk’s graded numbers and will have moved again — confirm at your book. This page’s refresh re-reads the main desk board on its 30-minute cycle.</p>
+          <p style="font-size:12.5px;">Tester copy — this page publishes the main desk’s board (the main desk is the source of truth). Snapshot for Fri Dec 18, 2026, published Fri Dec 18, 2026, 8:30am ET from the main desk’s live graded board as read at 8:17am ET: 128 graded props (NBA 64, NHL 45, NFL 11, men’s college basketball 8). Lines and prices are the main desk’s graded numbers and will have moved again — confirm at your book. This page’s refresh re-reads the main desk board on its 30-minute cycle.</p>
         </footer>
       </main>
     </div>
@@ -712,7 +712,7 @@
       "use strict";
       /* =====================================================================
    BOARD SNAPSHOT — Fri Dec 18, 2026 (published from the MAIN DESK,
-   Fri Dec 18, 2026, 8:22am ET). The main desk (Muse space "betting-desk") is the
+   Fri Dec 18, 2026, 8:30am ET). The main desk (Muse space "betting-desk") is the
    source of truth: its server-side research grades the board, and
    this page renders the desk's live board. This snapshot's PROPS
    are the desk's 128 live props read from getDashboard at 8:17am ET,
@@ -1212,14 +1212,14 @@
           awayRec: "5-20",
           homeRec: "17-9",
           venue: "Kaseya Center",
-          spread: "MIA -10.5",
+          spread: "MIA -11.5",
           total: 229.5,
           mlAway: 349,
           mlHome: -450,
-          provider: "DraftKings (DunkAPI capture, Fri Dec 18, 7:05am ET)",
+          provider: "DraftKings via main desk games (read Fri Dec 18, 8:17am ET)",
           books: {
             dk: {
-              spread: "MIA -10.5",
+              spread: "MIA -11.5",
               total: 229.5,
               mlAway: 349,
               mlHome: -450
@@ -1246,15 +1246,15 @@
           venue: "FedExForum",
           spread: "HOU -4.5",
           total: 222.5,
-          mlAway: -169,
-          mlHome: 142,
-          provider: "DraftKings (DunkAPI capture, Fri Dec 18, 7:05am ET)",
+          mlAway: -177,
+          mlHome: 149,
+          provider: "DraftKings via main desk games (read Fri Dec 18, 8:17am ET)",
           books: {
             dk: {
               spread: "HOU -4.5",
               total: 222.5,
-              mlAway: -169,
-              mlHome: 142
+              mlAway: -177,
+              mlHome: 149
             },
             fd: {
               spread: "HOU -4.5",
@@ -1284,15 +1284,15 @@
           venue: "Fiserv Forum",
           spread: "PHX -6.5",
           total: 227.5,
-          mlAway: -237,
-          mlHome: 196,
-          provider: "DraftKings (DunkAPI capture, Fri Dec 18, 7:05am ET)",
+          mlAway: -229,
+          mlHome: 190,
+          provider: "DraftKings via main desk games (read Fri Dec 18, 8:17am ET)",
           books: {
             dk: {
               spread: "PHX -6.5",
               total: 227.5,
-              mlAway: -237,
-              mlHome: 196
+              mlAway: -229,
+              mlHome: 190
             },
             fd: {
               spread: "PHX -6.5",
@@ -1871,7 +1871,7 @@
         "LAC @ MIA · Fri 8:00pm ET": {
           openSpread: "MIA -10.5",
           openTotal: 229.5,
-          curSpread: "MIA -10.5",
+          curSpread: "MIA -11.5",
           curTotal: 229.5,
           splits: null
         },
@@ -4618,6 +4618,13 @@
           side: "Under",
           verdict: "oppose",
           note: "William Eklund is on injured reserve for Ottawa, so the Senators' top-six minutes consolidate further onto Stutzle's line — more ice and more power-play time work against the Under on his points. Counterweight: his last-10 scoring (1.0 points a game, over the line in only 4 of 10) sits well under 1.5, so the role bump has to produce, not just exist."
+        },
+        "Dylan Cozens": {
+          game: "CHI @ OTT · Fri 1:00pm ET",
+          stat: "Shots",
+          side: "Under",
+          verdict: "oppose",
+          note: "Generalized from this game's usage note: Ottawa is without William Eklund (injured reserve), so the Senators' top-six minutes consolidate onto the forwards who remain — Cozens among them — and that added ice works against the Under on his shots. The game note names Stutzle and Batherson; no with/without split for Cozens around Eklund's absence is on record, so no number is projected here."
         },
         "Nick Suzuki": {
           game: "MTL @ BUF · Fri 7:30pm ET",

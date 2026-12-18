@@ -269,6 +269,12 @@
 
       /* analyst calls — every desk's every call, by name */
       .tag.bp { background: var(--accent); color: var(--on-accent); margin-left: 6px; }
+      .tag.team { background: var(--sky); color: #0b1526; }
+      .tprow { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; padding: 7px 0; border-bottom: 1px solid rgba(38,58,94,.45); font-size: 13.5px; line-height: 1.5; }
+      .tprow:last-child { border-bottom: 0; }
+      .tprow .tpkind { font-weight: 700; color: var(--dim); text-transform: uppercase; font-size: 11.5px; letter-spacing: .04em; }
+      .tprow .tpgrade { color: var(--dim); font-size: 12.5px; }
+      .tprow .tpreason { flex-basis: 100%; color: var(--dim); font-size: 12.5px; line-height: 1.5; }
       .calldesk { margin-top: 12px; }
       .calldesk .role { font-family: "Barlow Condensed", sans-serif; font-size: 22px; font-weight: 600; text-transform: uppercase; line-height: 1.15; }
       .calldesk .vote { font-size: 14px; margin-top: 4px; }
@@ -393,6 +399,7 @@
       <a href="#builder">Pick Builder</a>
       <a href="#matchups">Matchups</a>
       <a href="#board">Prop Board</a>
+      <a href="#teampicks">Team Picks</a>
       <a href="#eod">End of Day</a>
       <a href="#help">Help</a>
       <button type="button" class="a2hs-btn" data-a2hs>Add to Home Screen</button>
@@ -414,6 +421,7 @@
           <a class="navlink" href="#builder">Pick Builder</a>
           <a class="navlink" href="#matchups">Matchups <span class="cnt" id="nav-games"></span></a>
           <a class="navlink" href="#board">Prop Board <span class="cnt" id="nav-props"></span></a>
+          <a class="navlink" href="#teampicks">Team Picks</a>
           <a class="navlink" href="#nba">NBA</a>
           <a class="navlink" href="#nfl">NFL</a>
           <a class="navlink" href="#nhl">NHL</a>
@@ -497,7 +505,7 @@
         <!-- ============ ANALYST CALLS ============ -->
         <section class="block" id="calls">
           <h2 class="secttl">Analyst Calls — Every Vote by Name</h2>
-          <p class="sectsub">Every call every desk made on today's full board, listed by name — computed from the same verdicts printed on the prop cards, so this page never counts a vote it does not list. The team panel in Best Picks counts only the legs in the selected set; this section covers all 32 props. Rows tagged <strong>Best Picks</strong> are legs in the set currently selected in the builder — change the set size up there and the tags follow.</p>
+          <p class="sectsub">Every call every desk made on today's full board, listed by name — computed from the same verdicts printed on the prop cards, so this page never counts a vote it does not list. The team panel in Best Picks counts only the legs in the selected set; this section covers all 32 props. Rows tagged <strong>Best Picks</strong> are legs in the set currently selected in the builder — change the set size up there and the tags follow. Team calls — Winner, Spread and Total for every game with a verified line — sit in their own group on each desk's card, tagged TEAM.</p>
           <div id="callsbody" style="margin-top:14px;"></div>
         </section>
 
@@ -528,6 +536,13 @@
           <h2 class="secttl">The Full Board — 32 Graded Props</h2>
           <p class="sectsub">Every prop on the snapshot, grouped by league and ranked by grade. Each card shows season, last 10, last 5 and last 2 averages against the line, the last-10 hit rate, travel/rest context, and all eleven analyst desks' verdicts with their reasons.</p>
           <div id="leagueboards"></div>
+        </section>
+
+        <!-- ============ TEAM PICKS ============ -->
+        <section class="block" id="teampicks">
+          <h2 class="secttl">Team Picks — Winner, Spread, Total</h2>
+          <p class="sectsub">Team predictions, not player props: for every game with a verified line, the desk grades three team calls — the winner (moneyline side), the spread, and the total — from the same stored context the prop grades use (home/road scoring splits, head-to-head, form, injuries) against the named book's line. Team calls carry a <span class="tag team">TEAM</span> tag everywhere, sit on each matchup card and in Analyst Calls, and can be drawn into Best Picks sets alongside props — a set never holds both the winner and the spread from the same game. The End of Day analyst settles them with the props after the final whistle.</p>
+          <div id="teampicksbody" style="margin-top:14px;"></div>
         </section>
 
         <!-- ============ END OF DAY ============ -->
@@ -619,6 +634,10 @@
             <div class="card">
               <h3>Game tiles</h3>
               <p><strong>Spread</strong> — the favorite's handicap (win by more than this). <strong>Total</strong> — combined points, bet over or under. <strong>Moneyline</strong> — who wins, straight up. A dash (—) means that market was not on the feed for that game when the board was checked.</p>
+            </div>
+            <div class="card">
+              <h3>Team predictions</h3>
+              <p>Alongside player props, the desk grades <strong>team calls</strong> — <strong>Winner</strong> (the moneyline side), <strong>Spread</strong> and <strong>Total</strong> (Over or Under) — for every game with a verified line, tagged <span class="tag team">TEAM</span> wherever they appear. The grades come from the same stored context as the prop grades: each team's home/road scoring splits and win rates, head-to-head history, last-five form and the injury report, projected against the named book's line (DraftKings via ESPN, or FanDuel Predicts multipliers for the women's games in the Predicts snapshot). Where the stored context is thin — the Predicts games carry no splits on this page — the grade is capped and the reason says the call rests on the market alone. A game with <strong>no verified line gets no team calls</strong> — the desk never invents a line. Team calls sit on each matchup card and in the <strong>Team Picks</strong> list, the analyst desks vote on them in <strong>Analyst Calls</strong> (their own group on each desk's card), the <strong>Live Bet</strong> desk tracks them on the pace boards while games run, and Best Picks sets can mix them with props — never the winner and the spread from the same game in one set, since those are the same outcome counted twice. The <strong>End of Day</strong> analyst settles team calls with the props after the final whistle.</p>
             </div>
             <div class="card">
               <h3>FanDuel Predicts</h3>
@@ -1911,7 +1930,13 @@
                results: [ { player, stat, side, line, actual,
                             hit: true | false,
                             cause: "misses only — the number behind it" } ],
+               teamResults: [ { game, kind: "winner" | "spread" | "total",
+                            pick, line, result, hit: true | false } ],
                lessons: [ "pattern-level takeaway", ... ] }
+         Team calls (TEAMPICKS — winner, spread, total per game with a
+         verified line) settle in teamResults alongside the props. The
+         End of Day desk's takes on team picks stay no-history until a
+         review stores patterns from settled team results.
          Tonight's games have not been played, so this launches in the
          waiting state with NO results — nothing below is a result.
       ===================================================================== */
@@ -2361,6 +2386,379 @@
       function supportCount(p) { return p.analysts.filter(function (a) { return a.verdict === "support"; }).length; }
       function opposeCount(p) { return p.analysts.filter(function (a) { return a.verdict === "oppose"; }).length; }
 
+      /* ---------- team predictions (Winner / Spread / Total) ----------
+         Three graded team calls for every game with a verified line,
+         computed at load from the same stored context the prop desks
+         grade from — HIST home/road splits (points for/against, win
+         rates), GAMECTX records/form/injuries and the named book's line
+         (DraftKings via ESPN in GAMECTX books; FanDuel Predicts
+         multipliers for the women's games in PREDICTS). No new stats
+         are invented: where the stored context is thin (the Predicts
+         games carry no splits on this page), grades are capped and the
+         reason says the call rests on the market alone. A game with no
+         verified line gets NO team calls. The 30-minute refresh
+         re-grades team picks automatically when it refreshes
+         GAMECTX/HIST, because the grading reads that context on every
+         load — same inputs, same rules; Predicts-sourced calls
+         re-grade only when a newer PREDICTS snapshot is handed to a
+         build. */
+      function splitWPct(s) {
+        if (!s) return null;
+        var n = (s.w || 0) + (s.l || 0) + (s.otl || 0);
+        return n ? ((s.w || 0) + 0.5 * (s.otl || 0)) / n : null;
+      }
+      function expectedScores(label) {
+        var h = (typeof HIST !== "undefined" && HIST) ? HIST[label] : null;
+        if (!h || !h.away || !h.home || !h.away.road || !h.home.home) return null;
+        var ar = h.away.road, hh = h.home.home;
+        if (ar.pf == null || hh.pf == null) return null;
+        var expAway = (ar.pf + hh.pa) / 2, expHome = (hh.pf + ar.pa) / 2;
+        return { away: expAway, home: expHome, margin: expHome - expAway, total: expHome + expAway,
+          awayWP: splitWPct(ar), homeWP: splitWPct(hh), awaySplit: ar, homeSplit: hh };
+      }
+      function formWLCount(form) {
+        if (!form) return null;
+        var w = 0, l = 0;
+        String(form).split("·").forEach(function (seg) {
+          var t = seg.trim();
+          if (t.indexOf("W ") === 0) w++; else if (t.indexOf("L ") === 0) l++;
+        });
+        return { w: w, l: l };
+      }
+      function formTotalsAvg(form) {
+        if (!form) return null;
+        var m = String(form).match(/\d+[-–]\d+/g);
+        if (!m || !m.length) return null;
+        var sum = 0;
+        m.forEach(function (s) { var p = s.split(/[-–]/); sum += (parseFloat(p[0]) || 0) + (parseFloat(p[1]) || 0); });
+        return sum / m.length;
+      }
+      function h2hParse(label) {
+        var h = (typeof HIST !== "undefined" && HIST) ? HIST[label] : null;
+        if (!h || !h.h2h || !h.h2h.meetings) return null;
+        var out = { n: 0, awayWins: 0, homeWins: 0, totAvg: null, marginHomeAvg: null };
+        var totSum = 0, marSum = 0;
+        h.h2h.meetings.forEach(function (mt) {
+          var mm = String(mt.txt || "").match(/^(\S+) (\d+(?:\.\d+)?) @ (\S+) (\d+(?:\.\d+)?)/);
+          if (!mm) return;
+          var aS = parseFloat(mm[2]), hS = parseFloat(mm[4]);
+          out.n++; totSum += aS + hS; marSum += hS - aS;
+          if (hS > aS) out.homeWins++; else if (aS > hS) out.awayWins++;
+        });
+        if (!out.n) return null;
+        out.totAvg = totSum / out.n;
+        out.marginHomeAvg = marSum / out.n;
+        return out;
+      }
+      function outsFor(ctx, team) {
+        if (!ctx || !ctx.injuries) return 0;
+        return ctx.injuries.filter(function (i) { return i.team === team && (i.status === "Out" || i.status === "Injured Reserve"); }).length;
+      }
+      var TEAM_UNITS = { NBA: { m: 4, t: 6 }, NFL: { m: 3, t: 4 }, NHL: { m: 0.7, t: 0.9 }, NCAAM: { m: 4, t: 6 }, NCAAW: { m: 4, t: 6 } };
+      function confOf(gr) { return gr >= 68 ? "high" : gr >= 55 ? "medium" : "low"; }
+      function clampGrade(x) { return Math.max(35, Math.min(88, Math.round(x))); }
+      function fmtN(x) { return Math.round(x * 10) / 10; }
+      var EOD_TEAM_TAKE = "No graded history on team calls yet — tonight's team picks (winner, spread, total) are settled by the first End of Day review alongside the props, and the patterns from those results are what this desk votes with from tomorrow.";
+      function dkTeamTakes(kind, call, D) {
+        var takes = [];
+        var ctx = D.ctx, exp = D.exp;
+        var pickIsHome = call.pick === ctx.homeTeam;
+        if (kind === "winner" && exp) {
+          var wpP = pickIsHome ? exp.homeWP : exp.awayWP, wpO = pickIsHome ? exp.awayWP : exp.homeWP;
+          if (wpP != null && wpO != null) {
+            var d = wpP - wpO;
+            takes.push({ role: "Stats", verdict: d >= 0.08 ? "support" : d <= -0.08 ? "oppose" : "mixed",
+              reason: "Split win rates behind the call: " + call.pick + " at " + Math.round(wpP * 100) + "% in the relevant home/road split vs " + Math.round(wpO * 100) + "% for the other side (splits from the history data on this page)." });
+          }
+        } else if (kind === "spread" && exp) {
+          var cover = pickIsHome ? exp.margin + D.homeLine : -exp.margin + D.awayLine;
+          takes.push({ role: "Stats", verdict: Math.abs(cover) >= 0.75 * D.units.m ? "support" : "mixed",
+            reason: "The splits projection gives " + call.pick + " " + fmtN(Math.abs(cover)) + " of cover cushion against the line — " + (Math.abs(cover) >= 0.75 * D.units.m ? "a real split edge." : "inside the noise band, so no strong stats call.") });
+        } else if (kind === "total" && exp) {
+          var te = Math.abs(exp.total - D.dk.total);
+          takes.push({ role: "Stats", verdict: te >= 0.75 * D.units.t ? "support" : "mixed",
+            reason: "Projected combined score " + fmtN(exp.total) + " vs the " + D.dk.total + " line — a " + fmtN(te) + " gap from the scoring splits" + (te >= 0.75 * D.units.t ? ", a real edge." : ", too thin for a strong stats call.") });
+        }
+        var fA = formWLCount(ctx.formAway), fH = formWLCount(ctx.formHome);
+        if (kind === "winner" && fA && fH) {
+          var pw = pickIsHome ? fH.w : fA.w, ow = pickIsHome ? fA.w : fH.w;
+          takes.push({ role: "Trends", verdict: pw - ow >= 2 ? "support" : pw - ow <= -2 ? "oppose" : "mixed",
+            reason: "Last-five form: " + call.pick + " " + pw + "–" + (pickIsHome ? fH.l : fA.l) + ", the other side " + ow + "–" + (pickIsHome ? fA.l : fH.l) + " (form strips on the matchup card)." });
+        } else if (kind === "spread" && fA && fH) {
+          var pw2 = pickIsHome ? fH.w : fA.w, ow2 = pickIsHome ? fA.w : fH.w;
+          takes.push({ role: "Trends", verdict: pw2 - ow2 >= 3 ? "support" : "mixed",
+            reason: "Last-five form behind the points: " + call.pick + " won " + pw2 + " of its last five, the other side " + ow2 + " — " + (pw2 - ow2 >= 3 ? "form backs the cover." : "not lopsided enough for a trends call on the spread.") });
+        } else if (kind === "total") {
+          var ta = formTotalsAvg(ctx.formAway), th = formTotalsAvg(ctx.formHome);
+          if (ta != null && th != null) {
+            var avg = (ta + th) / 2, unit = D.units.t;
+            var sup = call.pick === "Over" ? avg >= D.dk.total + 0.5 * unit : avg <= D.dk.total - 0.5 * unit;
+            var opp = call.pick === "Over" ? avg <= D.dk.total - 0.5 * unit : avg >= D.dk.total + 0.5 * unit;
+            takes.push({ role: "Trends", verdict: sup ? "support" : opp ? "oppose" : "mixed",
+              reason: "Combined scoring in each team's last five games averages " + fmtN(avg) + " against the " + D.dk.total + " total — recent game scripts " + (sup ? "back the " + call.pick + "." : opp ? "fight the " + call.pick + "." : "sit too close to the line for a trends call.") });
+          }
+        }
+        var h2h = D.h2h;
+        if (h2h) {
+          if (kind === "winner") {
+            var hw = pickIsHome ? h2h.homeWins : h2h.awayWins, hl = pickIsHome ? h2h.awayWins : h2h.homeWins;
+            takes.push({ role: "Matchup", verdict: h2h.n >= 2 ? (hw > hl ? "support" : hl > hw ? "oppose" : "mixed") : "mixed",
+              reason: "Head-to-head on file: " + h2h.n + " meeting(s) — " + ctx.awayAbbr + " " + h2h.awayWins + ", " + ctx.homeAbbr + " " + h2h.homeWins + (h2h.n >= 2 ? "." : " — one meeting is not a pattern, so no matchup call.") });
+          } else if (kind === "spread") {
+            var pm = pickIsHome ? h2h.marginHomeAvg : -h2h.marginHomeAvg;
+            var cov = pm + call.line;
+            takes.push({ role: "Matchup", verdict: h2h.n >= 2 ? (cov >= D.units.m ? "support" : cov <= -D.units.m ? "oppose" : "mixed") : "mixed",
+              reason: "In the " + h2h.n + " head-to-head meeting(s) on file, " + call.pick + "'s average margin is " + fmtN(pm) + " against a " + (call.line > 0 ? "+" : "") + call.line + " line tonight." });
+          } else if (kind === "total" && h2h.totAvg != null) {
+            var sup2 = call.pick === "Over" ? h2h.totAvg >= D.dk.total + 0.5 * D.units.t : h2h.totAvg <= D.dk.total - 0.5 * D.units.t;
+            var opp2 = call.pick === "Over" ? h2h.totAvg <= D.dk.total - 0.5 * D.units.t : h2h.totAvg >= D.dk.total + 0.5 * D.units.t;
+            takes.push({ role: "Matchup", verdict: h2h.n >= 2 ? (sup2 ? "support" : opp2 ? "oppose" : "mixed") : "mixed",
+              reason: "The " + h2h.n + " head-to-head meeting(s) on file averaged " + fmtN(h2h.totAvg) + " combined against tonight's " + D.dk.total + " total." });
+          }
+        }
+        if (kind === "winner") {
+          var outsP = pickIsHome ? D.outsH : D.outsA, outsO = pickIsHome ? D.outsA : D.outsH;
+          var dd = outsO - outsP;
+          takes.push({ role: "Injury & Availability", verdict: dd >= 2 ? "support" : dd <= -2 ? "oppose" : "mixed",
+            reason: "Injury report for this game: " + ctx.awayTeam + " " + D.outsA + " Out/IR, " + ctx.homeTeam + " " + D.outsH + " Out/IR" + (dd >= 2 ? " — the pick is the healthier side." : dd <= -2 ? " — the pick is the more depleted side." : " — close enough that availability makes no team call.") });
+        } else if (kind === "spread") {
+          var outsP2 = pickIsHome ? D.outsH : D.outsA, outsO2 = pickIsHome ? D.outsA : D.outsH;
+          var dd2 = outsO2 - outsP2;
+          takes.push({ role: "Injury & Availability", verdict: dd2 >= 3 ? "support" : dd2 <= -3 ? "oppose" : "mixed",
+            reason: "Injury report: " + ctx.awayAbbr + " " + D.outsA + " Out/IR vs " + ctx.homeAbbr + " " + D.outsH + " Out/IR — " + (Math.abs(dd2) >= 3 ? "a real depth gap behind the points." : "no depth gap big enough to move a spread call.") });
+        } else if (kind === "total") {
+          var both = D.outsA >= 3 && D.outsH >= 3;
+          takes.push({ role: "Injury & Availability", verdict: both ? (call.pick === "Under" ? "support" : "oppose") : "mixed",
+            reason: both ? "Both rotations are thinned (" + ctx.awayAbbr + " " + D.outsA + " Out/IR, " + ctx.homeAbbr + " " + D.outsH + ") — missing scoring depth on both sides " + (call.pick === "Under" ? "backs the Under." : "fights the Over.") : "Injury lists (" + ctx.awayAbbr + " " + D.outsA + " Out/IR, " + ctx.homeAbbr + " " + D.outsH + ") are not lopsided enough for a totals call." });
+        }
+        takes.push({ role: "Rest & Travel", verdict: "mixed", reason: "No team-level rest or travel split is stored on this page — the desk's rest data is per player — so this desk makes no team call." });
+        takes.push({ role: "Line Movement", verdict: "mixed", reason: "Only the current DraftKings line is stored for this game — no opener — so there is no movement read on the team calls." });
+        if (kind === "winner") {
+          var ml = pickIsHome ? ctx.mlHome : ctx.mlAway;
+          if (ml == null) takes.push({ role: "Bookmaker", verdict: "mixed", reason: "No moneyline price is stored for " + call.pick + " on this page — no price read." });
+          else if (ml >= 120) takes.push({ role: "Bookmaker", verdict: "support", reason: "The price pays " + fmtOdds(ml) + " on a side the splits project as a live winner — the value sits with the pick, not the favorite." });
+          else if (ml <= -300) takes.push({ role: "Bookmaker", verdict: "mixed", reason: "The call is the desk's side, but at " + fmtOdds(ml) + " the price pays almost nothing — the price, not the pick, is the problem." });
+          else takes.push({ role: "Bookmaker", verdict: "mixed", reason: "Moneyline " + fmtOdds(ml) + " is in line with the desk's projection — no price edge either way." });
+        } else {
+          takes.push({ role: "Bookmaker", verdict: "mixed", reason: "No per-side price is stored for this game's spread/total on this page (line only) — no price read." });
+        }
+        var tradeHit = null;
+        if (typeof TRADES !== "undefined" && TRADES) {
+          TRADES.forEach(function (tr) {
+            var s = JSON.stringify(tr);
+            if (s.indexOf(ctx.awayTeam) >= 0 || s.indexOf(ctx.homeTeam) >= 0) tradeHit = tr;
+          });
+        }
+        if (tradeHit) {
+          takes.push({ role: "Trade Impact", verdict: "mixed",
+            reason: "A trade on file touches this game (see the Trade impact block on the matchup card): the splits behind this call were earned with the pre-trade rotations, so this desk flags the team call rather than voting it." });
+        }
+        var uTeam = null;
+        if (typeof USAGE !== "undefined" && USAGE) {
+          Object.keys(USAGE).forEach(function (nm) {
+            var u = USAGE[nm];
+            if (u && u.game === D.label) PROPS.forEach(function (pp) { if (pp.p === nm) uTeam = pp.t; });
+          });
+        }
+        if (uTeam) {
+          if (kind === "total") {
+            takes.push({ role: "Usage", verdict: "mixed", reason: "A usage read is on record for this game (" + uTeam + "'s remaining rotation absorbs a short-handed unit's minutes — see the Usage block on the matchup card). Extra run for one side's wings is a small scoring push, but not enough for a totals vote." });
+          } else {
+            takes.push({ role: "Usage", verdict: call.pick === uTeam ? "support" : "oppose",
+              reason: "A usage read is on record for this game: " + uTeam + " is short-handed and its remaining rotation absorbs the missing minutes and volume (see the Usage block on the matchup card) — that extra production " + (call.pick === uTeam ? "backs this call." : "fights this call.") });
+          }
+        }
+        takes.push({ role: "End of Day", verdict: "mixed", reason: EOD_TEAM_TAKE });
+        return takes;
+      }
+      function parsePredictsLive(gm) {
+        var st = gm.status || "";
+        var sm = st.match(/—\s*(.+?)\s+(\d+)–(\d+)/);
+        if (!sm) return null;
+        var qm = st.match(/Q(\d)\s+(\d+):(\d+)/);
+        return { leader: sm[1], ls: parseFloat(sm[2]), os: parseFloat(sm[3]),
+          q: qm ? parseInt(qm[1], 10) : null, clock: qm ? (parseInt(qm[2], 10) + parseInt(qm[3], 10) / 60) : null };
+      }
+      function parseMultCell(cell) {
+        if (!cell) return null;
+        var s = String(cell).replace(/−/g, "-");
+        var m = s.match(/^(\S+)\s+([+-]?\d+(?:\.\d+)?)\s+·\s+([\d.]+)x$/);
+        if (!m) return null;
+        return { abbr: m[1], line: parseFloat(m[2]), mult: parseFloat(m[3]) };
+      }
+      function predictsTeamTakes(kind, call, gm, live) {
+        var takes = [];
+        if (kind === "winner" && live && call.pick === live.leader) {
+          takes.push({ role: "Stats", verdict: "support", reason: "At the capture, " + live.leader + " led " + live.ls + "–" + live.os + " (" + gm.status + ") — this call is the scoreboard in the screenshot, not a model projection." });
+        } else {
+          takes.push({ role: "Stats", verdict: "mixed", reason: "No home/road splits or head-to-head are stored for these teams on this page — the call rests on the FanDuel Predicts market structure alone, and its grade is capped for the thin context." });
+        }
+        takes.push({ role: "Bookmaker", verdict: "mixed",
+          reason: kind === "winner"
+            ? "Predicts prices the other side's win at 100x and leaves the favorite's cell blank — the market structure is the whole read; there is no value price to hunt on a dash."
+            : "The pick carries the shorter of the two Predicts multipliers — the market leans this way — but a prediction-market multiplier is not a book price, so this desk gives no value verdict." });
+        takes.push({ role: "End of Day", verdict: "mixed", reason: EOD_TEAM_TAKE });
+        return takes;
+      }
+      function computeTeamPicks() {
+        var out = {};
+        Object.keys(GAMECTX).forEach(function (label) {
+          var ctx = GAMECTX[label];
+          var dk = ctx.books && ctx.books.dk;
+          if (!dk || dk.spread == null || dk.total == null) return;
+          var league = null;
+          PROPS.forEach(function (p) { if (p.gl === label) league = p.l; });
+          if (!league) return;
+          var sm = String(dk.spread).match(/^(\S+)\s+([+-]?\d+(?:\.\d+)?)$/);
+          if (!sm) return;
+          var spNum = parseFloat(sm[2]);
+          var awayLine = sm[1] === ctx.awayAbbr ? spNum : sm[1] === ctx.homeAbbr ? -spNum : null;
+          if (awayLine == null) return;
+          var homeLine = -awayLine;
+          var units = TEAM_UNITS[league] || { m: 4, t: 6 };
+          var exp = expectedScores(label);
+          var h2h = h2hParse(label);
+          var outsA = outsFor(ctx, ctx.awayTeam), outsH = outsFor(ctx, ctx.homeTeam);
+          var fav = null;
+          if (ctx.mlHome != null && ctx.mlAway != null) fav = ctx.mlHome < ctx.mlAway ? "home" : "away";
+          else if (ctx.mlAway != null && ctx.mlAway > 0) fav = "home";
+          else if (ctx.mlHome != null && ctx.mlHome > 0) fav = "away";
+          var D = { label: label, ctx: ctx, exp: exp, h2h: h2h, outsA: outsA, outsH: outsH, dk: dk, units: units, homeLine: homeLine, awayLine: awayLine };
+          var tp = { game: label, league: league, book: "DraftKings via ESPN", winner: null, spread: null, total: null };
+          if (exp) {
+            var pickHome = exp.margin >= 0;
+            var pickTeam = pickHome ? ctx.homeTeam : ctx.awayTeam;
+            var gr = 50 + 9 * Math.abs(exp.margin) / units.m;
+            if (fav) gr += (pickHome === (fav === "home")) ? 4 : -4;
+            var wpP = pickHome ? exp.homeWP : exp.awayWP, wpO = pickHome ? exp.awayWP : exp.homeWP;
+            if (wpP != null && wpO != null) gr += Math.max(-5, Math.min(5, (wpP - wpO) * 20));
+            if (h2h && h2h.n >= 2) {
+              var hw2 = pickHome ? h2h.homeWins : h2h.awayWins, hl2 = pickHome ? h2h.awayWins : h2h.homeWins;
+              if (hw2 > hl2) gr += 3; else if (hl2 > hw2) gr -= 3;
+            }
+            var outDiff = pickHome ? outsA - outsH : outsH - outsA;
+            gr += Math.max(-6, Math.min(6, outDiff * 2));
+            gr = clampGrade(gr);
+            tp.winner = { pick: pickTeam, grade: gr, conf: confOf(gr),
+              reason: "Splits model: " + ctx.homeTeam + " projects " + fmtN(exp.home) + " and " + ctx.awayTeam + " " + fmtN(exp.away) + " (home team's home splits " + exp.homeSplit.pf + " scored / " + exp.homeSplit.pa + " allowed; away team's road splits " + exp.awaySplit.pf + " / " + exp.awaySplit.pa + ") — a projected margin of " + fmtN(Math.abs(exp.margin)) + " for " + pickTeam + "." +
+                (fav ? " The market " + (pickHome === (fav === "home") ? "agrees" : "disagrees") + " (" + ctx.awayAbbr + " " + fmtOdds(ctx.mlAway) + " / " + ctx.homeAbbr + " " + fmtOdds(ctx.mlHome) + ")." : " No moneyline read is stored for one side, so no market check is applied.") +
+                (h2h && h2h.n ? " Head-to-head on file: " + h2h.n + " meeting(s), " + ctx.awayAbbr + " " + h2h.awayWins + " – " + ctx.homeAbbr + " " + h2h.homeWins + "." : "") +
+                " Outs: " + ctx.awayAbbr + " " + outsA + ", " + ctx.homeAbbr + " " + outsH + "." };
+            tp.winner.takes = dkTeamTakes("winner", tp.winner, D);
+            var pickHomeS = (exp.margin + homeLine) >= 0;
+            var sTeam = pickHomeS ? ctx.homeTeam : ctx.awayTeam;
+            var sLine = pickHomeS ? homeLine : awayLine;
+            var cover = pickHomeS ? exp.margin + homeLine : -exp.margin + awayLine;
+            var sgr = clampGrade(50 + 9 * Math.abs(cover) / units.m);
+            tp.spread = { pick: sTeam, line: sLine, grade: sgr, conf: confOf(sgr),
+              reason: "Splits model projects " + ctx.homeTeam + " " + fmtN(exp.home) + " – " + ctx.awayTeam + " " + fmtN(exp.away) + " against the " + dk.spread + " line — " + sTeam + " (" + (sLine > 0 ? "+" : "") + sLine + ") is the model's cover, with " + fmtN(Math.abs(cover)) + " of cushion over the number." };
+            tp.spread.takes = dkTeamTakes("spread", tp.spread, D);
+            var over = exp.total >= dk.total;
+            var tgr = clampGrade(50 + 9 * Math.abs(exp.total - dk.total) / units.t);
+            tp.total = { pick: over ? "Over" : "Under", line: dk.total, grade: tgr, conf: confOf(tgr),
+              reason: "Splits model projects a combined " + fmtN(exp.total) + " against the " + dk.total + " total (" + ctx.homeTeam + " " + fmtN(exp.home) + ", " + ctx.awayTeam + " " + fmtN(exp.away) + " from the home/road scoring splits) — the model lands " + (over ? "over" : "under") + " by " + fmtN(Math.abs(exp.total - dk.total)) + "." };
+            tp.total.takes = dkTeamTakes("total", tp.total, D);
+          } else if (fav) {
+            var fTeam = fav === "home" ? ctx.homeTeam : ctx.awayTeam;
+            tp.winner = { pick: fTeam, grade: 56, conf: confOf(56),
+              reason: "No home/road splits are stored for this game on this page, so the winner call rests on the DraftKings moneyline alone (" + ctx.awayAbbr + " " + fmtOdds(ctx.mlAway) + " / " + ctx.homeAbbr + " " + fmtOdds(ctx.mlHome) + ") and is capped at a low-confidence grade; no spread or total call is graded without the splits." };
+            tp.winner.takes = dkTeamTakes("winner", tp.winner, D);
+          }
+          out[label] = tp;
+        });
+        if (typeof PREDICTS !== "undefined" && PREDICTS && PREDICTS.games) {
+          PREDICTS.games.forEach(function (gm) {
+            if (!gm.spread && !gm.win && !gm.total) return;
+            var parts = gm.match.split(" @ ");
+            if (parts.length !== 2) return;
+            var away = parts[0], home = parts[1];
+            var live = parsePredictsLive(gm);
+            var tp = { game: gm.match, league: "NCAAW", book: "FanDuel Predicts", winner: null, spread: null, total: null };
+            if (gm.win) {
+              var favTeam = gm.win.away === "—" ? away : home;
+              var gr = live ? 84 : 62;
+              tp.winner = { pick: favTeam, grade: gr, conf: confOf(gr),
+                reason: live
+                  ? "At the capture (" + gm.status + "), " + favTeam + " led " + live.ls + "–" + live.os + " — the winner call is the scoreboard in the screenshot, and FanDuel Predicts prices the other side's win at 100x with the favorite's cell blank."
+                  : "FanDuel Predicts prices the other side's win at 100x and leaves " + favTeam + "'s cell blank — the market makes " + favTeam + " the overwhelming favorite. No splits or head-to-head for these teams are stored on this page, so the grade rests on the Predicts market alone and is capped." };
+              tp.winner.takes = predictsTeamTakes("winner", tp.winner, gm, live);
+            }
+            if (gm.spread) {
+              var ca = parseMultCell(gm.spread.away), ch = parseMultCell(gm.spread.home);
+              if (ca && ch) {
+                var pickAway = ca.mult <= ch.mult;
+                var cell = pickAway ? ca : ch;
+                var pTeam = pickAway ? away : home;
+                var gap = Math.abs(ca.mult - ch.mult);
+                var sgr = Math.max(50, Math.min(70, Math.round(52 + gap * 4)));
+                var sReason = "FanDuel Predicts prices " + (pickAway ? gm.spread.away : gm.spread.home) + " as the market's lean against " + (pickAway ? gm.spread.home : gm.spread.away) + " — the shorter multiplier is the side the prediction market favors. No splits are stored for these teams on this page, so the grade rests on the Predicts market alone and is capped.";
+                if (live) {
+                  sgr = Math.min(sgr, 58);
+                  sReason += " At the capture the score was " + live.leader + " " + live.ls + "–" + live.os + " (" + gm.status + "), so the cover is a live read, not a settled one.";
+                }
+                tp.spread = { pick: pTeam, line: cell.line, grade: sgr, conf: confOf(sgr), reason: sReason };
+                tp.spread.takes = predictsTeamTakes("spread", tp.spread, gm, live);
+              }
+            }
+            if (gm.total) {
+              var oM = parseFloat(gm.total.over), uM = parseFloat(gm.total.under);
+              if (!isNaN(oM) && !isNaN(uM)) {
+                var overP = oM <= uM;
+                var tgr = Math.max(50, Math.min(70, Math.round(52 + Math.abs(oM - uM) * 4)));
+                var tReason = "FanDuel Predicts prices the Over at " + gm.total.over + " and the Under at " + gm.total.under + " on the " + gm.total.label + " total — the shorter multiplier is the market's lean, and no scoring splits for these teams are stored on this page, so the grade is capped.";
+                if (live && live.q && live.clock != null) {
+                  var elapsed = (live.q - 1) * 10 + (10 - live.clock);
+                  if (elapsed > 0) {
+                    var pace = (live.ls + live.os) / elapsed * 40;
+                    tReason += " At the capture the teams had combined for " + (live.ls + live.os) + " through " + fmtN(elapsed) + " minutes — a " + fmtN(pace) + " full-game pace against the " + gm.total.label + " line.";
+                  }
+                }
+                tp.total = { pick: overP ? "Over" : "Under", line: parseFloat(gm.total.label), grade: tgr, conf: confOf(tgr), reason: tReason };
+                tp.total.takes = predictsTeamTakes("total", tp.total, gm, live);
+              }
+            }
+            out[gm.match] = tp;
+          });
+        }
+        return out;
+      }
+      var TEAMPICKS = computeTeamPicks();
+      function teamCallRow(kindLabel, call) {
+        if (!call) return "";
+        var lineTxt = call.line != null ? " " + (kindLabel === "Spread" && call.line > 0 ? "+" : "") + call.line : "";
+        return '<div class="tprow"><span class="tag team">TEAM</span><span class="tpkind">' + kindLabel + '</span><strong>' + esc(call.pick) + lineTxt + '</strong><span class="pill ' + call.conf + '">' + call.conf + '</span><span class="tpgrade">Grade ' + call.grade + '/100</span><span class="tpreason">' + esc(call.reason) + "</span></div>";
+      }
+      function teamLeg(label, kind) {
+        var tp = TEAMPICKS[label];
+        if (!tp || !tp[kind]) return null;
+        var call = tp[kind];
+        var leg = { teamPick: true, gl: label, kind: kind, league: tp.league, bk: tp.book,
+          score: call.grade, confidence: call.conf, pr: null, analysts: call.takes || [], factors: [call.reason] };
+        if (kind === "winner") { leg.p = call.pick; leg.sd = "Winner"; leg.ln = ""; leg.s = ""; }
+        else if (kind === "spread") { leg.p = call.pick; leg.sd = "Spread"; leg.ln = call.line; leg.s = ""; }
+        else { leg.p = label.split(" · ")[0] + " Total"; leg.sd = call.pick; leg.ln = call.line; leg.s = ""; }
+        return leg;
+      }
+      function teamLegCard(leg, rank) {
+        var sup = supportCount(leg), opp = opposeCount(leg);
+        var mix = leg.analysts.filter(function (a) { return a.verdict === "mixed"; }).length;
+        var lis = leg.analysts.map(function (a) {
+          var label = a.verdict === "support" ? "FOR" : a.verdict === "oppose" ? "AGAINST" : "MIXED";
+          return '<li><span class="verdict ' + a.verdict + '">' + label + "</span><strong style=\"color:var(--text)\">" + esc(a.role) + ":</strong> " + esc(a.reason) + "</li>";
+        }).join("");
+        var tp = TEAMPICKS[leg.gl], call = tp ? tp[leg.kind] : null;
+        var lineTxt = call && call.line != null ? " " + (leg.kind === "spread" && call.line > 0 ? "+" : "") + call.line : "";
+        return '<article class="prop">' +
+          '<div class="head"><div><div class="name">' + (rank != null ? '<span style="color:var(--dim)">' + rank + ". </span>" : "") +
+            '<span class="tag team">TEAM</span> ' + esc(call ? call.pick : leg.p) + lineTxt + " — " + (leg.kind === "winner" ? "Winner (moneyline)" : leg.kind === "spread" ? "Spread" : "Total") +
+            '</div><div class="meta">' + esc(leg.gl) + " · " + esc(LEAGUE_LABEL[leg.league] || leg.league) + " · " + esc(leg.bk) + "</div></div>" +
+            '<span class="pill ' + leg.confidence + '">' + leg.confidence + "</span></div>" +
+          (call ? '<p class="why">Why this grade: ' + esc(call.reason) + "</p>" : "") +
+          '<p class="why" style="margin-top:6px;">Team call — no per-leg price is posted for game lines on this page, so set payouts treat it as an unpriced leg.</p>' +
+          '<details class="analysts"><summary>Analyst desk — ' + sup + " support · " + opp + " oppose · " + mix + " mixed</summary><ul>" + lis + "</ul></details>" +
+          "</article>";
+      }
+
       /* ---------- games derived from the board ---------- */
       function gameList() {
         var seen = {}, out = [];
@@ -2673,7 +3071,14 @@
                 return '<div class="bar avgbar"><i style="width:' + aw + '%;background:var(--sky)"></i><span class="linetick" style="left:' + lw + '%"></span></div>'; })() + "</div>";
           }).join("");
           var graded = '<h4 class="mu-h">Graded leaders on this board</h4><p class="muted-note" style="margin:0 0 2px;">Team-color bar = grade /100 · blue bar = season average, white tick = the line</p><div class="leaderbar">' + bars + "</div>";
-          return '<article class="matchup">' + head + lineTiles + form + history + leaders + injuries + injuryImpact + tradeImpact + usageImpact + graded + "</article>";
+          var teamBlock = "";
+          var tpick = (typeof TEAMPICKS !== "undefined" && TEAMPICKS) ? TEAMPICKS[g.label] : null;
+          if (tpick) {
+            teamBlock = '<h4 class="mu-h">Team predictions</h4><div class="histbox">' +
+              teamCallRow("Winner", tpick.winner) + teamCallRow("Spread", tpick.spread) + teamCallRow("Total", tpick.total) +
+              '<p class="muted-note" style="margin:6px 0 0;">Graded against ' + esc(tpick.book) + "'s line, from the splits, head-to-head, form and injury data on this card. Team calls also appear in the Team Picks list and Analyst Calls, and can be drawn into Best Picks sets, tagged TEAM.</p></div>";
+          }
+          return '<article class="matchup">' + head + lineTiles + form + history + leaders + injuries + injuryImpact + tradeImpact + usageImpact + teamBlock + graded + "</article>";
         }).join("");
       })();
 
@@ -2708,15 +3113,52 @@
         }).join("");
       })();
 
+      /* ---------- team picks list (per league) ---------- */
+      (function () {
+        var host = $("teampicksbody");
+        if (!host) return;
+        var order = ["NBA", "NFL", "NHL", "NCAAM", "NCAAW"];
+        var byLeague = {};
+        Object.keys(TEAMPICKS).forEach(function (label) {
+          var tp = TEAMPICKS[label];
+          (byLeague[tp.league] = byLeague[tp.league] || []).push(tp);
+        });
+        host.innerHTML = order.filter(function (lg) { return byLeague[lg]; }).map(function (lg) {
+          return '<h3 class="display" style="font-size:22px;text-transform:uppercase;margin:18px 0 8px;">' + esc(LEAGUE_LABEL[lg] || lg) + "</h3>" +
+            byLeague[lg].map(function (tp) {
+              return '<div class="card" style="margin-top:10px;"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;"><strong>' + esc(tp.game) + '</strong><span style="color:var(--dim);font-size:12.5px;">Line: ' + esc(tp.book) + "</span></div>" +
+                teamCallRow("Winner", tp.winner) + teamCallRow("Spread", tp.spread) + teamCallRow("Total", tp.total) + "</div>";
+            }).join("");
+        }).join("");
+      })();
+
       /* ---------- pick builder + book panel + analyst team ---------- */
       var PICK_SIZES = [3, 4, 5, 6, 7, 8, 9, 20];
       var currentSize = 5;
       function buildLegs(size) {
-        var seen = {}, out = [];
-        for (var i = 0; i < RANKED.length && out.length < size; i++) {
-          var p = RANKED[i];
-          if (seen[p.p]) continue;
-          seen[p.p] = true; out.push(p);
+        // Props and team calls in one grade-sorted pool. Team calls are
+        // tagged TEAM; a set never holds both the winner and the spread
+        // from the same game (the same outcome counted twice), and never
+        // two totals from one game.
+        var pool = RANKED.slice();
+        Object.keys(TEAMPICKS).forEach(function (label) {
+          ["winner", "spread", "total"].forEach(function (kind) {
+            var leg = teamLeg(label, kind);
+            if (leg) pool.push(leg);
+          });
+        });
+        pool.sort(function (a, b) { return b.score - a.score; });
+        var seen = {}, gameWS = {}, gameTotal = {}, out = [];
+        for (var i = 0; i < pool.length && out.length < size; i++) {
+          var p = pool[i];
+          if (p.teamPick) {
+            if (p.kind === "total") { if (gameTotal[p.gl]) continue; gameTotal[p.gl] = true; }
+            else { if (gameWS[p.gl]) continue; gameWS[p.gl] = true; }
+            out.push(p);
+          } else {
+            if (seen[p.p]) continue;
+            seen[p.p] = true; out.push(p);
+          }
         }
         return out;
       }
@@ -2728,7 +3170,7 @@
             : currentSize >= 9
               ? '<div class="alert-warn">9-pick sets are long shots even with strong legs — the joint chance below is the honest number.</div>'
               : "";
-        $("setlegs").innerHTML = legs.map(function (p, i) { return propCard(p, i + 1); }).join("");
+        $("setlegs").innerHTML = legs.map(function (p, i) { return p.teamPick ? teamLegCard(p, i + 1) : propCard(p, i + 1); }).join("");
 
         var dec = 1, joint = 1;
         legs.forEach(function (p) { dec *= americanToDecimal(p.pr != null ? p.pr : -110); joint *= legProbability(p); });
@@ -2863,6 +3305,39 @@
                 (rows.length ? rows.map(function (r) { return callRow(r, cls); }).join("")
                   : '<p class="callempty">' + emptyTxt + "</p>") + "</div>";
             }
+            function teamGroup(role) {
+              var tsup = [], topp = [], tmix = [];
+              Object.keys(TEAMPICKS).forEach(function (label) {
+                var tp = TEAMPICKS[label];
+                [["Winner", "winner"], ["Spread", "spread"], ["Total", "total"]].forEach(function (pair) {
+                  var call = tp[pair[1]];
+                  if (!call || !call.takes) return;
+                  var t = null;
+                  call.takes.forEach(function (a) { if (a.role === role) t = a; });
+                  if (!t) return;
+                  var row = { tp: tp, kindLabel: pair[0], call: call, t: t };
+                  if (t.verdict === "support") tsup.push(row);
+                  else if (t.verdict === "oppose") topp.push(row);
+                  else tmix.push(row);
+                });
+              });
+              if (!tsup.length && !topp.length && !tmix.length) return "";
+              function trow(r, cls) {
+                var lineTxt = r.call.line != null ? " " + (r.kindLabel === "Spread" && r.call.line > 0 ? "+" : "") + r.call.line : "";
+                return '<div class="callrow"><span class="verdict ' + cls + '">' + (cls === "support" ? "FOR" : "AGAINST") + '</span><span class="tag team">TEAM</span> <strong>' + esc(r.call.pick) + lineTxt + "</strong> — " + r.kindLabel + ' <span style="color:var(--dim)">(' + esc(r.tp.game) + " · " + esc(r.tp.book) + ")</span>" +
+                  '<div class="callwhy">' + esc(r.t.reason) + "</div></div>";
+              }
+              function tgrp(rows, label, cls, emptyTxt) {
+                return '<div class="callgrp"><div class="callgh">' + label + " (" + rows.length + ")</div>" +
+                  (rows.length ? rows.map(function (r) { return trow(r, cls); }).join("") : '<p class="callempty">' + emptyTxt + "</p>") + "</div>";
+              }
+              var mixNames = tmix.map(function (r) { return esc(r.call.pick) + " — " + r.kindLabel + " (" + esc(r.tp.game) + ")"; }).join(" · ");
+              return '<div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;"><div class="callgh" style="font-weight:700;">Team calls</div>' +
+                tgrp(tsup, "Supports", "support", "No team supports — this desk backed no team call.") +
+                tgrp(topp, "Opposes", "oppose", "No team opposes — this desk rejected no team call.") +
+                (tmix.length ? '<details class="callmix"><summary>' + tmix.length + ' team mixed — no edge either way (tap for the names)</summary><div class="callnames">' + mixNames + "</div></details>" : "") +
+                "</div>";
+            }
             var mixNames = mix.map(function (r) {
               return esc(r.p.p) + " " + esc(r.p.sd) + " " + r.p.ln + " " + esc(r.p.s) + (inSet(r.p) ? " (Best Picks)" : "");
             }).join(" · ");
@@ -2870,6 +3345,7 @@
               '<div class="vote"><span class="pos" style="font-weight:700;">' + sup.length + ' for</span> · <span class="neg" style="font-weight:700;">' + opp.length + ' against</span> · <span style="color:var(--dim);">' + mix.length + ' mixed</span> <span style="color:var(--dim);">— on the full board</span></div>' +
               group(sup, "Supports", "support", "No supports on today's board — this desk backed nothing.") +
               group(opp, "Opposes", "oppose", "No opposes on today's board — this desk rejected nothing.") +
+              teamGroup(role) +
               (mix.length ? '<details class="callmix"><summary>' + mix.length + ' mixed — no edge either way (tap for the names)</summary><div class="callnames">' + mixNames + "</div></details>" : "") +
               (sup.length + opp.length + mix.length < RANKED.length
                 ? '<p class="callempty" style="margin-top:10px;">This desk votes only where its read applies — it made no call on the other ' + (RANKED.length - sup.length - opp.length - mix.length) + ' props, and those props\' cards carry no take from it.</p>'
@@ -2944,6 +3420,19 @@
           if (typeof fetch !== "function") return;
           var stamp = $("livestamp");
           var games = gameList();
+          // Team-pace coverage also follows the FanDuel Predicts women's
+          // games (they carry team picks but no graded props, so they are
+          // not in gameList): pseudo-games matched by team name against
+          // the NCAAW scoreboard, feeding team pace rows only.
+          var liveTeamGames = games.slice();
+          if (typeof PREDICTS !== "undefined" && PREDICTS && PREDICTS.games) {
+            PREDICTS.games.forEach(function (gm) {
+              var parts = gm.match.split(" @ ");
+              if (parts.length !== 2) return;
+              liveTeamGames.push({ label: gm.match, league: "NCAAW", predict: true,
+                awayTeam: parts[0].replace(/ \(W\)$/, ""), homeTeam: parts[1].replace(/ \(W\)$/, "") });
+            });
+          }
           var statusByLabel = {};
           var liveGames = {};
           var paceRows = [];
@@ -3004,7 +3493,7 @@
           function poll() {
             try {
               var leagues = [];
-              games.forEach(function (g) { if (PATHS[g.league] && leagues.indexOf(g.league) < 0) leagues.push(g.league); });
+              liveTeamGames.forEach(function (g) { if (PATHS[g.league] && leagues.indexOf(g.league) < 0) leagues.push(g.league); });
               if (!leagues.length) return;
               var remaining = leagues.length, anyOk = false;
               leagues.forEach(function (lg) {
@@ -3013,16 +3502,17 @@
                 fetch(url).then(function (r) { return r.json(); }).then(function (d) {
                   anyOk = true;
                   var events = (d && d.events) || [];
-                  games.forEach(function (g) {
+                  liveTeamGames.forEach(function (g) {
                     if (g.league !== lg) return;
                     var found = findEvent(events, g);
-                    if (found) statusByLabel[g.label] = statusText(found, g);
+                    if (found && !g.predict) statusByLabel[g.label] = statusText(found, g);
                     if (found) {
                       var comp0 = found.ev.competitions && found.ev.competitions[0];
                       var stt = (comp0 && comp0.status) || found.ev.status || {};
                       var tt = stt.type || {};
                       liveGames[g.label] = { eventId: found.ev.id, state: tt.state || "", period: stt.period || 0,
-                        clockRem: parseClock(stt.displayClock, stt.clock), detail: tt.shortDetail || tt.detail || "" };
+                        clockRem: parseClock(stt.displayClock, stt.clock), detail: tt.shortDetail || tt.detail || "",
+                        awScore: parseFloat(scoreOf(found.aw)), hmScore: parseFloat(scoreOf(found.hm)) };
                     }
                   });
                 }).catch(function () {}).then(function () {
@@ -3053,8 +3543,8 @@
              verified from this page, so this desk judges the graded picks
              against live pace only. Every step is guarded — a failed
              box-score fetch leaves the pregame board exactly as it was. */
-          var PERIOD_LEN = { NBA: 720, NCAAM: 1200, NFL: 900, NHL: 1200 };
-          var PERIODS = { NBA: 4, NCAAM: 2, NFL: 4, NHL: 3 };
+          var PERIOD_LEN = { NBA: 720, NCAAM: 1200, NFL: 900, NHL: 1200, NCAAW: 600 };
+          var PERIODS = { NBA: 4, NCAAM: 2, NFL: 4, NHL: 3, NCAAW: 4 };
           function parseClock(dc, clock) {
             if (typeof dc === "string" && dc.indexOf(":") >= 0) {
               var parts = dc.split(":");
@@ -3315,7 +3805,77 @@
           }
           var STATUS_ORDER = { "HOME": 0, "ON PACE": 1, "TOO EARLY": 2, "IN TROUBLE": 3, "DEAD": 4 };
           var STATUS_CLASS = { "HOME": "home", "ON PACE": "onpace", "TOO EARLY": "early", "IN TROUBLE": "trouble", "DEAD": "dead" };
+          function teamPaceRows() {
+            var out = [];
+            if (typeof TEAMPICKS === "undefined" || !TEAMPICKS) return out;
+            Object.keys(TEAMPICKS).forEach(function (label) {
+              var lg = liveGames[label];
+              if (!lg || lg.state !== "in" || lg.awScore == null || lg.hmScore == null) return;
+              var tp = TEAMPICKS[label];
+              var g = null;
+              liveTeamGames.forEach(function (x) { if (x.label === label) g = x; });
+              if (!g) return;
+              var frac = gameFrac(lg, g);
+              var clockTxt = lg.detail || "";
+              var aw = lg.awScore, hm = lg.hmScore;
+              var scoreTxt = g.awayTeam + " " + aw + " · " + g.homeTeam + " " + hm;
+              function sideOf(teamName) {
+                if (nameHit(teamName, g.awayTeam)) return "away";
+                if (nameHit(teamName, g.homeTeam)) return "home";
+                return null;
+              }
+              function addRow(kindLabel, call, status, cushion, meta) {
+                out.push({ team: true, status: status, cushion: cushion,
+                  title: call.pick + (call.line != null ? " " + (kindLabel === "Spread" && call.line > 0 ? "+" : "") + call.line : "") + " — " + kindLabel,
+                  meta: meta + (clockTxt ? " · " + clockTxt : "") });
+              }
+              if (tp.winner) {
+                var ws = sideOf(tp.winner.pick);
+                if (ws) {
+                  var diff = ws === "away" ? aw - hm : hm - aw;
+                  var st, cu;
+                  if (frac < 0.25 || diff === 0) { st = "TOO EARLY"; cu = 0; }
+                  else if (diff > 0) { st = "ON PACE"; cu = Math.min(1.5, diff / 12); }
+                  else if (diff <= -15 && frac >= 0.7) { st = "DEAD"; cu = -0.9; }
+                  else { st = "IN TROUBLE"; cu = -0.5; }
+                  addRow("Winner", tp.winner, st, cu, scoreTxt + " · " + tp.winner.pick + (diff === 0 ? " level" : diff > 0 ? " leads by " + diff : " trails by " + Math.abs(diff)));
+                }
+              }
+              if (tp.spread) {
+                var ss = sideOf(tp.spread.pick);
+                if (ss) {
+                  var pdiff = ss === "away" ? aw - hm : hm - aw;
+                  var cover = pdiff + tp.spread.line;
+                  var st2, cu2;
+                  if (cover > 0) { st2 = frac < 0.25 && cover < 6 ? "TOO EARLY" : "ON PACE"; cu2 = st2 === "ON PACE" ? Math.min(1.5, cover / 12) : 0; }
+                  else if (cover === 0) { st2 = "TOO EARLY"; cu2 = 0; }
+                  else if (cover <= -8 && frac >= 0.5) { st2 = "DEAD"; cu2 = -0.9; }
+                  else if (frac < 0.25) { st2 = "TOO EARLY"; cu2 = 0; }
+                  else { st2 = "IN TROUBLE"; cu2 = -0.5; }
+                  addRow("Spread", tp.spread, st2, cu2, scoreTxt + " · cover margin " + (cover > 0 ? "+" : "") + fmt1(cover));
+                }
+              }
+              if (tp.total) {
+                var comb = aw + hm;
+                if (frac < 0.25) {
+                  addRow("Total", tp.total, "TOO EARLY", 0, scoreTxt + " · combined " + comb + " vs " + tp.total.line);
+                } else {
+                  var proj = comb / frac;
+                  var rr = tp.total.pick === "Over" ? proj / tp.total.line : (proj > 0 ? tp.total.line / proj : 99);
+                  var st3 = rr >= 1 ? "ON PACE" : rr >= 0.7 ? "IN TROUBLE" : "DEAD";
+                  var cu3 = tp.total.pick === "Over" ? (proj - tp.total.line) / tp.total.line : (tp.total.line - proj) / tp.total.line;
+                  addRow("Total", tp.total, st3, st3 === "ON PACE" ? cu3 : -0.5, scoreTxt + " · combined " + comb + " · pace " + fmt1(proj) + " vs " + tp.total.line);
+                }
+              }
+            });
+            return out;
+          }
+          function teamPaceRowHtml(r) {
+            return '<div class="pacerow"><span class="pacechip ' + (STATUS_CLASS[r.status] || "early") + '">' + r.status + '</span><span class="tag team">TEAM</span>' +
+              '<span><strong>' + esc(r.title) + '</strong></span><span class="pmeta">' + esc(r.meta) + "</span></div>";
+          }
           function paceRowHtml(r) {
+            if (r.team) return teamPaceRowHtml(r);
             var p = r.p;
             var meta = "banked " + r.banked + " · line " + p.ln +
               (r.proj != null ? " · pace " + r.proj : "") +
@@ -3329,7 +3889,7 @@
             try {
               var fav = $("infavorbody"), board = $("pacebody");
               if (!fav || !board) return;
-              var rows = paceRows.slice();
+              var rows = paceRows.concat(teamPaceRows());
               var anyIn = false, anyPost = false;
               games.forEach(function (g) {
                 var lg = liveGames[g.label];

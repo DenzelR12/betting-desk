@@ -455,8 +455,8 @@
         <div id="home">
           <div class="snapbar" role="status">
             <span class="gold">BOARD SNAPSHOT</span>
-            <span><strong>Thu Dec 17, 2026</strong> games · <strong>32 graded props</strong></span>
-            <span class="snap-hide">Lines &amp; averages checked <strong>Fri Dec 18, 2026, 6:33am ET</strong> — FanDuel, ESPN, PrizePicks. Moved since grading: Keenan Allen to 35.5 receiving yards (graded 29.5) · George Kittle to 55.5 (graded 53.5) · Mike Evans to 53.5 (graded 55.5) · Ladd McConkey to 65.5 (graded 63.5) · Quentin Johnston to 43.5 (graded 42.5) · Keaton Mitchell to 4.5 rushing yards (graded 6.5).</span>
+            <span><strong>Fri Dec 18, 2026</strong> games · <strong>30 graded props</strong></span>
+            <span class="snap-hide">Lines &amp; averages checked <strong>Fri Dec 18, 2026, 7:24am ET</strong> — FanDuel and DraftKings prices as attributed on BettingView’s book-attributed boards (crawled ~7:04am ET), DraftKings game lines via DunkAPI’s 7:05am ET capture, averages and hit rates from Fathomytics, NightlyHoops, StatMuse and PuckLogs game logs actually opened. First capture of the day — no line has moved against a graded number yet.</span>
             <span>Lines move — confirm at your book before betting.</span>
             <span id="livestamp" style="display:none;"></span>
           </div>
@@ -543,7 +543,7 @@
         <!-- ============ MATCHUPS ============ -->
         <section class="block" id="matchups">
           <h2 class="secttl">Matchups</h2>
-          <p class="sectsub">Every Thu Dec 17 game carrying graded props, team vs team: the line up top, each side's last-five form strip with scores, leaders compared head-to-head in team colors, and the game's injury report — the same matchup and injury data the analyst desks grade from.</p>
+          <p class="sectsub">Every Fri Dec 18 game carrying graded props, team vs team: the line up top, each side's last-five form strip with scores, leaders compared head-to-head in team colors, and the game's injury report — the same matchup and injury data the analyst desks grade from.</p>
           <div id="matchuplist" style="margin-top:14px;"></div>
         </section>
 
@@ -711,653 +711,1180 @@
     <script>
       "use strict";
       /* =====================================================================
-         Data snapshot — the Betting Desk's verified graded prop board for
-         Thu Dec 17, 2026 (32 props), graded Wed Dec 16, 2026 evening ET from
-         FanDuel / PrizePicks / Underdog boards against game-log averages,
-         and re-checked Thu Dec 17, 2026, 12:00pm ET, 2:00pm ET, 2:30pm ET, 3:09pm ET, 3:34pm ET, 4:06pm ET, 4:37pm ET, 5:10pm ET, 5:34pm ET, 6:04pm ET, 6:37pm ET, 7:13pm ET, 7:34pm ET, 8:04pm ET, 9:12pm ET, 9:23pm ET, 9:47pm ET, 10:02pm ET, 10:36pm ET, 11:04pm ET, 11:38pm ET, Fri Dec 18, 2026, 12:02am ET, Fri Dec 18, 2026, 12:35am ET Fri Dec 18, 2026, 1:05am ET Fri Dec 18, 2026, 1:32am ET Fri Dec 18, 2026, 2:08am ET Fri Dec 18, 2026, 2:42am ET, Fri Dec 18, 2026, 3:09am ET, Fri Dec 18, 2026, 3:40am ET and again Fri Dec 18, 2026, 4:22am ET and again Fri Dec 18, 2026, 5:50am ET and again Fri Dec 18, 2026, 6:05am ET and again Fri Dec 18, 2026, 6:33am ET
-         against FanDuel and the ESPN odds feed (PrizePicks full board
-         is app-gated on web; only its Popular Picks strip is visible).
-         Keenan Allen: graded at Over 29.5 receiving yards (7/10 last-10 hit
-         rate) in the evening's verified checks; FanDuel has since moved his
-         line to 35.5 by the Dec 17 noon ET re-check (still 35.5 at 4:37pm ET) — the grade stays on 29.5 and the move is carried in
-         the `mv` field and shown as line movement, never as the graded line.
-         Mike Evans: graded at Under 55.5 receiving yards; FanDuel moved his
-         line down to 53.5 by the Dec 17 2:00pm ET re-check (still 53.5 at 4:37pm ET) — the grade stays
-         on 55.5 and the move is carried in the `mv` field. His Questionable
-         status was re-verified at 3:32pm ET on the ESPN game page
-         (Questionable — Achilles, Est. Return Dec 17; re-verified again at 4:05pm ET, same status), so the graded availability
-         note is unchanged. At the 3:09pm ET re-check FanDuel also moved
-         Ladd McConkey to 64.5 (graded 63.5) and Quentin Johnston down to
-         39.5 (graded 42.5) — both moves carried in `mv`, grades unchanged.
-         NHL shots prices at 3:09pm ET: Seider 2+ moved -146 to -144 and
-         Jarvis 3+ moved +142 to +144 (the `pr` fields carry the new prices);
-         Robertson 3+ held at -135; Svechnikov -130 unchanged as no direct
-         Under price was shown (3+ was +102); Kittle held at 55.5/-113.
-         At the 3:34pm ET re-check all NFL receiving lines held at their
-         moved values, Seider -144, Jarvis +144 and Robertson -135 held,
-         and Svechnikov's Under 2.5 was read directly at -135 (Over +104,
-         up from +102) — his `pr` updated to -135.
-         At the 4:06pm ET re-check (FanDuel read 3:59–4:03pm ET, ESPN
-         4:05–4:06pm ET) all five NFL receiving lines held at their moved
-         values at -113; FanDuel moved Keaton Mitchell's rushing line down
-         to 4.5 (Over -106 / Under -120) from the graded 6.5 — carried in
-         his `mv` field, grade unchanged. NHL shots: Seider Over 1.5 held
-         at -144 and Robertson Over 2.5 held at -135; Svechnikov's Under
-         2.5 moved to -130 (Over +100) and Jarvis's Over 2.5 moved to
-         +146 — both `pr` fields updated. PrizePicks: none of the graded
-         PrizePicks lines were visible in the public Popular Picks strip
-         and the full board stayed location-gated, so no PrizePicks line
-         changed. ESPN DraftKings game lines: SF ML moved to -565/+425,
-         WSH ML to +150/-180 and EDM ML to -102/-118 — GAMECTX books.dk
-         updated for those three games; all other graded game lines held.
-         At the 4:37pm ET re-check (FanDuel read 4:29–4:33pm ET, ESPN
-         4:34–4:37pm ET) all five NFL receiving lines and Keaton
-         Mitchell's moved rushing line (4.5) held at -113 / -106; NHL
-         shots: Seider Over 1.5 held at -144, Jarvis Over 2.5 held at
-         +146 and Svechnikov's Under 2.5 held at -130, while Robertson's
-         Over 2.5 price moved to -140 — his `pr` and bks.fd updated.
-         PrizePicks: only George Kittle 0.5 Anytime TDs was visible in
-         the public Popular Picks strip (not a graded prop); the full
-         board stayed app/sign-in gated, so no PrizePicks line changed.
-         ESPN DraftKings game lines: SF @ LAC spread -10 and total 50.5
-         held, moneyline moved to SF -583 / LAC +436 — GAMECTX books.dk
-         updated; ATL @ DEN held at DEN -4.5 / 234.5 / +149 / -178.
-         Mike Evans re-verified Questionable — Achilles, Est. Return
-         Dec 17 on ESPN at 4:35pm ET; status unchanged.
-         Denver's injury list on ESPN now also shows Rui Hachimura,
-         Derrick Jones Jr. and Kris Dunn Out (Not Injury Related) and
-         Spencer Jones Out (Thumb) — GAMECTX updated to match.
-         At the 5:10pm ET re-check (FanDuel read 5:01–5:06pm ET, ESPN
-         5:07–5:09pm ET, PrizePicks strip 5:10pm ET) every FanDuel graded
-         line and price held: NFL receiving Kittle 55.5, Allen 35.5,
-         Evans 53.5, McConkey 64.5, Johnston 39.5 (all -113), Mitchell
-         rushing 4.5 (Over -106 / Under -120); NHL shots Seider Over 1.5
-         -144, Jarvis Over 2.5 +146, Svechnikov Over +100 / Under -130,
-         Robertson Over 2.5 -140. PrizePicks' Popular Picks strip this
-         run DID show graded receiving lines — Kittle 52.5, Allen 37.5,
-         Evans 50.5, McConkey 64.5, Johnston 40.5 — recorded as bks.pp
-         display lines only; grades stay on FanDuel. ESPN DraftKings
-         game lines: SF @ LAC spread -10 / total 50.5 held, moneyline
-         moved slightly to SF -577 / LAC +432 — GAMECTX books.dk
-         updated; ATL @ DEN held DEN -4.5 / 234.5 / +149 / -178.
-         Mike Evans re-verified Questionable — Achilles, Est. Return
-         Dec 17 on ESPN at 5:07pm ET; status unchanged. No new
-         Denver/Atlanta designations beyond those already recorded.
-         At the 5:34pm ET re-check (FanDuel read 5:29–5:30pm ET, ESPN
-         5:31–5:33pm ET, PrizePicks strip 5:33–5:34pm ET) every FanDuel
-         graded line and price held again: NFL receiving Kittle 55.5,
-         Allen 35.5, Evans 53.5, McConkey 64.5, Johnston 39.5 (all
-         -113), Mitchell rushing 4.5 (Over -106 / Under -120); NHL
-         shots Seider Over 1.5 -144, Jarvis Over 2.5 +146, Svechnikov
-         Over +100 / Under -130, Robertson Over 2.5 -140. PrizePicks'
-         NFL-filtered strip showed Kittle receiving at 55.5 — his
-         bks.pp updated from 52.5; no other graded receiving lines
-         were shown this run, so their 5:10pm ET pp entries stand.
-         ESPN DraftKings game lines: SF @ LAC spread -10 / total 50.5
-         held, moneyline moved slightly to SF -575 / LAC +431 —
-         GAMECTX books.dk updated; ATL @ DEN held DEN -4.5 / 234.5 /
-         +149 / -178. Mike Evans re-verified Questionable — Achilles
-         on ESPN at 5:32pm ET; status unchanged. ESPN now lists
-         Derwin James Jr. Questionable (hamstring) — GAMECTX injury
-         list updated; WW with/without data is carried forward
-         unchanged by the daily history job. Slate read: NBA 3, NFL 1,
-         NHL 8, NCAAM 18, NCAAW 4 (ESPN Division I views).
-         No women's college basketball player props were posted on any board
-         checked, so NCAAW honestly carries 0 graded props.
-         At the 6:04pm ET re-check (FanDuel read 5:58-6:03pm ET, ESPN
-         6:00-6:02pm ET, PrizePicks strip 6:02pm ET) FanDuel moved
-         Quentin Johnston receiving down further to 37.5 (Over -113 /
-         Under -113) from 39.5 - carried in his mv field, grade stays
-         on 42.5. All other named FanDuel lines held: Kittle 55.5,
-         Allen 35.5, Evans 53.5, McConkey 64.5 (all -113), Mitchell
-         rushing 4.5 (Over -106 / Under -120). ESPN DraftKings game
-         lines: SF @ LAC spread -10 / total 50.5 / SF -575 / LAC +431
-         held - GAMECTX books.dk unchanged. Mike Evans re-verified
-         Questionable - Achilles on ESPN at 6:02pm ET; Derwin James Jr.
-         still Questionable (hamstring, activated from IR per ESPN).
-         PrizePicks strip did not show Kittle receiving this run, so
-         his bks.pp 55.5 entry is carried forward, not re-verified.
-         HIST, WW, TRADES, TRADE_IMPACTS and TRADE_GAME_NOTES carried
-         forward unchanged per the daily history job split.
-         At the 6:37pm ET re-check (FanDuel read 6:30-6:33pm ET, ESPN
-         6:33-6:37pm ET, PrizePicks strip 6:37pm ET) all named FanDuel
-         NFL lines held at their moved values at -113: Kittle 55.5,
-         Allen 35.5, Evans 53.5, McConkey 64.5, Johnston 37.5; Mitchell
-         rushing 4.5 (Over -106 / Under -120). NHL shots prices moved:
-         Seider Over 1.5 -144 to -148, Jarvis Over 2.5 +146 to +142,
-         Svechnikov Under 2.5 -130 to -132 (Over +102) - pr and bks.fd
-         updated for all three; Robertson Over 2.5 held at -140. ESPN
-         DraftKings game lines: SF @ LAC spread -10 / total 50.5 held,
-         moneyline moved to SF -572 / LAC +429 - GAMECTX books.dk
-         updated; ATL @ DEN held DEN -4.5 / 234.5 / +149 / -178. Mike
-         Evans re-verified Questionable - Achilles on ESPN at 6:34pm
-         ET; Derwin James Jr. still Questionable (hamstring). Slate
-         read: NBA 3, NFL 1, NHL 8, NCAAM 18, NCAAW 4 (ESPN Division I
-         views); NCAAW still 0 graded props. PrizePicks strip showed
-         Kittle receiving at 55.5, matching his carried bks.pp entry;
-         no other graded receiving lines were shown. HIST, WW, TRADES,
-         TRADE_IMPACTS, TRADE_GAME_NOTES and EOD carried forward
-         unchanged per the daily/nightly job split.
-         At the 7:13pm ET re-check (FanDuel read 6:59-7:03pm ET, ESPN
-         7:04-7:11pm ET, PrizePicks strip 7:09-7:10pm ET) FanDuel
-         moved McConkey to 65.5 (graded 63.5) and Johnston to 43.5
-         (graded 42.5) - both moves carried in `mv`, grades unchanged;
-         Kittle 55.5, Allen 35.5, Evans 53.5 and Mitchell rushing 4.5
-         held at -113 / -106. NHL shots: Seider Over 1.5 moved
-         -148 to -146 and Robertson Over 2.5 moved -140 to -144 -
-         `pr` and bks.fd updated; Jarvis +142 and Svechnikov
-         Under -132 (Over +102) held. ESPN: Mike Evans and Derwin
-         James Jr. were NOT listed Out/Questionable and were NOT on
-         the gameday inactive lists - consistent with active/cleared
-         (no explicit Active label printed); their Questionable
-         GAMECTX entries and Evans' `av` note removed, and Tre'
-         Harris (inactive, Back) moved to Out in GAMECTX. ESPN
-         DraftKings game lines: SF @ LAC moved to spread SF -9.5 /
-         total 50.5, ML SF -537 / LAC +407 - GAMECTX books.dk and
-         top-level line updated; ATL @ DEN held DEN -4.5 / 234.5 /
-         +149 / -178 and its OUT list was unchanged, so USAGE and
-         USAGE_GAME_NOTES are carried forward unchanged. Slate
-         read: NBA 3, NFL 1, NHL 8, NCAAM 18, NCAAW 35; NCAAW
-         still 0 graded props. PrizePicks strip showed Kittle
-         receiving at 55.5, matching his carried bks.pp entry; no
-         other graded receiving lines were shown. HIST, WW, TRADES,
-         TRADE_IMPACTS, TRADE_GAME_NOTES and EOD carried forward
-         unchanged per the daily/nightly job split.
-         At the 7:34pm ET re-check (FanDuel/ESPN/PrizePicks read
-         7:28-7:34pm ET) all named FanDuel NFL lines held at moved
-         values -113: Kittle 55.5, Allen 35.5, Evans 53.5, McConkey
-         65.5, Johnston 43.5; Mitchell rushing 4.5 held Over -106 /
-         Under -120. NHL: Jarvis Over 2.5 +142, Svechnikov Under
-         2.5 -132 (Over +102) and Robertson Over 2.5 -144 held;
-         Seider shots market no longer visible with DET @ WSH live,
-         so -146 is carried unchanged. ESPN DraftKings SF @ LAC:
-         spread SF -9.5 / total 50.5 held, ML moved SF -537 /
-         LAC +407 to SF -505 / LAC +387 - GAMECTX books.dk and
-         top-level line updated; ATL @ DEN held DEN -4.5 / 234.5 /
-         +149 / -178. ESPN injuries: Evans and Derwin James Jr.
-         not listed, Tre' Harris still Out; ATL @ DEN OUT list
-         unchanged (Johnson, McCollum Out) - both games' OUT lists
-         unchanged, so USAGE and USAGE_GAME_NOTES carried forward
-         unchanged. Slate read: NBA 3, NFL 1, NHL 8, NCAAM 3,
-         NCAAW 4 (ESPN scoreboard views this read); NCAAW still
-         0 graded props. PrizePicks strip showed no graded
-         receiving line (Kittle only 0.5 Anytime TDs), so bks.pp
-         entries carried forward. HIST, WW, TRADES,
-         TRADE_IMPACTS, TRADE_GAME_NOTES, EOD and PREDICTS carried
-         forward unchanged per the daily/nightly job split.
-         At the 8:04pm ET re-check (FanDuel/ESPN/PrizePicks read
-         7:58-8:04pm ET) all named FanDuel NFL lines held at moved
-         values -113: Kittle 55.5, Allen 35.5, Evans 53.5, McConkey
-         65.5, Johnston 43.5; Mitchell rushing 4.5 held Over -106 /
-         Under -120. NHL: Jarvis Over 2.5 +142 and Svechnikov Under
-         2.5 -132 (Over +102) held; Robertson Over 2.5 moved -144
-         to -138 - pr and bks.fd updated; Seider shots market still
-         not visible with DET @ WSH live, so -146 is carried
-         unchanged. ESPN DraftKings SF @ LAC: spread SF -9.5 /
-         total 50.5 held, ML moved SF -505 / LAC +387 to SF -504 /
-         LAC +386 - GAMECTX books.dk and top-level line updated;
-         ATL @ DEN held DEN -4.5 / 234.5 / +149 / -178. ESPN
-         injuries: Evans and Derwin James Jr. not listed, Tre'
-         Harris still Out; ATL @ DEN OUT list unchanged (Johnson,
-         McCollum, Gueye, Newell, Veesaar, Hachimura, Derrick
-         Jones Jr., Dunn, Spencer Jones Out) - both games' OUT
-         lists unchanged, so USAGE and USAGE_GAME_NOTES carried
-         forward unchanged. Slate read: NBA 3, NFL 1, NHL 8,
-         NCAAM 3, NCAAW 4 (ESPN scoreboard views this read);
-         NCAAW still 0 graded props. PrizePicks strip showed no
-         graded receiving line (Kittle only 0.5 Anytime TDs), so
-         bks.pp entries carried forward. HIST, WW, TRADES,
-         TRADE_IMPACTS, TRADE_GAME_NOTES, EOD and PREDICTS carried
-         forward unchanged per the daily/nightly job split.
-         At the 9:12pm ET re-check (FanDuel/ESPN/PrizePicks read
-         8:49-9:11pm ET) SF @ LAC was live - live FanDuel lines
-         diverged in-game and do NOT change graded lines/grades.
-         ESPN inactives: Tre' Harris Out (Back), Evans active,
-         Derwin James Jr. not listed. NHL pregame CAR @ UTA:
-         Jarvis Over 2.5 +142 to +146 and Svechnikov Under 2.5
-         -132 to -140 - pr and bks.fd updated; Seider/Robertson
-         full-game shots markets no longer posted (games live),
-         prices carried. ESPN DraftKings ATL @ DEN moved to
-         DEN -3.5 / 234.5 / +145 / -172 - GAMECTX books.dk
-         updated; FanDuel held DEN -4.5. ATL @ DEN OUT list
-         unchanged, so USAGE carried forward unchanged.
-         PrizePicks strip (stale) showed Kittle 55.5, matching
-         carried bks.pp. HIST, WW, TRADES, TRADE_IMPACTS,
-         TRADE_GAME_NOTES, EOD and PREDICTS carried forward
-         unchanged.
-         At the 9:23pm ET re-check (FanDuel/ESPN/PrizePicks read
-         9:15-9:22pm ET) every graded game was live: SF @ LAC
-         (SF 21, LAC 7 late 2nd quarter on ESPN), ATL @ DEN and
-         CAR @ UTA had all tipped. FanDuel posted no pregame
-         markets - NFL receiving/rushing and NHL full-game
-         shots (Jarvis, Svechnikov, Seider, Robertson) live-only
-         or gone - so all graded lines and prices are carried
-         unchanged. ESPN DraftKings ATL @ DEN lines were live
-         in-game lines; the stored pregame DK line (DEN -3.5 /
-         234.5 / +145 / -172) is carried, and ESPN's Close
-         column matches it. ESPN injuries: Tre' Harris still
-         inactive (Back), Evans and Derwin James Jr. unlisted;
-         ATL @ DEN OUT list unchanged (Johnson, McCollum,
-         Gueye, Newell, Veesaar, Hachimura, Derrick Jones Jr.,
-         Dunn, Spencer Jones Out), so USAGE and
-         USAGE_GAME_NOTES carried forward unchanged. Slate
-         read: NBA 3, NFL 1, NHL 8, NCAAM 18, NCAAW 35 (ESPN
-         scoreboard views this read); NCAAW still 0 graded
-         props. PrizePicks strip showed no graded receiving
-         line, so bks.pp entries carried forward. HIST, WW,
-         TRADES, TRADE_IMPACTS, TRADE_GAME_NOTES, EOD and
-         PREDICTS carried forward unchanged.
-         At the 9:47pm ET re-check (FanDuel/ESPN/PrizePicks read
-         9:42-9:47pm ET) every graded game was live or final:
-         SF @ LAC halftime SF 21, LAC 7; ATL @ DEN 2nd quarter;
-         CAR @ UTA end of 1st 0-0; DET @ WSH final 4-1.
-         FanDuel posted no pregame markets - live-only or gone -
-         so all graded lines and prices are carried unchanged.
-         ESPN DraftKings Close lines match stored pregame lines
-         (ATL @ DEN DEN -3.5 / 234.5 / +145 / -172; SF @ LAC
-         SF -9.5 / 50.5); live lines separate, not used.
-         Evans playing for SF, Derwin James Jr. playing for LAC,
-         Tre' Harris still Out (Back); ATL @ DEN OUT list
-         unchanged, so USAGE carried forward unchanged.
-         PrizePicks strip showed no graded receiving line.
-         HIST, WW, TRADES, EOD, USAGE and PREDICTS carried
-         forward unchanged.
-         At the 10:02pm ET re-check (FanDuel/ESPN/PrizePicks
-         read 9:58-10:02pm ET) every graded game was live or
-         final: SF @ LAC 3rd quarter SF 21, LAC 7; ATL @ DEN
-         2nd quarter DEN 62, ATL 46; CAR @ UTA end of 1st 0-0;
-         DAL @ EDM end of 2nd EDM 3, DAL 0; DET @ WSH final
-         4-1. FanDuel posted no pregame markets - live-only or
-         gone - so all graded lines and prices are carried
-         unchanged. ESPN DraftKings Close lines match stored
-         pregame lines (ATL @ DEN DEN -3.5 / 234.5 / +145 /
-         -172; SF @ LAC SF -9.5 / 50.5); live lines separate,
-         not used. Evans playing for SF (4 rec, 64 yds),
-         Derwin James Jr. playing for LAC, Tre' Harris still
-         Out (Back); ATL @ DEN OUT list unchanged (Gueye,
-         McCollum, Johnson, Newell, Veesaar, Hachimura,
-         Derrick Jones Jr., Dunn, Spencer Jones Out), so USAGE
-         and USAGE_GAME_NOTES carried forward unchanged.
-         PrizePicks strip (fresh, 'Updated 22 seconds ago')
-         showed no graded receiving line, so bks.pp entries
-         carried forward. HIST, WW, TRADES, EOD, USAGE and
-         PREDICTS carried forward unchanged.
-         At the 10:36pm ET re-check (FanDuel/ESPN/PrizePicks
-         read 10:28-10:36pm ET) every graded game was live or
-         final: SF @ LAC 3rd quarter SF 28, LAC 7; ATL @ DEN
-         3rd quarter DEN 77, ATL 68; CAR @ UTA 2nd period
-         UTA 1, CAR 0; DAL @ EDM 3rd period EDM 4, DAL 2;
-         DET @ WSH final 4-1. FanDuel posted no pregame
-         markets - live-only or gone - so all graded lines
-         and prices are carried unchanged. ESPN DraftKings
-         Close lines match stored pregame lines (ATL @ DEN
-         DEN -3.5 / 234.5 / +145 / -172; SF @ LAC SF -9.5 /
-         50.5); live lines separate, not used. Evans playing
-         for SF (5 rec, 106 yds), Derwin James Jr. playing
-         for LAC, Tre' Harris still Out (Back); ATL @ DEN
-         OUT list unchanged (Gueye, McCollum, Johnson,
-         Newell, Veesaar, Hachimura, Derrick Jones Jr., Dunn,
-         Spencer Jones Out), so USAGE and USAGE_GAME_NOTES
-         carried forward unchanged. PrizePicks strip showed
-         no graded receiving line, so bks.pp entries carried
-         forward. HIST, WW, TRADES, EOD, USAGE and PREDICTS
-         carried forward unchanged.
-         At the 11:04pm ET re-check (FanDuel/ESPN/PrizePicks
-         read 10:58-11:04pm ET) every graded game was live or
-         final: SF @ LAC 4th quarter SF 31, LAC 7 (FanDuel
-         live read 11:02pm ET; ESPN SF 28, LAC 7); ATL @ DEN
-         4th quarter ATL 99, DEN 95 (FanDuel; ESPN ATL 97,
-         DEN 93); CAR @ UTA end of 2nd UTA 1, CAR 0; DAL @
-         EDM final 5-1; DET @ WSH final 4-1. FanDuel posted
-         no pregame markets - live-only or gone - so all
-         graded lines and prices are carried unchanged. ESPN
-         DraftKings Close lines match stored pregame lines
-         (ATL @ DEN DEN -3.5 / 234.5; SF @ LAC SF -9.5 /
-         50.5; Close moneylines not shown, stored ML
-         carried); live lines separate, not used. Evans
-         playing for SF (5 rec, 106 yds), Derwin James Jr.
-         not on ESPN's injury report, Tre' Harris still Out
-         (Back); ATL @ DEN OUT list CHANGED (Aaron Wiggins
-         now Out - Achilles; Henri Veesaar no longer listed;
-         Gueye, McCollum, Johnson, Newell, Hachimura,
-         Derrick Jones Jr., Dunn, Spencer Jones unchanged),
-         so USAGE was refreshed for that game only:
-         Wiggins' own elevated-minutes read cleared (he is
-         Out himself) and Alexander-Walker's read updated to
-         include Wiggins; USAGE_GAME_NOTES updated to match;
-         no read had cited Veesaar, so none was cleared for
-         him. PrizePicks strip showed no graded receiving
-         line, so bks.pp entries carried forward. HIST, WW,
-         TRADES, EOD and PREDICTS carried forward unchanged.
-         At the 11:38pm ET re-check (ESPN 11:30-11:38pm ET,
-         FanDuel 11:35-11:37pm ET, PrizePicks 11:34pm ET)
-         SF @ LAC final SF 31, LAC 21; ATL @ DEN final
-         ATL 122, DEN 115; DAL @ EDM final 5-1; DET @ WSH
-         final DET 4-1; CAR @ UTA live late 3rd UTA 1,
-         CAR 0. FanDuel boards rolled to Fri/Sat - no
-         pregame markets for any graded game - so all
-         graded lines and prices carried unchanged. ESPN
-         DraftKings post-final table: ATL @ DEN DEN -3.5 /
-         234.5 / +145 / -172 matches stored books.dk;
-         SF @ LAC SF -9.5 / 50.5 matches, moneyline
-         SF -552 / LAC +416 - books.dk and top-level ML
-         updated to the closing moneyline. Evans final
-         5 rec, 106 yds; Derwin James Jr. played; Tre’
-         Harris still Out (Back). ATL @ DEN OUT list
-         CHANGED on ESPN’s league injury report: Henri
-         Veesaar listed Out again (Knee - season) alongside
-         Wiggins (Achilles, in-game exit after 2 pts in
-         11 min), Gueye, McCollum, Johnson, Newell,
-         Hachimura, Derrick Jones Jr., Dunn, Spencer
-         Jones - Veesaar restored to GAMECTX injuries.
-         No USAGE read cited Veesaar, so no read created
-         or cleared for him; USAGE reads unchanged,
-         USAGE_GAME_NOTES updated for Veesaar’s listing.
-         PrizePicks strip (‘Updated 36 minutes ago’)
-         showed only Sat/Sun picks, no graded receiving
-         line, so bks.pp entries carried forward. HIST,
-         WW, TRADES, EOD and PREDICTS carried forward
-         unchanged.
- At the 12:02am ET re-check (Fri Dec 18; ESPN
-         11:59pm-12:00am ET, FanDuel 12:00-12:02am ET,
-         PrizePicks 12:02am ET) every graded game is
-         final: CAR @ UTA final UTA 1, CAR 0, joining
-         SF @ LAC 31-21, ATL @ DEN 122-115, DAL @ EDM
-         5-1, DET @ WSH 4-1. FanDuel posts no pregame
-         markets for any graded game (boards show
-         Fri/Sat; Fri Dec 18 NBA and NHL player props
-         are posted) - all graded lines and prices
-         carried unchanged. ESPN DraftKings closing
-         lines match stored books.dk (SF @ LAC -9.5 /
-         50.5 / -552 / +416; ATL @ DEN DEN -3.5 / 234.5
-         / +145 / -172) - no GAMECTX or MARKET change.
-         No new OUT-list change reported, so USAGE
-         carried forward unchanged. PrizePicks strip
-         ('Updated 29 minutes ago') showed only
-         Fri/Sat/Sun picks, no graded receiving line -
-         bks.pp carried forward. Fri Dec 18 slate
-         confirmed on ESPN (NBA 12, NHL 8, NCAAM 41,
-         NCAAW 29, NFL 0); board stays the final Thu
-         Dec 17 snapshot - EOD review still pending
-         its nightly job, Fri board graded separately.
-         HIST, WW, TRADES, EOD, MARKET and PREDICTS
-         carried forward unchanged.
- At the 12:35am ET re-check (Fri Dec 18; FanDuel
-         12:28-12:30am ET, ESPN 12:30-12:35am ET,
-         PrizePicks 12:28am ET) all five graded games
-         confirmed final on ESPN exactly as stored:
-         SF @ LAC 31-21, ATL @ DEN 122-115, DET @ WSH
-         4-1, DAL @ EDM 1-5, CAR @ UTA 0-1. FanDuel
-         posts no pregame markets for any graded game
-         (boards show Fri Dec 18 NBA/NHL with Fri
-         player props posted, and Sat NFL) - all
-         graded lines and prices carried unchanged.
-         ESPN DraftKings lines match stored books.dk
-         (SF @ LAC -9.5 / 50.5 / -552 / +416;
-         ATL @ DEN DEN -3.5 / 234.5 / +145 / -172) -
-         no GAMECTX or MARKET change. ESPN league
-         injury report lists the same ten ATL @ DEN
-         names, with Wiggins and Denver's three
-         trade-pending names now Day-To-Day after the
-         final rather than Out - no new absence, so
-         the stored injury report and USAGE carried
-         forward unchanged. PrizePicks strip
-         ('Updated 30 minutes ago') showed only
-         Fri/Sat/Sun picks, no graded receiving line -
-         bks.pp carried forward. Fri Dec 18 slate
-         confirmed on ESPN (NBA 12, NHL 8, NCAAM 41,
-         NFL 0; NCAAW 4 on the Division I scoreboard
-         view this read vs 29 in the prior API count -
-         view discrepancy, no board impact); board
-         stays the final Thu Dec 17 snapshot - EOD
-         review still pending its nightly job, Fri
-         board graded separately. HIST, WW, TRADES,
-         EOD, MARKET and PREDICTS carried forward
-         unchanged.
- At the 1:05am ET re-check (Fri Dec 18; FanDuel
-         12:58-12:59am ET, ESPN 1:00-1:04am ET,
-         PrizePicks 1:04am ET) all five graded games
-         confirmed final on ESPN exactly as stored:
-         SF @ LAC 31-21, ATL @ DEN 122-115, DET @ WSH
-         4-1, DAL @ EDM 1-5, CAR @ UTA 0-1. FanDuel
-         posts no pregame markets for any graded game
-         (boards show Fri Dec 18 NBA 12 / NHL 8 with Fri
-         player props posted, and Sat NFL) - all
-         graded lines and prices carried unchanged.
-         ESPN DraftKings lines match stored books.dk
-         (SF @ LAC -9.5 / 50.5 / -552 / +416;
-         ATL @ DEN DEN -3.5 / 234.5 / +145 / -172) -
-         no GAMECTX or MARKET change. ESPN league
-         injury report lists the same ATL @ DEN
-         names (Wiggins Day-To-Day; Veesaar Out;
-         Denver trade-pending three Day-To-Day) -
-         no new absence, so the stored injury report
-         and USAGE carried forward unchanged.
-         PrizePicks strip ('Updated 31 minutes ago',
-         NFL filter 'Updated 24 seconds ago') showed
-         only Fri/Sat/Sun picks, no graded receiving
-         line - bks.pp carried forward. Fri Dec 18
-         slate confirmed on ESPN (NBA 12, NHL 8,
-         NCAAM 41, NCAAW 28, NFL 0); board stays the
-         final Thu Dec 17 snapshot - EOD review still
-         pending its nightly job, Fri board graded
-         separately. HIST, WW, TRADES, EOD, MARKET
-         and PREDICTS carried forward unchanged.
-         Fields: p player, t team, o opponent, l league, s stat, ln graded
-         line, sd side, pr price (null = pick'em board, no posted price),
-         bk book, bks per-book lines {fd,pp,dk,ud} each {ln,pr} (only books
-         with a verified line for that exact prop are present; absence =
-         no verified line, rendered as a dash), gl game label, av availability, ol opening line, mv line
-         the book has since moved to, sa season avg, a10/a5/a2 last-10/5/2
-         avgs, h hits, g games, hm home, rd rest days, bb back-to-back,
-         g7 games in last 7 days.
-      ===================================================================== */
-      var GD = "2026-12-17";
+   BOARD SNAPSHOT — Fri Dec 18, 2026 (new-day build, graded Fri Dec 18,
+   7:24am ET). The Dec 17 board settled overnight; its review is
+   archived in history/2026-12-17.json and HISTORY_DAYS. This is the
+   first graded board for Fri Dec 18: 20 games (NBA 12, NHL 8), 30
+   graded props. NFL has no Friday games; no college props were
+   read on a checked book, so the college sections carry the honest
+   0-props treatment.
+   Sources actually read in this build: BettingView's book-attributed
+   player-prop boards (NBA us-ny page, NHL us-dc page, crawled
+   ~7:04am ET) — an NBA prop is graded on FanDuel only where the
+   picked side's best price was FanDuel-attributed there, and an NHL
+   prop on DraftKings where the picked side was DraftKings-attributed
+   (FanDuel NHL prices were effectively absent from the readable
+   board). Averages and last-10 hit rates come from player game logs
+   actually opened (Fathomytics, NightlyHoops, StatMuse, PuckLogs,
+   with cross-checks); a player whose last 10 could not be verified
+   was left off the board, never estimated. Game lines: DraftKings
+   via DunkAPI's Dec 18, 7:05am ET capture (NBA; FanDuel rows ride
+   in books.fd); DRatings' Dec 18 morning board (NHL — no DraftKings
+   game line was read for the NHL games, so they carry no books
+   entry and no computed team pick until a verified line lands).
+   Injuries from the Dec 17-18 injury wires actually read (NBA:
+   ESPN-based reports via scoresandstats, statsbench and DK
+   Network; NHL: KOOGA, puckcast, predictionengine). ESPN and
+   FanDuel's own boards were not directly readable from this build
+   environment, and The Odds API's free quota read 0 of 500
+   remaining at 7:05am ET — nothing on this board comes from
+   either. Form strips and leader boards were not verified in
+   this build and are carried empty rather than filled in; the
+   9:00am history job recomputes HIST/WW for this slate. HIST,
+   WW, TRADES, HISTORY_DAYS, HISTORY_READ, DESK_BOOKS, COACHES
+   and PREDICTS carried forward unchanged.
+   Fields: p player, t team, o opponent, l league, s stat, ln graded
+   line, sd side, pr price (null = pick'em board, no posted price),
+   bk book, bks per-book lines {fd,pp,dk,ud} each {ln,pr} (only books
+   with a verified line for that exact prop are present; absence =
+   no verified line, rendered as a dash), gl game label, av availability, ol opening line, mv line
+   the book has since moved to, sa season avg, a10/a5/a2 last-10/5/2
+   avgs, h hits, g games, hm home, rd rest days, bb back-to-back,
+   g7 games in last 7 days.
+===================================================================== */
+      var GD = "2026-12-18";
       var PROPS = [
-        {p:"Justin Herbert",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Pass+Rush Yards",ln:248.5,sd:"Less",pr:null,bk:"PrizePicks",bks:{pp:{ln:248.5}},gl:"SF @ LAC · Thu 8:15pm ET",sa:221.3,a10:222.4,a5:215,a2:266,h:8,g:10,hm:true,rd:3,bb:false,g7:1},
-        {p:"Omarion Hampton",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:8.5,sd:"Less",pr:null,bk:"PrizePicks",bks:{pp:{ln:8.5},dk:{ln:8.5,pr:-110}},gl:"SF @ LAC · Thu 8:15pm ET",sa:7.2,a10:7.2,a5:6,a2:3.5,h:8,g:10,hm:true,rd:3,bb:false,g7:1},
-        {p:"George Kittle",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:53.5,sd:"Over",pr:-113,bk:"FanDuel",bks:{fd:{ln:53.5,pr:-113},pp:{ln:55.5},dk:{ln:55.5,pr:-112}},gl:"SF @ LAC · Thu 8:15pm ET",mv:55.5,sa:55.7,a10:55,a5:48.2,a2:39,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
-        {p:"Brock Purdy",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Pass Attempts",ln:30,sd:"Less",pr:null,bk:"PrizePicks",bks:{pp:{ln:30},dk:{ln:28.5,pr:-121}},gl:"SF @ LAC · Thu 8:15pm ET",sa:29.3,a10:29.6,a5:28.2,a2:31,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
-        {p:"Keenan Allen",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:29.5,sd:"Over",pr:-113,bk:"FanDuel",bks:{fd:{ln:29.5,pr:-113},pp:{ln:37.5},dk:{ln:35.5,pr:-115}},gl:"SF @ LAC · Thu 8:15pm ET",mv:35.5,sa:45.5,a10:49.1,a5:48,a2:64,h:7,g:10,hm:false,rd:3,bb:false,g7:1},
-        {p:"Mike Evans",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receiving Yards",ln:55.5,sd:"Under",pr:-113,bk:"FanDuel",bks:{fd:{ln:55.5,pr:-113},pp:{ln:50.5},dk:{ln:53.5,pr:-111}},gl:"SF @ LAC · Thu 8:15pm ET",mv:53.5,sa:64,a10:64,a5:62.8,a2:36,h:6,g:10,hm:false,rd:3,bb:false,g7:1},
-        {p:"Ladd McConkey",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:63.5,sd:"Under",pr:-113,bk:"FanDuel",bks:{fd:{ln:63.5,pr:-113},pp:{ln:64.5},dk:{ln:65.5,pr:-110}},gl:"SF @ LAC · Thu 8:15pm ET",mv:65.5,sa:53.3,a10:53.3,a5:66.6,a2:86,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
-        {p:"Quentin Johnston",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:42.5,sd:"Under",pr:-113,bk:"FanDuel",bks:{fd:{ln:42.5,pr:-113},pp:{ln:40.5},dk:{ln:39.5,pr:-110}},gl:"SF @ LAC · Thu 8:15pm ET",mv:43.5,sa:37.7,a10:42.8,a5:38.4,a2:77.5,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
-        {p:"Keaton Mitchell",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Rushing Yards",ln:6.5,sd:"Under",pr:-113,bk:"FanDuel",bks:{fd:{ln:6.5,pr:-113},dk:{ln:4.5,pr:-111}},gl:"SF @ LAC · Thu 8:15pm ET",mv:4.5,sa:15.4,a10:15.2,a5:8,a2:1.5,h:6,g:10,hm:true,rd:3,bb:false,g7:1},
-        {p:"Christian McCaffrey",t:"San Francisco 49ers",o:"Los Angeles Chargers",l:"NFL",s:"Receptions",ln:4,sd:"Less",pr:null,bk:"PrizePicks",bks:{pp:{ln:4},dk:{ln:3.5,pr:105}},gl:"SF @ LAC · Thu 8:15pm ET",sa:4.2,a10:4.2,a5:3.8,a2:4,h:5,g:10,hm:false,rd:3,bb:false,g7:1},
-        {p:"Charlie Kolar",t:"Los Angeles Chargers",o:"San Francisco 49ers",l:"NFL",s:"Receiving Yards",ln:9.5,sd:"Less",pr:null,bk:"PrizePicks",bks:{pp:{ln:9.5},dk:{ln:6.5,pr:-106}},gl:"SF @ LAC · Thu 8:15pm ET",sa:15.2,a10:16.7,a5:7.6,a2:7,h:4,g:10,hm:true,rd:3,bb:false,g7:1},
-        {p:"Nickeil Alexander-Walker",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points",ln:21.5,sd:"Less",pr:null,bk:"Underdog",bks:{ud:{ln:21.5},dk:{ln:22.5,pr:-120}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:20.3,a10:18.9,a5:17.8,a2:19.5,h:8,g:10,hm:false,rd:2,bb:false,g7:2},
-        {p:"Aaron Wiggins",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points+Rebounds+Assists",ln:22.5,sd:"Less",pr:null,bk:"Underdog",bks:{ud:{ln:22.5},dk:{ln:22.5,pr:-118}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:19.8,a10:19.6,a5:21.6,a2:20.5,h:8,g:10,hm:false,rd:2,bb:false,g7:2},
-        {p:"Kingston Flemings",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points+Rebounds+Assists",ln:22.5,sd:"Less",pr:null,bk:"Underdog",bks:{ud:{ln:22.5},dk:{ln:23.5,pr:-112}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:15.8,a10:16.2,a5:22,a2:31.5,h:8,g:10,hm:false,rd:2,bb:false,g7:2},
-        {p:"Onyeka Okongwu",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Rebounds+Assists",ln:11.5,sd:"Less",pr:null,bk:"PrizePicks",bks:{pp:{ln:11.5},dk:{ln:11.5,pr:-140}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:10.5,a10:10.2,a5:9.4,a2:7.5,h:7,g:10,hm:false,rd:2,bb:false,g7:2},
-        {p:"Nikola Jokic",t:"Denver Nuggets",o:"Atlanta Hawks",l:"NBA",s:"Points",ln:25.5,sd:"Less",pr:null,bk:"Underdog",bks:{ud:{ln:25.5},pp:{ln:25.5},dk:{ln:25.5,pr:-105}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:24.1,a10:23.9,a5:23,a2:24.5,h:7,g:10,hm:true,rd:1,bb:false,g7:3},
-        {p:"Dyson Daniels",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Rebounds",ln:8.5,sd:"More",pr:null,bk:"PrizePicks",bks:{pp:{ln:8.5},dk:{ln:8.5,pr:-118}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:8.2,a10:9.2,a5:9.2,a2:9.5,h:6,g:10,hm:false,rd:2,bb:false,g7:2},
-        {p:"Cam Johnson",t:"Denver Nuggets",o:"Atlanta Hawks",l:"NBA",s:"Rebounds",ln:3.5,sd:"Less",pr:null,bk:"Underdog",bks:{ud:{ln:3.5}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:3.3,a10:3,a5:3,a2:4,h:7,g:10,hm:true,rd:1,bb:false,g7:3},
-        {p:"Jamal Murray",t:"Denver Nuggets",o:"Atlanta Hawks",l:"NBA",s:"Points",ln:24.5,sd:"Less",pr:null,bk:"Underdog",bks:{ud:{ln:24.5},pp:{ln:24.5},dk:{ln:23.5,pr:-113}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:25.6,a10:25.5,a5:24.4,a2:25.5,h:6,g:10,hm:true,rd:1,bb:false,g7:3},
-        {p:"Luguentz Dort",t:"Atlanta Hawks",o:"Denver Nuggets",l:"NBA",s:"Points",ln:11.5,sd:"Less",pr:null,bk:"Underdog",bks:{ud:{ln:11.5},dk:{ln:11.5,pr:-124}},gl:"ATL @ DEN · Thu 9:00pm ET",sa:9.6,a10:9.9,a5:9.6,a2:4,h:6,g:10,hm:false,rd:2,bb:false,g7:1},
-        {p:"Artemi Panarin",t:"Los Angeles Kings",o:"Pittsburgh Penguins",l:"NHL",s:"Assists",ln:0.5,sd:"More",pr:null,bk:"PrizePicks",bks:{pp:{ln:0.5},dk:{ln:0.5,pr:-110}},gl:"LA @ PIT · Thu 7:00pm ET",sa:0.74,a10:0.9,a5:0.8,a2:0.5,h:8,g:10,hm:false,rd:1,bb:false,g7:3},
-        {p:"Moritz Seider",t:"Detroit Red Wings",o:"Washington Capitals",l:"NHL",s:"Shots",ln:1.5,sd:"Over",pr:-146,bk:"FanDuel",bks:{fd:{ln:1.5,pr:-146},dk:{ln:1.5,pr:-150}},gl:"DET @ WSH · Thu 7:00pm ET",sa:2.12,a10:2.9,a5:3.6,a2:3.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
-        {p:"Jason Robertson",t:"Dallas Stars",o:"Edmonton Oilers",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:-138,bk:"FanDuel",bks:{fd:{ln:2.5,pr:-138},dk:{ln:2.5,pr:-135}},gl:"DAL @ EDM · Thu 8:00pm ET",sa:3.38,a10:3.6,a5:3.8,a2:4.5,h:7,g:10,hm:false,rd:1,bb:false,g7:2},
-        {p:"Andrei Svechnikov",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Shots",ln:2.5,sd:"Under",pr:-140,bk:"FanDuel",bks:{fd:{ln:2.5,pr:-140},dk:{ln:2.5,pr:-160}},gl:"CAR @ UTA · Thu 9:00pm ET",sa:2.81,a10:2.4,a5:3.2,a2:1.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
-        {p:"Seth Jarvis",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:146,bk:"FanDuel",bks:{fd:{ln:2.5,pr:146},dk:{ln:1.5,pr:-170}},gl:"CAR @ UTA · Thu 9:00pm ET",sa:2.5,a10:3.4,a5:3.2,a2:2.5,h:7,g:10,hm:false,rd:1,bb:false,g7:3},
-        {p:"Connor McDavid",t:"Edmonton Oilers",o:"Dallas Stars",l:"NHL",s:"Points",ln:1.5,sd:"Less",pr:null,bk:"PrizePicks",bks:{pp:{ln:1.5},dk:{ln:1.5,pr:-145}},gl:"DAL @ EDM · Thu 8:00pm ET",sa:2.08,a10:1.7,a5:1.6,a2:1,h:6,g:10,hm:true,rd:2,bb:false,g7:3},
-        {p:"Sebastian Aho",t:"Carolina Hurricanes",o:"Utah Mammoth",l:"NHL",s:"Assists",ln:0.5,sd:"More",pr:null,bk:"PrizePicks",bks:{pp:{ln:0.5},dk:{ln:0.5,pr:-110}},gl:"CAR @ UTA · Thu 9:00pm ET",sa:0.82,a10:0.8,a5:1.2,a2:0.5,h:6,g:10,hm:false,rd:1,bb:false,g7:3},
-        {p:"Joaquim Boumtje Boumtje",t:"Duke",o:"Grambling",l:"NCAAM",s:"Rebounds",ln:7.5,sd:"Under",pr:-132,bk:"FanDuel",bks:{fd:{ln:7.5,pr:-132}},gl:"Grambling @ Duke · Thu 8:00pm ET",sa:5.9,a10:5.8,a5:5.6,a2:8.5,h:8,g:10,hm:true,rd:1,bb:false,g7:1},
-        {p:"Tate Sage",t:"Iowa",o:"Bethune-Cookman",l:"NCAAM",s:"Points",ln:11.5,sd:"Less",pr:null,bk:"PrizePicks",bks:{pp:{ln:11.5}},gl:"Bethune-Cookman @ Iowa · Thu 9:00pm ET",sa:9.2,a10:9.2,a5:10,a2:9,h:8,g:10,hm:true,rd:3,bb:false,g7:2},
-        {p:"Dame Sarr",t:"Duke",o:"Grambling",l:"NCAAM",s:"Points",ln:10.5,sd:"Under",pr:-114,bk:"FanDuel",bks:{fd:{ln:10.5,pr:-114}},gl:"Grambling @ Duke · Thu 8:00pm ET",sa:9.9,a10:9.3,a5:9,a2:9,h:6,g:10,hm:true,rd:1,bb:false,g7:1},
-        {p:"John Blackwell",t:"Duke",o:"Grambling",l:"NCAAM",s:"Points",ln:13.5,sd:"Under",pr:-118,bk:"FanDuel",bks:{fd:{ln:13.5,pr:-118}},gl:"Grambling @ Duke · Thu 8:00pm ET",sa:11.9,a10:12.8,a5:15,a2:17,h:6,g:10,hm:true,rd:1,bb:false,g7:1},
-        {p:"Isaia Howard",t:"Iowa",o:"Bethune-Cookman",l:"NCAAM",s:"Rebounds+Assists",ln:6.5,sd:"More",pr:null,bk:"PrizePicks",bks:{pp:{ln:6.5}},gl:"Bethune-Cookman @ Iowa · Thu 9:00pm ET",sa:7.7,a10:8.2,a5:6.4,a2:7.5,h:6,g:10,hm:true,rd:3,bb:false,g7:2}
+        {p:"Shai Gilgeous-Alexander",t:"Oklahoma City Thunder",o:"Charlotte Hornets",l:"NBA",s:"Points",ln:31.5,sd:"Over",pr:100,bk:"FanDuel",bks:{fd:{ln:31.5,pr:100}},gl:"OKC @ CHA · Fri 7:00pm ET",sa:31.3,a10:31.5,a5:28,a2:29.5,h:5,g:10,hm:false,rd:2,bb:false,g7:2},
+        {p:"Karl-Anthony Towns",t:"New York Knicks",o:"Washington Wizards",l:"NBA",s:"Rebounds",ln:12.5,sd:"Under",pr:-108,bk:"FanDuel",bks:{fd:{ln:12.5,pr:-108}},gl:"NYK @ WSH · Fri 7:00pm ET",sa:13.1,a10:11.9,a5:12.4,a2:12,h:5,g:10,hm:false,rd:2,bb:false,g7:3},
+        {p:"Anthony Davis",t:"Washington Wizards",o:"New York Knicks",l:"NBA",s:"Points",ln:22.5,sd:"Over",pr:-114,bk:"FanDuel",bks:{fd:{ln:22.5,pr:-114}},gl:"NYK @ WSH · Fri 7:00pm ET",sa:24.8,a10:25,a5:24,a2:28,h:5,g:10,hm:true,rd:2,bb:false,g7:3},
+        {p:"Jalen Brunson",t:"New York Knicks",o:"Washington Wizards",l:"NBA",s:"Points+Rebounds+Assists",ln:36.5,sd:"Over",pr:-114,bk:"FanDuel",bks:{fd:{ln:36.5,pr:-114}},gl:"NYK @ WSH · Fri 7:00pm ET",sa:34.3,a10:32.1,a5:33.8,a2:30.5,h:4,g:10,hm:false,rd:2,bb:false,g7:3},
+        {p:"Stephen Curry",t:"Golden State Warriors",o:"Toronto Raptors",l:"NBA",s:"Points",ln:25.5,sd:"Over",pr:102,bk:"FanDuel",bks:{fd:{ln:25.5,pr:102}},gl:"GSW @ TOR · Fri 7:00pm ET",av:"Questionable — right elbow inflammation/soreness",sa:29.4,a10:29.7,a5:27.4,a2:32,h:6,g:10,hm:false,rd:4,bb:false,g7:2},
+        {p:"RJ Barrett",t:"Toronto Raptors",o:"Golden State Warriors",l:"NBA",s:"Points",ln:21.5,sd:"Over",pr:-114,bk:"FanDuel",bks:{fd:{ln:21.5,pr:-114}},gl:"GSW @ TOR · Fri 7:00pm ET",sa:20.1,a10:19.7,a5:17.2,a2:16.5,h:4,g:10,hm:true,rd:2,bb:false,g7:2},
+        {p:"Jayson Tatum",t:"Boston Celtics",o:"Utah Jazz",l:"NBA",s:"Points+Rebounds+Assists",ln:43.5,sd:"Over",pr:-110,bk:"FanDuel",bks:{fd:{ln:43.5,pr:-110}},gl:"UTA @ BOS · Fri 7:30pm ET",sa:41.1,a10:42.6,a5:45.2,a2:51,h:4,g:10,hm:true,rd:2,bb:false,g7:2},
+        {p:"James Harden",t:"Cleveland Cavaliers",o:"Detroit Pistons",l:"NBA",s:"Points",ln:17.5,sd:"Over",pr:102,bk:"FanDuel",bks:{fd:{ln:17.5,pr:102}},gl:"CLE @ DET · Fri 7:30pm ET",sa:19.2,a10:20.6,a5:19.6,a2:25,h:8,g:10,hm:false,rd:2,bb:false,g7:3},
+        {p:"Donovan Mitchell",t:"Cleveland Cavaliers",o:"Detroit Pistons",l:"NBA",s:"Points+Rebounds+Assists",ln:32.5,sd:"Over",pr:-106,bk:"FanDuel",bks:{fd:{ln:32.5,pr:-106}},gl:"CLE @ DET · Fri 7:30pm ET",sa:35,a10:35.9,a5:36.4,a2:32,h:6,g:10,hm:false,rd:2,bb:false,g7:3},
+        {p:"Evan Mobley",t:"Cleveland Cavaliers",o:"Detroit Pistons",l:"NBA",s:"Points+Rebounds+Assists",ln:27.5,sd:"Over",pr:-114,bk:"FanDuel",bks:{fd:{ln:27.5,pr:-114}},gl:"CLE @ DET · Fri 7:30pm ET",sa:27.8,a10:25.6,a5:25.6,a2:31,h:4,g:10,hm:false,rd:2,bb:false,g7:3},
+        {p:"Giannis Antetokounmpo",t:"Miami Heat",o:"Los Angeles Clippers",l:"NBA",s:"Points+Rebounds+Assists",ln:45.5,sd:"Under",pr:-114,bk:"FanDuel",bks:{fd:{ln:45.5,pr:-114}},gl:"LAC @ MIA · Fri 8:00pm ET",sa:45.5,a10:44.8,a5:42,a2:43,h:4,g:10,hm:true,rd:2,bb:false,g7:3},
+        {p:"Davion Mitchell",t:"Miami Heat",o:"Los Angeles Clippers",l:"NBA",s:"Assists",ln:8.5,sd:"Over",pr:110,bk:"FanDuel",bks:{fd:{ln:8.5,pr:110}},gl:"LAC @ MIA · Fri 8:00pm ET",sa:8.9,a10:9.3,a5:8.8,a2:12,h:7,g:10,hm:true,rd:2,bb:false,g7:3},
+        {p:"Alperen Sengun",t:"Houston Rockets",o:"Memphis Grizzlies",l:"NBA",s:"Points",ln:20.5,sd:"Over",pr:-102,bk:"FanDuel",bks:{fd:{ln:20.5,pr:-102}},gl:"HOU @ MEM · Fri 8:00pm ET",sa:22.1,a10:22.7,a5:21.6,a2:16.5,h:6,g:10,hm:false,rd:2,bb:false,g7:2},
+        {p:"Kevin Durant",t:"Houston Rockets",o:"Memphis Grizzlies",l:"NBA",s:"Points",ln:21.5,sd:"Over",pr:102,bk:"FanDuel",bks:{fd:{ln:21.5,pr:102}},gl:"HOU @ MEM · Fri 8:00pm ET",sa:21.7,a10:22.8,a5:24.4,a2:24,h:5,g:10,hm:false,rd:2,bb:false,g7:2},
+        {p:"Amen Thompson",t:"Houston Rockets",o:"Memphis Grizzlies",l:"NBA",s:"Points",ln:15.5,sd:"Over",pr:-106,bk:"FanDuel",bks:{fd:{ln:15.5,pr:-106}},gl:"HOU @ MEM · Fri 8:00pm ET",sa:17.2,a10:18.8,a5:18,a2:18,h:7,g:10,hm:false,rd:2,bb:false,g7:2},
+        {p:"Cedric Coward",t:"Memphis Grizzlies",o:"Houston Rockets",l:"NBA",s:"Points",ln:20.5,sd:"Over",pr:-118,bk:"FanDuel",bks:{fd:{ln:20.5,pr:-118}},gl:"HOU @ MEM · Fri 8:00pm ET",sa:17.4,a10:21,a5:24.4,a2:35.5,h:5,g:10,hm:true,rd:2,bb:false,g7:3},
+        {p:"Devin Booker",t:"Phoenix Suns",o:"Milwaukee Bucks",l:"NBA",s:"Points+Rebounds+Assists",ln:35.5,sd:"Over",pr:-120,bk:"FanDuel",bks:{fd:{ln:35.5,pr:-120}},gl:"PHX @ MIL · Fri 8:00pm ET",sa:33.1,a10:33.5,a5:34.8,a2:42,h:5,g:10,hm:false,rd:2,bb:false,g7:3},
+        {p:"Victor Wembanyama",t:"San Antonio Spurs",o:"Chicago Bulls",l:"NBA",s:"Points",ln:32.5,sd:"Over",pr:-106,bk:"FanDuel",bks:{fd:{ln:32.5,pr:-106}},gl:"CHI @ SAS · Fri 8:00pm ET",sa:32.2,a10:35.9,a5:35.2,a2:32.5,h:7,g:10,hm:true,rd:2,bb:false,g7:3},
+        {p:"Josh Giddey",t:"Chicago Bulls",o:"San Antonio Spurs",l:"NBA",s:"Assists",ln:7.5,sd:"Over",pr:-110,bk:"FanDuel",bks:{fd:{ln:7.5,pr:-110}},gl:"CHI @ SAS · Fri 8:00pm ET",sa:8.8,a10:9.4,a5:6.6,a2:6.5,h:5,g:10,hm:false,rd:2,bb:false,g7:3},
+        {p:"Darius Acuff",t:"Sacramento Kings",o:"New Orleans Pelicans",l:"NBA",s:"Points",ln:25.5,sd:"Over",pr:102,bk:"FanDuel",bks:{fd:{ln:25.5,pr:102}},gl:"SAC @ NOP · Fri 8:00pm ET",sa:24.9,a10:23.8,a5:24,a2:23,h:4,g:10,hm:false,rd:2,bb:false,g7:2},
+        {p:"Drake Batherson",t:"Ottawa Senators",o:"Chicago Blackhawks",l:"NHL",s:"Shots",ln:1.5,sd:"Over",pr:-165,bk:"DraftKings",bks:{dk:{ln:1.5,pr:-165}},gl:"CHI @ OTT · Fri 1:00pm ET",sa:2.1,a10:1.9,a5:1.6,a2:1.5,h:8,g:10,hm:true,rd:4,bb:false,g7:2},
+        {p:"Tim Stutzle",t:"Ottawa Senators",o:"Chicago Blackhawks",l:"NHL",s:"Points",ln:1.5,sd:"Under",pr:-180,bk:"DraftKings",bks:{dk:{ln:1.5,pr:-180}},gl:"CHI @ OTT · Fri 1:00pm ET",sa:1.14,a10:1,a5:1,a2:1,h:6,g:10,hm:true,rd:4,bb:false,g7:2},
+        {p:"Filip Forsberg",t:"Nashville Predators",o:"New York Rangers",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:-145,bk:"DraftKings",bks:{dk:{ln:2.5,pr:-145}},gl:"NSH @ NYR · Fri 7:00pm ET",sa:2.9,a10:3.4,a5:4.2,a2:5,h:6,g:10,hm:false,rd:3,bb:false,g7:2},
+        {p:"Alex DeBrincat",t:"Detroit Red Wings",o:"Philadelphia Flyers",l:"NHL",s:"Points",ln:0.5,sd:"Over",pr:-150,bk:"DraftKings",bks:{dk:{ln:0.5,pr:-150}},gl:"DET @ PHI · Fri 7:00pm ET",sa:0.74,a10:0.8,a5:1.2,a2:1.5,h:6,g:10,hm:false,rd:1,bb:true,g7:3},
+        {p:"Nick Suzuki",t:"Montreal Canadiens",o:"Buffalo Sabres",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:135,bk:"DraftKings",bks:{dk:{ln:2.5,pr:135}},gl:"MTL @ BUF · Fri 7:30pm ET",sa:2.5,a10:2.3,a5:2,a2:0,h:5,g:10,hm:false,rd:4,bb:false,g7:2},
+        {p:"Cutter Gauthier",t:"Anaheim Ducks",o:"Minnesota Wild",l:"NHL",s:"Shots",ln:3.5,sd:"Over",pr:-115,bk:"DraftKings",bks:{dk:{ln:3.5,pr:-115}},gl:"ANA @ MIN · Fri 8:00pm ET",sa:4.1,a10:4,a5:3.8,a2:5.5,h:4,g:10,hm:false,rd:2,bb:false,g7:3},
+        {p:"Quinn Hughes",t:"Minnesota Wild",o:"Anaheim Ducks",l:"NHL",s:"Points",ln:1.5,sd:"Under",pr:-205,bk:"DraftKings",bks:{dk:{ln:1.5,pr:-205}},gl:"ANA @ MIN · Fri 8:00pm ET",sa:1.27,a10:1.1,a5:0.6,a2:1,h:7,g:10,hm:true,rd:3,bb:false,g7:2},
+        {p:"Seth Jarvis",t:"Carolina Hurricanes",o:"Colorado Avalanche",l:"NHL",s:"Shots",ln:2.5,sd:"Over",pr:140,bk:"DraftKings",bks:{dk:{ln:2.5,pr:140}},gl:"CAR @ COL · Fri 9:00pm ET",sa:2.5,a10:3.1,a5:2.6,a2:1,h:6,g:10,hm:false,rd:1,bb:true,g7:3},
+        {p:"Jack Eichel",t:"Vegas Golden Knights",o:"New York Islanders",l:"NHL",s:"Points",ln:1.5,sd:"Under",pr:-170,bk:"DraftKings",bks:{dk:{ln:1.5,pr:-170}},gl:"NYI @ VGK · Fri 10:00pm ET",sa:1.2,a10:1.1,a5:0.8,a2:0.5,h:7,g:10,hm:true,rd:2,bb:false,g7:2},
+        {p:"Mitchell Marner",t:"Vegas Golden Knights",o:"New York Islanders",l:"NHL",s:"Assists",ln:0.5,sd:"Over",pr:-140,bk:"DraftKings",bks:{dk:{ln:0.5,pr:-140}},gl:"NYI @ VGK · Fri 10:00pm ET",sa:1,a10:1,a5:0.6,a2:0.5,h:8,g:10,hm:true,rd:2,bb:false,g7:2}
       ];
       var LEAGUE_LABEL = { NBA: "NBA", NFL: "NFL", NHL: "NHL", NCAAM: "Men's College Basketball", NCAAW: "Women's College Basketball" };
 
       /* =====================================================================
-         Game context — the same matchup data the main desk's verified board
-         carries for these games (ESPN feed via the desk): season records,
-         the game line, each team's last-five results with scores, the
-         injury report, and team leaders. The Matchup and Injury &
-         Availability analyst verdicts grade from exactly this data, and the
-         Matchups section renders it. Bethune-Cookman @ Iowa is not on the
-         desk's feed, so it carries no context entry — its matchup card and
-         analyst takes say so plainly instead of filling the gap.
-      ===================================================================== */
+   Game context for the Fri Dec 18 slate — season records, the game
+   line, the injury report actually read for each game, and team
+   leaders. The Matchup and Injury & Availability analyst verdicts
+   grade from exactly this data, and the Matchups section renders
+   it. Lines: DraftKings via DunkAPI's Dec 18, 7:05am ET capture
+   for the NBA (FanDuel's rows ride in books.fd); DRatings' Dec 18
+   morning board for the NHL (no DraftKings game line was read for
+   the NHL games, so they carry no books entry and no team pick is
+   computed for them until a verified line lands). Form strips and
+   leader boards were not verified in this build and are empty —
+   the cards say so rather than filling the gap.
+===================================================================== */
       var GAMECTX = {
-        "SF @ LAC · Thu 8:15pm ET": {
-          awayTeam: "San Francisco 49ers", homeTeam: "Los Angeles Chargers",
-          awayAbbr: "SF", homeAbbr: "LAC", awayRec: "12-1", homeRec: "2-11",
-          venue: "SoFi Stadium", spread: "SF -9.5", total: 50.5, mlAway: -552, mlHome: 416, provider: "DraftKings", books:{dk:{spread:"SF -9.5",total:50.5,mlAway:-552,mlHome:416}},
-          formAway: "W 46-40 vs DAL · W 35-10 vs MIN · W 20-17 vs SEA · W 33-23 vs NYG · W 27-12 vs LAR",
-          formHome: "W 23-20 vs BAL · L 27-24 vs NYJ · L 35-10 vs NE · L 20-12 vs TB · W 41-18 vs LV",
-          injuries: [
-            { player: "Daiyan Henley", status: "Out", team: "Los Angeles Chargers" },
-            { player: "Kimani Vidal", status: "Out", team: "Los Angeles Chargers" },
-            { player: "Tre' Harris", status: "Out", team: "Los Angeles Chargers" },
-            { player: "Rashawn Slater", status: "Injured Reserve", team: "Los Angeles Chargers" },
-            { player: "Dominick Puni", status: "Questionable", team: "San Francisco 49ers" },
-            { player: "Dre Greenlaw", status: "Questionable", team: "San Francisco 49ers" },
-            { player: "Deommodore Lenoir", status: "Out", team: "San Francisco 49ers" },
-            { player: "Deebo Samuel Sr.", status: "Questionable", team: "San Francisco 49ers" },
-          ],
-          leaders: [
-            { cat: "Passing Yards", ap: "Brock Purdy", av: "251/352, 3,149 YDS, 29 TD, 5 INT", an: 3149, hp: "Justin Herbert", hv: "206/328, 2,312 YDS, 11 TD, 14 INT", hn: 2312 },
-            { cat: "Rushing Yards", ap: "Christian McCaffrey", av: "171 CAR, 787 YDS, 11 TD", an: 787, hp: "Omarion Hampton", hv: "192 CAR, 764 YDS, 6 TD", hn: 764 },
-            { cat: "Receiving Yards", ap: "George Kittle", av: "55 REC, 724 YDS, 10 TD", an: 724, hp: "Ladd McConkey", hv: "36 REC, 533 YDS, 4 TD", hn: 533 },
-            { cat: "Sacks", ap: "Osa Odighizuwa", av: "6", an: 6, hp: "Khalil Mack", hv: "5", hn: 5 },
-            { cat: "Tackles", ap: "Fred Warner", av: "118", an: 118, hp: "Del'Shawn Phillips", hv: "78", hn: 78 }
-          ]
-        },
-        "ATL @ DEN · Thu 9:00pm ET": {
-          awayTeam: "Atlanta Hawks", homeTeam: "Denver Nuggets",
-          awayAbbr: "ATL", homeAbbr: "DEN", awayRec: "15-10", homeRec: "14-10",
-          venue: "Ball Arena", spread: "DEN -3.5", total: 234.5, mlAway: 149, mlHome: -178, provider: "DraftKings", books:{dk:{spread:"DEN -3.5",total:234.5,mlAway:145,mlHome:-172}},
-          formAway: "L 127-119 vs IND · W 107-98 vs PHI · L 111-97 vs BOS · W 121-114 vs POR · L 124-106 vs PHX",
-          formHome: "L 119-103 vs PHI · W 115-102 vs SAC · L 142-117 vs GS · W 137-123 vs UTAH · W 120-111 vs POR",
-          injuries: [
-            { player: "Spencer Jones", status: "Out", team: "Denver Nuggets" },
-            { player: "Rui Hachimura", status: "Out", team: "Denver Nuggets" },
-            { player: "Derrick Jones Jr.", status: "Out", team: "Denver Nuggets" },
-            { player: "Kris Dunn", status: "Out", team: "Denver Nuggets" },
-            { player: "Mouhamed Gueye", status: "Out", team: "Atlanta Hawks" },
-            { player: "CJ McCollum", status: "Out", team: "Atlanta Hawks" },
-            { player: "Jalen Johnson", status: "Out", team: "Atlanta Hawks" },
-            { player: "Asa Newell", status: "Out", team: "Atlanta Hawks" },
-            { player: "Aaron Wiggins", status: "Out", team: "Atlanta Hawks" },
-            { player: "Henri Veesaar", status: "Out", team: "Atlanta Hawks" }
-          ],
-          leaders: [
-            { cat: "Points", ap: "Nickeil Alexander-Walker", av: "20.3", an: 20.3, hp: "Jamal Murray", hv: "25.6", hn: 25.6 },
-            { cat: "Assists", ap: "Jalen Johnson", av: "6.2", an: 6.2, hp: "Nikola Jokic", hv: "8.8", hn: 8.8 },
-            { cat: "Rebounds", ap: "Jalen Johnson", av: "8.9", an: 8.9, hp: "Nikola Jokic", hv: "10.4", hn: 10.4 }
-          ]
-        },
-        "LA @ PIT · Thu 7:00pm ET": {
-          awayTeam: "Los Angeles Kings", homeTeam: "Pittsburgh Penguins",
-          awayAbbr: "LA", homeAbbr: "PIT", awayRec: "13-16-2", homeRec: "14-18-2",
-          venue: "PPG Paints Arena", spread: "PIT -1.5", total: 6.5, mlAway: 102, mlHome: -122, provider: "DraftKings", books:{dk:{spread:"PIT -1.5",total:6.5,mlAway:102,mlHome:-122}},
-          formAway: "W 4-1 vs UTA · W 6-3 vs SJ · L 5-2 vs SJ · L 3-2 vs VAN · L 3-0 vs DET",
-          formHome: "W 3-2 OT vs SJ · W 5-3 vs CHI · L 2-0 vs FLA · W 2-1 SO vs TB · W 6-2 vs TB",
-          injuries: [
-            { player: "Owen Pickering", status: "Out", team: "Pittsburgh Penguins" },
-            { player: "Egor Chinakhov", status: "Injured Reserve", team: "Pittsburgh Penguins" },
-            { player: "Trevor van Riemsdyk", status: "Injured Reserve", team: "Pittsburgh Penguins" },
-            { player: "Elmer Soderblom", status: "Injured Reserve", team: "Pittsburgh Penguins" },
-            { player: "Ryan Graves", status: "Injured Reserve", team: "Pittsburgh Penguins" }
-          ],
-          leaders: [
-            { cat: "Goals", ap: "Artemi Panarin", av: "13", an: 13, hp: "Tommy Novak", hv: "12", hn: 12 },
-            { cat: "Assists", ap: "Artemi Panarin", av: "20", an: 20, hp: "Erik Karlsson", hv: "25", hn: 25 },
-            { cat: "Points", ap: "Artemi Panarin", av: "33", an: 33, hp: "Evgeni Malkin", hv: "31", hn: 31 }
-          ]
-        },
-        "DET @ WSH · Thu 7:00pm ET": {
-          awayTeam: "Detroit Red Wings", homeTeam: "Washington Capitals",
-          awayAbbr: "DET", homeAbbr: "WSH", awayRec: "11-17-5", homeRec: "18-13-0",
-          venue: "Capital One Arena", spread: "WSH -1.5", total: 6.5, mlAway: 150, mlHome: -180, provider: "DraftKings", books:{dk:{spread:"WSH -1.5",total:6.5,mlAway:150,mlHome:-180}},
-          formAway: "L 6-3 vs BOS · L 7-1 vs NJ · L 5-4 OT vs NYR · L 5-4 SO vs FLA · W 3-0 vs LA",
-          formHome: "W 10-3 vs CGY · W 4-2 vs VAN · W 6-3 vs SEA · W 2-0 vs COL · W 3-1 vs DAL",
-          injuries: [
-            { player: "Jakob Chychrun", status: "Injured Reserve", team: "Washington Capitals" },
-            { player: "Jordan Kyrou", status: "Injured Reserve", team: "Washington Capitals" },
-            { player: "John Gibson", status: "Day-To-Day", team: "Detroit Red Wings" },
-            { player: "Michael Rasmussen", status: "Day-To-Day", team: "Detroit Red Wings" },
-            { player: "Mason Appleton", status: "Injured Reserve", team: "Detroit Red Wings" },
-            { player: "Sam Montembeault", status: "Injured Reserve", team: "Detroit Red Wings" }
-          ],
-          leaders: [
-            { cat: "Goals", ap: "Lucas Raymond", av: "12", an: 12, hp: "Alex Tuch", hv: "16", hn: 16 },
-            { cat: "Assists", ap: "Lucas Raymond", av: "20", an: 20, hp: "Dylan Strome", hv: "19", hn: 19 },
-            { cat: "Points", ap: "Lucas Raymond", av: "32", an: 32, hp: "Cole Hutson", hv: "32", hn: 32 }
-          ]
-        },
-        "DAL @ EDM · Thu 8:00pm ET": {
-          awayTeam: "Dallas Stars", homeTeam: "Edmonton Oilers",
-          awayAbbr: "DAL", homeAbbr: "EDM", awayRec: "20-10-2", homeRec: "24-8-4",
-          venue: "Rogers Place", spread: "EDM -1.5", total: 5.5, mlAway: -102, mlHome: -118, provider: "DraftKings", books:{dk:{spread:"EDM -1.5",total:5.5,mlAway:-102,mlHome:-118}},
-          formAway: "L 4-3 vs SEA · W 5-2 vs VAN · W 3-0 vs TOR · W 8-4 vs STL · L 3-1 vs WSH",
-          formHome: "W 4-2 vs CHI · W 5-1 vs MIN · W 3-1 vs BUF · W 1-0 OT vs OTT · L 4-1 vs MTL",
-          injuries: [
-            { player: "Frederik Andersen", status: "Injured Reserve", team: "Edmonton Oilers" },
-            { player: "Trent Frederic", status: "Day-To-Day", team: "Edmonton Oilers" },
-            { player: "Mattias Janmark", status: "Injured Reserve", team: "Edmonton Oilers" },
-            { player: "Zach Hyman", status: "Injured Reserve", team: "Edmonton Oilers" },
-            { player: "Filip Hallander", status: "Injured Reserve", team: "Edmonton Oilers" },
-            { player: "Tyler Myers", status: "Out", team: "Dallas Stars" },
-            { player: "Radek Faksa", status: "Injured Reserve", team: "Dallas Stars" },
-            { player: "Matt Duchene", status: "Injured Reserve", team: "Dallas Stars" },
-            { player: "Lian Bichsel", status: "Injured Reserve", team: "Dallas Stars" }
-          ],
-          leaders: [
-            { cat: "Goals", ap: "Mikko Rantanen", av: "17", an: 17, hp: "Leon Draisaitl", hv: "29", hn: 29 },
-            { cat: "Assists", ap: "Mikko Rantanen", av: "25", an: 25, hp: "Connor McDavid", hv: "53", hn: 53 },
-            { cat: "Points", ap: "Mikko Rantanen", av: "42", an: 42, hp: "Connor McDavid", hv: "75", hn: 75 }
-          ]
-        },
-        "CAR @ UTA · Thu 9:00pm ET": {
-          awayTeam: "Carolina Hurricanes", homeTeam: "Utah Mammoth",
-          awayAbbr: "CAR", homeAbbr: "UTA", awayRec: "26-4-3", homeRec: "19-13-4",
-          venue: "Delta Center", spread: "UTA +1.5", total: 6.5, mlAway: -198, mlHome: 164, provider: "DraftKings", books:{dk:{spread:"UTA +1.5",total:6.5,mlAway:-198,mlHome:164}},
-          formAway: "W 4-3 OT vs TOR · W 6-0 vs NYR · W 3-2 OT vs NYI · W 4-1 vs BOS · W 8-2 vs CBJ",
-          formHome: "L 4-1 vs LA · W 3-1 vs STL · W 7-1 vs CHI · W 3-2 OT vs COL · L 3-2 OT vs NYI",
-          injuries: [
-            { player: "Mikhail Sergachev", status: "Injured Reserve", team: "Utah Mammoth" },
-            { player: "Michael Carcone", status: "Injured Reserve", team: "Utah Mammoth" },
-            { player: "Maveric Lamoureux", status: "Injured Reserve", team: "Utah Mammoth" }
-          ],
-          leaders: [
-            { cat: "Goals", ap: "Sebastian Aho", av: "18", an: 18, hp: "Logan Cooley", hv: "17", hn: 17 },
-            { cat: "Assists", ap: "Sebastian Aho", av: "27", an: 27, hp: "Clayton Keller", hv: "30", hn: 30 },
-            { cat: "Points", ap: "Sebastian Aho", av: "45", an: 45, hp: "Clayton Keller", hv: "38", hn: 38 }
-          ]
-        },
-        "Grambling @ Duke · Thu 8:00pm ET": {
-          awayTeam: "Grambling Tigers", homeTeam: "Duke Blue Devils",
-          awayAbbr: "GRAM", homeAbbr: "DUKE", awayRec: "6-5", homeRec: "9-2",
-          venue: "Cameron Indoor Stadium", spread: "DUKE -35.5", total: 147.5, mlAway: 7800, mlHome: null, provider: "DraftKings", books:{dk:{spread:"DUKE -35.5",total:147.5,mlAway:7800,mlHome:null}},
-          formAway: "W 70-59 vs USM · L 81-71 vs HOW · L 64-56 vs TNST · W 78-51 vs JVCU · W 81-80 OT vs NOLA",
-          formHome: "W 77-63 vs CONN · W 74-63 vs FLA · W 78-46 vs HARV · W 74-63 vs UGA · W 80-69 vs CAM",
+        "OKC @ CHA · Fri 7:00pm ET": {
+          awayTeam: "Oklahoma City Thunder",
+          homeTeam: "Charlotte Hornets",
+          awayAbbr: "OKC",
+          homeAbbr: "CHA",
+          awayRec: "14-12",
+          homeRec: "8-17",
+          venue: "Spectrum Center",
+          spread: "OKC -4.5",
+          total: 212.5,
+          mlAway: -172,
+          mlHome: 145,
+          provider: "DraftKings (DunkAPI capture, Fri Dec 18, 7:05am ET)",
+          books: {
+            dk: {
+              spread: "OKC -4.5",
+              total: 212.5,
+              mlAway: -172,
+              mlHome: 145
+            },
+            fd: {
+              spread: "OKC -3.5",
+              total: 212.5,
+              mlAway: -172,
+              mlHome: 144
+            }
+          },
           injuries: [],
-          leaders: [
-            { cat: "Points", ap: "Isaiah Howard", av: "14.8", an: 14.8, hp: "Patrick Ngongba II", hv: "13.7", hn: 13.7 },
-            { cat: "Assists", ap: "Dwayne Pierce", av: "4.1", an: 4.1, hp: "Cayden Boozer", hv: "4.2", hn: 4.2 },
-            { cat: "Rebounds", ap: "Mekhi Fitts", av: "6.2", an: 6.2, hp: "Patrick Ngongba II", hv: "6.8", hn: 6.8 }
-          ]
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "NYK @ WSH · Fri 7:00pm ET": {
+          awayTeam: "New York Knicks",
+          homeTeam: "Washington Wizards",
+          awayAbbr: "NYK",
+          homeAbbr: "WSH",
+          awayRec: "15-12",
+          homeRec: "9-18",
+          venue: "Capital One Arena",
+          spread: "NYK -7.5",
+          total: 219.5,
+          mlAway: -263,
+          mlHome: 216,
+          provider: "DraftKings (DunkAPI capture, Fri Dec 18, 7:05am ET)",
+          books: {
+            dk: {
+              spread: "NYK -7.5",
+              total: 219.5,
+              mlAway: -263,
+              mlHome: 216
+            },
+            fd: {
+              spread: "NYK -7.5",
+              total: 219.5,
+              mlAway: -295,
+              mlHome: 240
+            }
+          },
+          injuries: [
+            {
+              player: "Jordan Clarkson",
+              status: "Out",
+              team: "New York Knicks"
+            },
+            {
+              player: "Miles McBride",
+              status: "Out",
+              team: "New York Knicks"
+            },
+            {
+              player: "Mohamed Diawara",
+              status: "Day-To-Day",
+              team: "New York Knicks"
+            },
+            {
+              player: "Jamir Watkins",
+              status: "Out",
+              team: "Washington Wizards"
+            },
+            {
+              player: "Justin Champagnie",
+              status: "Out",
+              team: "Washington Wizards"
+            },
+            {
+              player: "Tristan Vukcevic",
+              status: "Out",
+              team: "Washington Wizards"
+            }
+          ],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "GSW @ TOR · Fri 7:00pm ET": {
+          awayTeam: "Golden State Warriors",
+          homeTeam: "Toronto Raptors",
+          awayAbbr: "GSW",
+          homeAbbr: "TOR",
+          awayRec: "14-12",
+          homeRec: "10-16",
+          venue: "Scotiabank Arena",
+          spread: "TOR -1.5",
+          total: 223.5,
+          mlAway: -105,
+          mlHome: -112,
+          provider: "DraftKings (DunkAPI capture, Fri Dec 18, 7:05am ET)",
+          books: {
+            dk: {
+              spread: "TOR -1.5",
+              total: 223.5,
+              mlAway: -105,
+              mlHome: -112
+            },
+            fd: {
+              spread: "TOR -1.5",
+              total: 223.5,
+              mlAway: -104,
+              mlHome: -112
+            }
+          },
+          injuries: [
+            {
+              player: "Jimmy Butler III",
+              status: "Out",
+              team: "Golden State Warriors"
+            },
+            {
+              player: "Kristaps Porzingis",
+              status: "Out",
+              team: "Golden State Warriors"
+            },
+            {
+              player: "Moses Moody",
+              status: "Out",
+              team: "Golden State Warriors"
+            },
+            {
+              player: "De'Anthony Melton",
+              status: "Day-To-Day",
+              team: "Golden State Warriors"
+            },
+            {
+              player: "Stephen Curry",
+              status: "Day-To-Day",
+              team: "Golden State Warriors"
+            },
+            {
+              player: "Draymond Green",
+              status: "Day-To-Day",
+              team: "Golden State Warriors"
+            },
+            {
+              player: "Collin Murray-Boyles",
+              status: "Out",
+              team: "Toronto Raptors"
+            },
+            {
+              player: "Kawhi Leonard",
+              status: "Out",
+              team: "Toronto Raptors"
+            },
+            {
+              player: "Trayce Jackson-Davis",
+              status: "Out",
+              team: "Toronto Raptors"
+            },
+            {
+              player: "Jamison Battle",
+              status: "Day-To-Day",
+              team: "Toronto Raptors"
+            },
+            {
+              player: "Kevin McCullar Jr.",
+              status: "Day-To-Day",
+              team: "Toronto Raptors"
+            },
+            {
+              player: "Scottie Barnes",
+              status: "Day-To-Day",
+              team: "Toronto Raptors"
+            }
+          ],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "UTA @ BOS · Fri 7:30pm ET": {
+          awayTeam: "Utah Jazz",
+          homeTeam: "Boston Celtics",
+          awayAbbr: "UTA",
+          homeAbbr: "BOS",
+          awayRec: "7-21",
+          homeRec: "19-8",
+          venue: "TD Garden",
+          spread: "BOS -12.5",
+          total: 222.5,
+          mlAway: 449,
+          mlHome: -610,
+          provider: "DraftKings (DunkAPI capture, Fri Dec 18, 7:05am ET)",
+          books: {
+            dk: {
+              spread: "BOS -12.5",
+              total: 222.5,
+              mlAway: 449,
+              mlHome: -610
+            },
+            fd: {
+              spread: "BOS -12.5",
+              total: 223.5,
+              mlAway: 480,
+              mlHome: -650
+            }
+          },
+          injuries: [
+            {
+              player: "Darryn Peterson",
+              status: "Out",
+              team: "Utah Jazz"
+            },
+            {
+              player: "Josh Green",
+              status: "Out",
+              team: "Utah Jazz"
+            },
+            {
+              player: "Payton Pritchard",
+              status: "Questionable",
+              team: "Boston Celtics"
+            },
+            {
+              player: "Derrick White",
+              status: "Day-To-Day",
+              team: "Boston Celtics"
+            },
+            {
+              player: "Paul George",
+              status: "Day-To-Day",
+              team: "Boston Celtics"
+            }
+          ],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "ORL @ BKN · Fri 7:30pm ET": {
+          awayTeam: "Orlando Magic",
+          homeTeam: "Brooklyn Nets",
+          awayAbbr: "ORL",
+          homeAbbr: "BKN",
+          awayRec: "13-12",
+          homeRec: "9-17",
+          venue: "Barclays Center",
+          spread: "ORL -3.5",
+          total: 216.5,
+          mlAway: -148,
+          mlHome: 125,
+          provider: "DraftKings (DunkAPI capture, Fri Dec 18, 7:05am ET)",
+          books: {
+            dk: {
+              spread: "ORL -3.5",
+              total: 216.5,
+              mlAway: -148,
+              mlHome: 125
+            },
+            fd: {
+              spread: "ORL -3.5",
+              total: 214.5,
+              mlAway: -148,
+              mlHome: 126
+            }
+          },
+          injuries: [],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "CLE @ DET · Fri 7:30pm ET": {
+          awayTeam: "Cleveland Cavaliers",
+          homeTeam: "Detroit Pistons",
+          awayAbbr: "CLE",
+          homeAbbr: "DET",
+          awayRec: "11-16",
+          homeRec: "15-11",
+          venue: "Little Caesars Arena",
+          spread: "DET -1.5",
+          total: 222.5,
+          mlAway: -107,
+          mlHome: -110,
+          provider: "DraftKings (DunkAPI capture, Fri Dec 18, 7:05am ET)",
+          books: {
+            dk: {
+              spread: "DET -1.5",
+              total: 222.5,
+              mlAway: -107,
+              mlHome: -110
+            },
+            fd: {
+              spread: "DET -1.5",
+              total: 223.5,
+              mlAway: -108,
+              mlHome: -108
+            }
+          },
+          injuries: [
+            {
+              player: "Paul Reed",
+              status: "Doubtful",
+              team: "Detroit Pistons"
+            },
+            {
+              player: "Isaiah Joe",
+              status: "Day-To-Day",
+              team: "Detroit Pistons"
+            }
+          ],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "LAC @ MIA · Fri 8:00pm ET": {
+          awayTeam: "Los Angeles Clippers",
+          homeTeam: "Miami Heat",
+          awayAbbr: "LAC",
+          homeAbbr: "MIA",
+          awayRec: "5-20",
+          homeRec: "17-9",
+          venue: "Kaseya Center",
+          spread: "MIA -10.5",
+          total: 229.5,
+          mlAway: 349,
+          mlHome: -450,
+          provider: "DraftKings (DunkAPI capture, Fri Dec 18, 7:05am ET)",
+          books: {
+            dk: {
+              spread: "MIA -10.5",
+              total: 229.5,
+              mlAway: 349,
+              mlHome: -450
+            },
+            fd: {
+              spread: "MIA -10.5",
+              total: 228.5,
+              mlAway: 370,
+              mlHome: -480
+            }
+          },
+          injuries: [],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "HOU @ MEM · Fri 8:00pm ET": {
+          awayTeam: "Houston Rockets",
+          homeTeam: "Memphis Grizzlies",
+          awayAbbr: "HOU",
+          homeAbbr: "MEM",
+          awayRec: "20-7",
+          homeRec: "19-9",
+          venue: "FedExForum",
+          spread: "HOU -4.5",
+          total: 222.5,
+          mlAway: -169,
+          mlHome: 142,
+          provider: "DraftKings (DunkAPI capture, Fri Dec 18, 7:05am ET)",
+          books: {
+            dk: {
+              spread: "HOU -4.5",
+              total: 222.5,
+              mlAway: -169,
+              mlHome: 142
+            },
+            fd: {
+              spread: "HOU -4.5",
+              total: 223.5,
+              mlAway: -174,
+              mlHome: 146
+            }
+          },
+          injuries: [
+            {
+              player: "Steven Adams",
+              status: "Questionable",
+              team: "Houston Rockets"
+            }
+          ],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "PHX @ MIL · Fri 8:00pm ET": {
+          awayTeam: "Phoenix Suns",
+          homeTeam: "Milwaukee Bucks",
+          awayAbbr: "PHX",
+          homeAbbr: "MIL",
+          awayRec: "12-14",
+          homeRec: "5-23",
+          venue: "Fiserv Forum",
+          spread: "PHX -6.5",
+          total: 227.5,
+          mlAway: -237,
+          mlHome: 196,
+          provider: "DraftKings (DunkAPI capture, Fri Dec 18, 7:05am ET)",
+          books: {
+            dk: {
+              spread: "PHX -6.5",
+              total: 227.5,
+              mlAway: -237,
+              mlHome: 196
+            },
+            fd: {
+              spread: "PHX -6.5",
+              total: 227.5,
+              mlAway: -245,
+              mlHome: 200
+            }
+          },
+          injuries: [],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "LAL @ MIN · Fri 8:00pm ET": {
+          awayTeam: "Los Angeles Lakers",
+          homeTeam: "Minnesota Timberwolves",
+          awayAbbr: "LAL",
+          homeAbbr: "MIN",
+          awayRec: "20-6",
+          homeRec: "20-8",
+          venue: "Target Center",
+          spread: "MIN -2.5",
+          total: 225.5,
+          mlAway: 114,
+          mlHome: -135,
+          provider: "DraftKings (DunkAPI capture, Fri Dec 18, 7:05am ET)",
+          books: {
+            dk: {
+              spread: "MIN -2.5",
+              total: 225.5,
+              mlAway: 114,
+              mlHome: -135
+            },
+            fd: {
+              spread: "MIN -2.5",
+              total: 225.5,
+              mlAway: 116,
+              mlHome: -136
+            }
+          },
+          injuries: [
+            {
+              player: "Luka Doncic",
+              status: "Day-To-Day",
+              team: "Los Angeles Lakers"
+            },
+            {
+              player: "Bronny James",
+              status: "Day-To-Day",
+              team: "Los Angeles Lakers"
+            },
+            {
+              player: "Cameron Carr",
+              status: "Day-To-Day",
+              team: "Los Angeles Lakers"
+            },
+            {
+              player: "Anthony Edwards",
+              status: "Out",
+              team: "Minnesota Timberwolves"
+            },
+            {
+              player: "Donte DiVincenzo",
+              status: "Out",
+              team: "Minnesota Timberwolves"
+            },
+            {
+              player: "Terrence Shannon Jr.",
+              status: "Out",
+              team: "Minnesota Timberwolves"
+            },
+            {
+              player: "Bones Hyland",
+              status: "Day-To-Day",
+              team: "Minnesota Timberwolves"
+            }
+          ],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "SAC @ NOP · Fri 8:00pm ET": {
+          awayTeam: "Sacramento Kings",
+          homeTeam: "New Orleans Pelicans",
+          awayAbbr: "SAC",
+          homeAbbr: "NOP",
+          awayRec: "3-22",
+          homeRec: "8-20",
+          venue: "Smoothie King Center",
+          spread: "NOP -8.5",
+          total: 232.5,
+          mlAway: 268,
+          mlHome: -333,
+          provider: "DraftKings (DunkAPI capture, Fri Dec 18, 7:05am ET)",
+          books: {
+            dk: {
+              spread: "NOP -8.5",
+              total: 232.5,
+              mlAway: 268,
+              mlHome: -333
+            },
+            fd: {
+              spread: "NOP -8.5",
+              total: 232.5,
+              mlAway: 270,
+              mlHome: -335
+            }
+          },
+          injuries: [],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "CHI @ SAS · Fri 8:00pm ET": {
+          awayTeam: "Chicago Bulls",
+          homeTeam: "San Antonio Spurs",
+          awayAbbr: "CHI",
+          homeAbbr: "SAS",
+          awayRec: "11-15",
+          homeRec: "23-5",
+          venue: "Frost Bank Center",
+          spread: "SAS -13.5",
+          total: 225.5,
+          mlAway: 444,
+          mlHome: -599,
+          provider: "DraftKings (DunkAPI capture, Fri Dec 18, 7:05am ET)",
+          books: {
+            dk: {
+              spread: "SAS -13.5",
+              total: 225.5,
+              mlAway: 444,
+              mlHome: -599
+            },
+            fd: {
+              spread: "SAS -13.5",
+              total: 225.5,
+              mlAway: 440,
+              mlHome: -590
+            }
+          },
+          injuries: [
+            {
+              player: "De'Aaron Fox",
+              status: "Out",
+              team: "San Antonio Spurs"
+            }
+          ],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "CHI @ OTT · Fri 1:00pm ET": {
+          awayTeam: "Chicago Blackhawks",
+          homeTeam: "Ottawa Senators",
+          awayAbbr: "CHI",
+          homeAbbr: "OTT",
+          awayRec: "12-20-2",
+          homeRec: "22-9-5",
+          venue: "PSD Bank Dome, Düsseldorf (NHL Global Series)",
+          spread: "OTT -1.5",
+          total: 5.5,
+          mlAway: 291,
+          mlHome: -345,
+          provider: "DRatings (Fri Dec 18 morning capture)",
+          books: {},
+          injuries: [
+            {
+              player: "Connor Bedard",
+              status: "Injured Reserve",
+              team: "Chicago Blackhawks"
+            },
+            {
+              player: "Bowen Byram",
+              status: "Injured Reserve",
+              team: "Chicago Blackhawks"
+            },
+            {
+              player: "Patrick Kane",
+              status: "Injured Reserve",
+              team: "Chicago Blackhawks"
+            },
+            {
+              player: "William Eklund",
+              status: "Injured Reserve",
+              team: "Ottawa Senators"
+            },
+            {
+              player: "Warren Foegele",
+              status: "Injured Reserve",
+              team: "Ottawa Senators"
+            }
+          ],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "NSH @ NYR · Fri 7:00pm ET": {
+          awayTeam: "Nashville Predators",
+          homeTeam: "New York Rangers",
+          awayAbbr: "NSH",
+          homeAbbr: "NYR",
+          awayRec: "17-10-7",
+          homeRec: "18-15-2",
+          venue: "Madison Square Garden",
+          spread: "NYR -1.5",
+          total: 6.5,
+          mlAway: -110,
+          mlHome: -104,
+          provider: "DRatings (Fri Dec 18 morning capture)",
+          books: {},
+          injuries: [
+            {
+              player: "Igor Shesterkin",
+              status: "Out",
+              team: "New York Rangers"
+            },
+            {
+              player: "Oliver Bjorkstrand",
+              status: "Out",
+              team: "New York Rangers"
+            },
+            {
+              player: "Gabe Perreault",
+              status: "Injured Reserve",
+              team: "New York Rangers"
+            },
+            {
+              player: "Adam Sykora",
+              status: "Out",
+              team: "New York Rangers"
+            },
+            {
+              player: "Joe Veleno",
+              status: "Out",
+              team: "New York Rangers"
+            }
+          ],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "DET @ PHI · Fri 7:00pm ET": {
+          awayTeam: "Detroit Red Wings",
+          homeTeam: "Philadelphia Flyers",
+          awayAbbr: "DET",
+          homeAbbr: "PHI",
+          awayRec: "11-17-5",
+          homeRec: "13-17-6",
+          venue: "Xfinity Mobile Arena",
+          spread: "PHI -1.5",
+          total: 5.5,
+          mlAway: 147,
+          mlHome: -165,
+          provider: "DRatings (Fri Dec 18 morning capture)",
+          books: {},
+          injuries: [
+            {
+              player: "John Gibson",
+              status: "Out",
+              team: "Detroit Red Wings"
+            },
+            {
+              player: "Michael Rasmussen",
+              status: "Out",
+              team: "Detroit Red Wings"
+            },
+            {
+              player: "Mason Appleton",
+              status: "Injured Reserve",
+              team: "Detroit Red Wings"
+            },
+            {
+              player: "Nate Danielson",
+              status: "Day-To-Day",
+              team: "Detroit Red Wings"
+            },
+            {
+              player: "Dan Vladar",
+              status: "Injured Reserve",
+              team: "Philadelphia Flyers"
+            },
+            {
+              player: "Nikita Grebenkin",
+              status: "Out",
+              team: "Philadelphia Flyers"
+            }
+          ],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "SEA @ PIT · Fri 7:00pm ET": {
+          awayTeam: "Seattle Kraken",
+          homeTeam: "Pittsburgh Penguins",
+          awayAbbr: "SEA",
+          homeAbbr: "PIT",
+          awayRec: "15-13-4",
+          homeRec: "14-18-2",
+          venue: "PPG Paints Arena",
+          spread: "PIT -1.5",
+          total: 6.5,
+          mlAway: 158,
+          mlHome: -180,
+          provider: "DRatings (Fri Dec 18 morning capture)",
+          books: {},
+          injuries: [
+            {
+              player: "Jared McCann",
+              status: "Out",
+              team: "Seattle Kraken"
+            },
+            {
+              player: "Blake Lizotte",
+              status: "Out",
+              team: "Pittsburgh Penguins"
+            },
+            {
+              player: "Owen Pickering",
+              status: "Out",
+              team: "Pittsburgh Penguins"
+            },
+            {
+              player: "Ryan Graves",
+              status: "Injured Reserve",
+              team: "Pittsburgh Penguins"
+            },
+            {
+              player: "Egor Chinakhov",
+              status: "Injured Reserve",
+              team: "Pittsburgh Penguins"
+            },
+            {
+              player: "Rickard Rakell",
+              status: "Day-To-Day",
+              team: "Pittsburgh Penguins"
+            }
+          ],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "MTL @ BUF · Fri 7:30pm ET": {
+          awayTeam: "Montreal Canadiens",
+          homeTeam: "Buffalo Sabres",
+          awayAbbr: "MTL",
+          homeAbbr: "BUF",
+          awayRec: "17-12-6",
+          homeRec: "16-13-5",
+          venue: "KeyBank Center",
+          spread: "MTL -1.5",
+          total: 6.5,
+          mlAway: -120,
+          mlHome: 108,
+          provider: "DRatings (Fri Dec 18 morning capture)",
+          books: {},
+          injuries: [
+            {
+              player: "Ivan Demidov",
+              status: "Out",
+              team: "Montreal Canadiens"
+            },
+            {
+              player: "Chris Kreider",
+              status: "Injured Reserve",
+              team: "Montreal Canadiens"
+            },
+            {
+              player: "Kaiden Guhle",
+              status: "Injured Reserve",
+              team: "Montreal Canadiens"
+            },
+            {
+              player: "Matt Grzelcyk",
+              status: "Out",
+              team: "Buffalo Sabres"
+            },
+            {
+              player: "Mattias Samuelsson",
+              status: "Injured Reserve",
+              team: "Buffalo Sabres"
+            },
+            {
+              player: "Noah Ostlund",
+              status: "Injured Reserve",
+              team: "Buffalo Sabres"
+            }
+          ],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "ANA @ MIN · Fri 8:00pm ET": {
+          awayTeam: "Anaheim Ducks",
+          homeTeam: "Minnesota Wild",
+          awayAbbr: "ANA",
+          homeAbbr: "MIN",
+          awayRec: "17-16-3",
+          homeRec: "23-7-6",
+          venue: "Grand Casino Arena",
+          spread: "MIN -1.5",
+          total: 6.5,
+          mlAway: 160,
+          mlHome: -180,
+          provider: "DRatings (Fri Dec 18 morning capture)",
+          books: {},
+          injuries: [
+            {
+              player: "Troy Terry",
+              status: "Out",
+              team: "Anaheim Ducks"
+            },
+            {
+              player: "Jeff Malott",
+              status: "Injured Reserve",
+              team: "Anaheim Ducks"
+            },
+            {
+              player: "Tim Washe",
+              status: "Injured Reserve",
+              team: "Anaheim Ducks"
+            },
+            {
+              player: "Kirill Kaprizov",
+              status: "Injured Reserve",
+              team: "Minnesota Wild"
+            },
+            {
+              player: "Yakov Trenin",
+              status: "Injured Reserve",
+              team: "Minnesota Wild"
+            }
+          ],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "CAR @ COL · Fri 9:00pm ET": {
+          awayTeam: "Carolina Hurricanes",
+          homeTeam: "Colorado Avalanche",
+          awayAbbr: "CAR",
+          homeAbbr: "COL",
+          awayRec: "26-4-3",
+          homeRec: "21-9-4",
+          venue: "Ball Arena",
+          spread: "CAR -1.5",
+          total: 6.5,
+          mlAway: -122,
+          mlHome: 109,
+          provider: "DRatings (Fri Dec 18 morning capture)",
+          books: {},
+          injuries: [
+            {
+              player: "Nathan MacKinnon",
+              status: "Injured Reserve",
+              team: "Colorado Avalanche"
+            },
+            {
+              player: "Mackenzie Blackwood",
+              status: "Out",
+              team: "Colorado Avalanche"
+            },
+            {
+              player: "Trent Miner",
+              status: "Out",
+              team: "Colorado Avalanche"
+            },
+            {
+              player: "Logan O'Connor",
+              status: "Out",
+              team: "Colorado Avalanche"
+            },
+            {
+              player: "Josh Manson",
+              status: "Injured Reserve",
+              team: "Colorado Avalanche"
+            }
+          ],
+          formAway: "",
+          formHome: "",
+          leaders: []
+        },
+        "NYI @ VGK · Fri 10:00pm ET": {
+          awayTeam: "New York Islanders",
+          homeTeam: "Vegas Golden Knights",
+          awayAbbr: "NYI",
+          homeAbbr: "VGK",
+          awayRec: "15-12-7",
+          homeRec: "19-8-8",
+          venue: "T-Mobile Arena",
+          spread: "VGK -1.5",
+          total: 6,
+          mlAway: 155,
+          mlHome: -175,
+          provider: "DRatings (Fri Dec 18 morning capture)",
+          books: {},
+          injuries: [
+            {
+              player: "Ryan Pulock",
+              status: "Out",
+              team: "New York Islanders"
+            },
+            {
+              player: "Anthony Duclair",
+              status: "Injured Reserve",
+              team: "New York Islanders"
+            },
+            {
+              player: "Victor Olofsson",
+              status: "Day-To-Day",
+              team: "Vegas Golden Knights"
+            }
+          ],
+          formAway: "",
+          formHome: "",
+          leaders: []
         }
       };
 
       /* =====================================================================
-         Market wire — opening line vs current line for every game on the
-         slate, plus the public betting splits when a check has actually
-         read them (source and read time ride on the entry; a game whose
-         splits have not been read carries splits: null and its card says
-         "not read yet" — splits are never estimated or invented).
-         openSpread/openTotal are captured the first time a refresh sees
-         the game and never move afterward; curSpread/curTotal track the
-         stored DraftKings line in GAMECTX books. The SF @ LAC entry is
-         seeded with the verified Dec 17 facts as the worked example of a
-         REVERSE move (the Chargers +10.5 case — see the End of Day
-         addendum): every other game starts with its stored current line
-         and no opener, because no opener was captured for it.
-      ===================================================================== */
-      var MARKET = {};
-      /* Reset by the End of Day review for Thu Dec 17, 2026: every Dec 17 game is final and none is on the new day's slate, so all entries were dropped. The refresh and books jobs capture the new day's opens fresh - no finished game's opener, current line or splits carries into a new day, and no opener is invented to fill the gap. */
+   Market wire — opening line vs current line for every game on the
+   slate, plus the public betting splits when a check has actually
+   read them (source and read time ride on the entry; a game whose
+   splits have not been read carries splits: null and its card says
+   "not read yet" — splits are never estimated or invented).
+   openSpread/openTotal are captured the first time a check sees
+   the game and never move afterward; curSpread/curTotal track the
+   stored line in GAMECTX. The Fri Dec 18 entries were seeded at
+   the new-day build (7:24am ET) with the opener set to the first
+   capture — the DraftKings line via DunkAPI for the NBA, the
+   DRatings line for the NHL — so open = current until a later
+   check moves the current line.
+===================================================================== */
+      var MARKET = {
+        "OKC @ CHA · Fri 7:00pm ET": {
+          openSpread: "OKC -4.5",
+          openTotal: 212.5,
+          curSpread: "OKC -4.5",
+          curTotal: 212.5,
+          splits: null
+        },
+        "NYK @ WSH · Fri 7:00pm ET": {
+          openSpread: "NYK -7.5",
+          openTotal: 219.5,
+          curSpread: "NYK -7.5",
+          curTotal: 219.5,
+          splits: null
+        },
+        "GSW @ TOR · Fri 7:00pm ET": {
+          openSpread: "TOR -1.5",
+          openTotal: 223.5,
+          curSpread: "TOR -1.5",
+          curTotal: 223.5,
+          splits: null
+        },
+        "UTA @ BOS · Fri 7:30pm ET": {
+          openSpread: "BOS -12.5",
+          openTotal: 222.5,
+          curSpread: "BOS -12.5",
+          curTotal: 222.5,
+          splits: null
+        },
+        "ORL @ BKN · Fri 7:30pm ET": {
+          openSpread: "ORL -3.5",
+          openTotal: 216.5,
+          curSpread: "ORL -3.5",
+          curTotal: 216.5,
+          splits: null
+        },
+        "CLE @ DET · Fri 7:30pm ET": {
+          openSpread: "DET -1.5",
+          openTotal: 222.5,
+          curSpread: "DET -1.5",
+          curTotal: 222.5,
+          splits: null
+        },
+        "LAC @ MIA · Fri 8:00pm ET": {
+          openSpread: "MIA -10.5",
+          openTotal: 229.5,
+          curSpread: "MIA -10.5",
+          curTotal: 229.5,
+          splits: null
+        },
+        "HOU @ MEM · Fri 8:00pm ET": {
+          openSpread: "HOU -4.5",
+          openTotal: 222.5,
+          curSpread: "HOU -4.5",
+          curTotal: 222.5,
+          splits: null
+        },
+        "PHX @ MIL · Fri 8:00pm ET": {
+          openSpread: "PHX -6.5",
+          openTotal: 227.5,
+          curSpread: "PHX -6.5",
+          curTotal: 227.5,
+          splits: null
+        },
+        "LAL @ MIN · Fri 8:00pm ET": {
+          openSpread: "MIN -2.5",
+          openTotal: 225.5,
+          curSpread: "MIN -2.5",
+          curTotal: 225.5,
+          splits: null
+        },
+        "SAC @ NOP · Fri 8:00pm ET": {
+          openSpread: "NOP -8.5",
+          openTotal: 232.5,
+          curSpread: "NOP -8.5",
+          curTotal: 232.5,
+          splits: null
+        },
+        "CHI @ SAS · Fri 8:00pm ET": {
+          openSpread: "SAS -13.5",
+          openTotal: 225.5,
+          curSpread: "SAS -13.5",
+          curTotal: 225.5,
+          splits: null
+        },
+        "CHI @ OTT · Fri 1:00pm ET": {
+          openSpread: "OTT -1.5",
+          openTotal: 5.5,
+          curSpread: "OTT -1.5",
+          curTotal: 5.5,
+          splits: null
+        },
+        "NSH @ NYR · Fri 7:00pm ET": {
+          openSpread: "NYR -1.5",
+          openTotal: 6.5,
+          curSpread: "NYR -1.5",
+          curTotal: 6.5,
+          splits: null
+        },
+        "DET @ PHI · Fri 7:00pm ET": {
+          openSpread: "PHI -1.5",
+          openTotal: 5.5,
+          curSpread: "PHI -1.5",
+          curTotal: 5.5,
+          splits: null
+        },
+        "SEA @ PIT · Fri 7:00pm ET": {
+          openSpread: "PIT -1.5",
+          openTotal: 6.5,
+          curSpread: "PIT -1.5",
+          curTotal: 6.5,
+          splits: null
+        },
+        "MTL @ BUF · Fri 7:30pm ET": {
+          openSpread: "MTL -1.5",
+          openTotal: 6.5,
+          curSpread: "MTL -1.5",
+          curTotal: 6.5,
+          splits: null
+        },
+        "ANA @ MIN · Fri 8:00pm ET": {
+          openSpread: "MIN -1.5",
+          openTotal: 6.5,
+          curSpread: "MIN -1.5",
+          curTotal: 6.5,
+          splits: null
+        },
+        "CAR @ COL · Fri 9:00pm ET": {
+          openSpread: "CAR -1.5",
+          openTotal: 6.5,
+          curSpread: "CAR -1.5",
+          curTotal: 6.5,
+          splits: null
+        },
+        "NYI @ VGK · Fri 10:00pm ET": {
+          openSpread: "VGK -1.5",
+          openTotal: 6,
+          curSpread: "VGK -1.5",
+          curTotal: 6,
+          splits: null
+        }
+      };
 
       /* =====================================================================
          History vs opponent — head-to-head meetings (this season and last,
@@ -3891,58 +4418,10 @@
        }
       };
       var EOD = {
-        "status": "reviewed",
-        "dayLabel": "Thu Dec 17, 2026",
+        "status": "waiting",
+        "dayLabel": "Fri Dec 18, 2026",
         "waitingNote": "Tonight's review lands after the final whistle - the End of Day analyst grades every pick against the final box scores, explains each miss, and posts what the desk is changing.",
-        "patterns": [
-          {
-            "text": "NFL Less/Under group opposed until it posts a winning day: 2 hits, 7 misses on Dec 17 (only McConkey and Mitchell, by 0.5, hit).",
-            "match": {
-              "league": "NFL",
-              "side": "Less"
-            },
-            "verdict": "oppose",
-            "hits": 2,
-            "misses": 7,
-            "note": "NFL Less/Under group went 2-7 on Dec 17 (Herbert, Hampton, Purdy, Evans, Johnston, McCaffrey, Kolar missed; McConkey and Mitchell hit) - the End of Day desk opposes NFL Less/Unders until the group posts a winning day."
-          },
-          {
-            "text": "NCAAM Points Under/Less opposed: 0 hits, 3 misses on Dec 17 (Sarr, Blackwell, Sage).",
-            "match": {
-              "league": "NCAAM",
-              "stat": "Points",
-              "side": "Under"
-            },
-            "verdict": "oppose",
-            "hits": 0,
-            "misses": 3,
-            "note": "NCAAM Points Unders/Lesses went 0-3 on Dec 17 (Sarr 12 vs 10.5, Blackwell 18 vs 13.5, Sage 13 vs 11.5) - opposed until the group posts a winning day."
-          },
-          {
-            "text": "NBA Points Less opposed when the Usage desk flags elevated minutes, and discounted generally after a 1-3 night (only Dort, by 0.5, hit).",
-            "match": {
-              "league": "NBA",
-              "stat": "Points",
-              "side": "Less"
-            },
-            "verdict": "oppose",
-            "hits": 1,
-            "misses": 3,
-            "note": "NBA Points Lesses went 1-3 on Dec 17 (Alexander-Walker 32, Jokic 29, Murray 33 missed; Dort 11 hit by 0.5) - opposed, double weight when Usage flags the player's minutes rising."
-          },
-          {
-            "text": "NHL Shots Over supported: 2 hits, 1 miss on Dec 17, and the miss was an ejection.",
-            "match": {
-              "league": "NHL",
-              "stat": "Shots",
-              "side": "Over"
-            },
-            "verdict": "support",
-            "hits": 2,
-            "misses": 1,
-            "note": "NHL Shots Overs went 2-1 on Dec 17 (Seider 3 vs 1.5, Robertson 3 vs 2.5 hit; Jarvis 0 after a second-period ejection) - supported; ejection misses are availability events."
-          }
-        ],
+        "patterns": [],
         "adjustments": [
           "Market input on team picks (from the Dec 17 Chargers +10.5 addendum): team-pick grading records each game's opening spread vs current spread and the direction of the move; a spread move of 2+ points toward a team carrying a minority of public bets (reverse line movement) is a graded input for that team's spread call, and at minimum caps confidence in laying the favorite.",
           "Usage oppose counts double on Less plays: a Less the Usage desk opposes (teammate absences raising the player's minutes and shots) is barred from Best Picks anchor legs (sizes 3-5) until two straight clean days. (Dec 17: Alexander-Walker Less was opposed pregame and missed by 10.5.)",
@@ -3997,630 +4476,7 @@
             "misses": 1,
             "note": "NHL Shots Overs went 2-1 on Dec 17 (Seider 3 vs 1.5, Robertson 3 vs 2.5 hit; Jarvis 0 after a second-period ejection) - supported; ejection misses are availability events."
           }
-        ],
-        "review": {
-          "date": "Thu Dec 17, 2026",
-          "record": {
-            "hits": 12,
-            "misses": 20
-          },
-          "byLeague": {
-            "NFL": {
-              "hits": 2,
-              "misses": 9
-            },
-            "NBA": {
-              "hits": 5,
-              "misses": 4
-            },
-            "NHL": {
-              "hits": 4,
-              "misses": 3
-            },
-            "NCAAM": {
-              "hits": 1,
-              "misses": 4
-            }
-          },
-          "sets": [
-            {
-              "name": "Best Picks 3",
-              "result": "0 of 3 legs hit (Herbert Less, Hampton Less, Allen Over all missed) - set lost"
-            },
-            {
-              "name": "Best Picks 4",
-              "result": "0 of 4 legs hit - set lost"
-            },
-            {
-              "name": "Best Picks 5",
-              "result": "1 of 5 legs hit (only Wiggins Less) - set lost"
-            },
-            {
-              "name": "Best Picks 6",
-              "result": "2 of 6 legs hit - set lost"
-            },
-            {
-              "name": "Best Picks 7",
-              "result": "3 of 7 legs hit - set lost"
-            },
-            {
-              "name": "Best Picks 8",
-              "result": "4 of 8 legs hit - set lost"
-            },
-            {
-              "name": "Best Picks 9",
-              "result": "5 of 9 legs hit - set lost"
-            },
-            {
-              "name": "20-pick lottery",
-              "result": "9 of 20 legs hit - set lost"
-            }
-          ],
-          "results": [
-            {
-              "player": "Justin Herbert",
-              "stat": "Pass+Rush Yards",
-              "side": "Less",
-              "line": 248.5,
-              "actual": 299,
-              "hit": false,
-              "cause": "Finished 50.5 over the line: 291 passing on 45 attempts plus 8 rushing. San Francisco led 31-7 into the fourth, so Herbert threw all night chasing the game, and 14 of Los Angeles' 21 points came in the final 1:48 against backups. His last-2 average (266) was already over this line; the 221.3 season average graded it 95 anyway."
-            },
-            {
-              "player": "Omarion Hampton",
-              "stat": "Receiving Yards",
-              "side": "Less",
-              "line": 8.5,
-              "actual": 22,
-              "hit": false,
-              "cause": "22 receiving yards on 4 catches (5 targets) - 13.5 over the line. Herbert checked down to Hampton all night; the Less needed his receiving role to stay at his 7.2 season average and it nearly tripled."
-            },
-            {
-              "player": "George Kittle",
-              "stat": "Receiving Yards",
-              "side": "Over",
-              "line": 53.5,
-              "actual": 38,
-              "hit": false,
-              "cause": "38 yards on 4 catches (6 targets) - 15.5 short. Purdy spread it around (McCaffrey 113 and Evans 106 receiving yards) and San Francisco led 31-7, so Kittle's volume stopped early; the line had also moved against the Over, from the graded 53.5 to 55.5 at DraftKings/PrizePicks."
-            },
-            {
-              "player": "Brock Purdy",
-              "stat": "Pass Attempts",
-              "side": "Less",
-              "line": 30,
-              "actual": 33,
-              "hit": false,
-              "cause": "33 attempts - 3 over the line. Purdy was efficient (24/33, 327 yards, 3 TD) but 33 attempts is 33 attempts: the Less needed a run-heavy blowout script and San Francisco kept throwing while building the 28-7 lead."
-            },
-            {
-              "player": "Keenan Allen",
-              "stat": "Receiving Yards",
-              "side": "Over",
-              "line": 29.5,
-              "actual": 13,
-              "hit": false,
-              "cause": "13 yards on 2 catches (3 targets) - 16.5 short. Allen was a minor part of Los Angeles's passing game (San Francisco's McCaffrey 113, Evans 106, Samuel 51 and Kittle 38 all out-gained him) despite a 45.5 season average; the targets never came."
-            },
-            {
-              "player": "Mike Evans",
-              "stat": "Receiving Yards",
-              "side": "Under",
-              "line": 55.5,
-              "actual": 106,
-              "hit": false,
-              "cause": "106 yards on 5 catches (7 targets) - 50.5 over the line, nearly double it. Evans was Purdy's deep threat (long of 42) in a 434-yard San Francisco offense; the Under treated his 64.0 season average as support when it was the warning."
-            },
-            {
-              "player": "Ladd McConkey",
-              "stat": "Receiving Yards",
-              "side": "Under",
-              "line": 63.5,
-              "actual": 33,
-              "hit": true
-            },
-            {
-              "player": "Quentin Johnston",
-              "stat": "Receiving Yards",
-              "side": "Under",
-              "line": 42.5,
-              "actual": 62,
-              "hit": false,
-              "cause": "62 yards on 6 catches (9 targets) - 19.5 over. Johnston was Herbert's most-targeted wideout in the comeback script; his last-2 average of 77.5 was on the board and pointed exactly this way."
-            },
-            {
-              "player": "Keaton Mitchell",
-              "stat": "Rushing Yards",
-              "side": "Under",
-              "line": 6.5,
-              "actual": 6,
-              "hit": true
-            },
-            {
-              "player": "Christian McCaffrey",
-              "stat": "Receptions",
-              "side": "Less",
-              "line": 4,
-              "actual": 7,
-              "hit": false,
-              "cause": "7 catches on 7 targets for 113 yards and a TD - 3 over the Less line of 4. McCaffrey was San Francisco's leading receiver, not just its back; the Less needed a ground win and Purdy threw for 313 net yards instead."
-            },
-            {
-              "player": "Charlie Kolar",
-              "stat": "Receiving Yards",
-              "side": "Less",
-              "line": 9.5,
-              "actual": 52,
-              "hit": false,
-              "cause": "52 yards on 5 catches (6 targets) with a TD - 42.5 over the line, the night's worst miss by margin. Kolar was priced off a 15.2-yard season average with a 7.6 last-5, and took the snaps and targets the grade assumed would go elsewhere."
-            },
-            {
-              "player": "Nickeil Alexander-Walker",
-              "stat": "Points",
-              "side": "Less",
-              "line": 21.5,
-              "actual": 32,
-              "hit": false,
-              "cause": "32 points in 33 minutes (10/23, five 3s, 7/7 FT) - 10.5 over. The Usage desk opposed this Less before tip: with Jalen Johnson, CJ McCollum and Aaron Wiggins on Atlanta's Out list, Alexander-Walker's minutes and shots were always going up, and he scored 10 in the fourth as Atlanta rallied from 19 down to win 122-115. The desk graded it 95 anyway."
-            },
-            {
-              "player": "Aaron Wiggins",
-              "stat": "Points+Rebounds+Assists",
-              "side": "Less",
-              "line": 22.5,
-              "actual": 3,
-              "hit": true
-            },
-            {
-              "player": "Kingston Flemings",
-              "stat": "Points+Rebounds+Assists",
-              "side": "Less",
-              "line": 22.5,
-              "actual": 28,
-              "hit": false,
-              "cause": "28 PRA (19 points, 6 rebounds, 3 assists) in 35 minutes - 5.5 over. Flemings played starter's minutes in the comeback, and his last-2 average (31.5) was already over this line; the Less leaned on his 15.8 season average instead."
-            },
-            {
-              "player": "Onyeka Okongwu",
-              "stat": "Rebounds+Assists",
-              "side": "Less",
-              "line": 11.5,
-              "actual": 10,
-              "hit": true
-            },
-            {
-              "player": "Nikola Jokic",
-              "stat": "Points",
-              "side": "Less",
-              "line": 25.5,
-              "actual": 29,
-              "hit": false,
-              "cause": "29 points in 39 minutes (12/20) - 3.5 over. Denver led by 19 and Jokic played his full load in a game that stayed live to the end (122-115); the Less needed a blowout either way to cut his minutes and got a comeback instead."
-            },
-            {
-              "player": "Dyson Daniels",
-              "stat": "Rebounds",
-              "side": "More",
-              "line": 8.5,
-              "actual": 11,
-              "hit": true
-            },
-            {
-              "player": "Cam Johnson",
-              "stat": "Rebounds",
-              "side": "Less",
-              "line": 3.5,
-              "actual": 3,
-              "hit": true
-            },
-            {
-              "player": "Jamal Murray",
-              "stat": "Points",
-              "side": "Less",
-              "line": 24.5,
-              "actual": 33,
-              "hit": false,
-              "cause": "33 points with 10 assists in 39 minutes (11/27, 7/7 FT) - 8.5 over. Same script as Jokic: Denver's stars played 39 minutes each in a close loss, and Murray's 25.6 season average was already over the line the Less was sold at."
-            },
-            {
-              "player": "Luguentz Dort",
-              "stat": "Points",
-              "side": "Less",
-              "line": 11.5,
-              "actual": 11,
-              "hit": true
-            },
-            {
-              "player": "Artemi Panarin",
-              "stat": "Assists",
-              "side": "More",
-              "line": 0.5,
-              "actual": 1,
-              "hit": true
-            },
-            {
-              "player": "Moritz Seider",
-              "stat": "Shots",
-              "side": "Over",
-              "line": 1.5,
-              "actual": 3,
-              "hit": true
-            },
-            {
-              "player": "Jason Robertson",
-              "stat": "Shots",
-              "side": "Over",
-              "line": 2.5,
-              "actual": 3,
-              "hit": true
-            },
-            {
-              "player": "Andrei Svechnikov",
-              "stat": "Shots",
-              "side": "Under",
-              "line": 2.5,
-              "actual": 2,
-              "hit": true
-            },
-            {
-              "player": "Seth Jarvis",
-              "stat": "Shots",
-              "side": "Over",
-              "line": 2.5,
-              "actual": 0,
-              "hit": false,
-              "cause": "0 shots in 7:22 of ice time - Jarvis was ejected at 3:49 of the second period (five-minute boarding major plus a game misconduct on Andrew Peeke), and the major produced Utah's only goal in a 1-0 game. Not a performance miss: an availability event no grade can price, logged so the pattern book does not count it against Shots Overs."
-            },
-            {
-              "player": "Connor McDavid",
-              "stat": "Points",
-              "side": "Less",
-              "line": 1.5,
-              "actual": 3,
-              "hit": false,
-              "cause": "3 points (2 goals, 1 assist) in 23:21 - 1.5 over the Less. McDavid extended his point streak to 13 games in a 5-1 win; the Less bet against the league's points leader (78 points) having a multi-point night at home, on a night Draisaitl put up 4 points through him."
-            },
-            {
-              "player": "Sebastian Aho",
-              "stat": "Assists",
-              "side": "More",
-              "line": 0.5,
-              "actual": 0,
-              "hit": false,
-              "cause": "0 assists - Carolina was shut out 1-0 by Karel Vejmelka (29 saves), so no Hurricane recorded a point of any kind. Aho had 2 shots and a breakaway Vejmelka stopped; the More needed one Carolina goal and the team scored none."
-            },
-            {
-              "player": "Joaquim Boumtje Boumtje",
-              "stat": "Rebounds",
-              "side": "Under",
-              "line": 7.5,
-              "actual": 8,
-              "hit": false,
-              "cause": "8 rebounds - over by 0.5, and he was Duke's leading rebounder in a game Duke won 47-25 on the glass with 23 offensive rebounds. The Under priced his 5.9 season average; a +22 rebounding-margin blowout created extra chances for the whole frontcourt."
-            },
-            {
-              "player": "Tate Sage",
-              "stat": "Points",
-              "side": "Less",
-              "line": 11.5,
-              "actual": 13,
-              "hit": false,
-              "cause": "13 points in 27 minutes - 1.5 over. Sage hit three straight 3-pointers to open the second half (Iowa's first 9 points after halftime) in a 66-58 win; a role player's hot five minutes beat a line set 2.3 points over his 9.2 average."
-            },
-            {
-              "player": "Dame Sarr",
-              "stat": "Points",
-              "side": "Under",
-              "line": 10.5,
-              "actual": 12,
-              "hit": false,
-              "cause": "12 points - 1.5 over. Duke put six players in double figures in a 99-64 blowout; balanced scoring in a 35-point win is exactly the script that beats individual Unders on the favorite's rotation."
-            },
-            {
-              "player": "John Blackwell",
-              "stat": "Points",
-              "side": "Under",
-              "line": 13.5,
-              "actual": 18,
-              "hit": false,
-              "cause": "18 points on 6/12 (four 3s) - 4.5 over, Duke's leading scorer for the second straight game. His last-2 average (17) was already over the line on the board; the Under followed his 11.9 season average against the current form."
-            },
-            {
-              "player": "Isaia Howard",
-              "stat": "Rebounds+Assists",
-              "side": "More",
-              "line": 6.5,
-              "actual": 9,
-              "hit": true
-            }
-          ],
-          "teamRecord": {
-            "hits": 19,
-            "misses": 9
-          },
-          "teamResults": [
-            {
-              "game": "SF @ LAC · Thu 8:15pm ET",
-              "kind": "winner",
-              "pick": "San Francisco 49ers",
-              "line": null,
-              "result": "Final: San Francisco 49ers 31, Los Angeles Chargers 21",
-              "hit": true
-            },
-            {
-              "game": "SF @ LAC · Thu 8:15pm ET",
-              "kind": "spread",
-              "pick": "San Francisco 49ers",
-              "line": -9.5,
-              "result": "Final: San Francisco 49ers 31, Los Angeles Chargers 21 - SF covered the desk's stored -9.5 by 0.5. Addendum (Denzel, Dec 17): the published best bet was Chargers +10.5 (DK Network, TheSpread.com, FOX/OutKick), built on reverse line movement - SF opened -12.5/-13.5, roughly 85% of public tickets were on SF, yet the line moved toward Los Angeles to -10.5 (the desk's own DK feed showed -9.5) - plus the key-number value of +10.5 and the Chargers' 41-point Week 14 game. The desk missed that case because its team-pick grading used team stats/splits only, with no opening-line, line-movement or betting-splits input. Both numbers middled: +10.5 covered too (LAC lost by 10). Honest limit: SF covered for 58 minutes and the +10.5 cover needed a garbage-time TD plus 2-point conversion at 1:48 and a blocked-FG return TD at 1:18 - a process lesson, not a results claim.",
-              "hit": true
-            },
-            {
-              "game": "SF @ LAC · Thu 8:15pm ET",
-              "kind": "total",
-              "pick": "Over",
-              "line": 50.5,
-              "result": "Final: San Francisco 49ers 31, Los Angeles Chargers 21 - combined 52",
-              "hit": true
-            },
-            {
-              "game": "ATL @ DEN · Thu 9:00pm ET",
-              "kind": "winner",
-              "pick": "Atlanta Hawks",
-              "line": null,
-              "result": "Final: Atlanta Hawks 122, Denver Nuggets 115",
-              "hit": true
-            },
-            {
-              "game": "ATL @ DEN · Thu 9:00pm ET",
-              "kind": "spread",
-              "pick": "Atlanta Hawks",
-              "line": 3.5,
-              "result": "Final: Atlanta Hawks 122, Denver Nuggets 115 - Atlanta won outright",
-              "hit": true
-            },
-            {
-              "game": "ATL @ DEN · Thu 9:00pm ET",
-              "kind": "total",
-              "pick": "Under",
-              "line": 234.5,
-              "result": "Final: Atlanta Hawks 122, Denver Nuggets 115 - combined 237",
-              "hit": false,
-              "cause": "Combined 237 - over by 2.5. Atlanta rallied from 19 down and scored 35 and 31 in the last two quarters; the splits model projected a slower Denver home game and got a 122-115 track meet."
-            },
-            {
-              "game": "LA @ PIT · Thu 7:00pm ET",
-              "kind": "winner",
-              "pick": "Los Angeles Kings",
-              "line": null,
-              "result": "Final: Los Angeles Kings 3, Pittsburgh Penguins 2 (OT)",
-              "hit": true
-            },
-            {
-              "game": "LA @ PIT · Thu 7:00pm ET",
-              "kind": "spread",
-              "pick": "Los Angeles Kings",
-              "line": 1.5,
-              "result": "Final: Los Angeles Kings 3, Pittsburgh Penguins 2 (OT)",
-              "hit": true
-            },
-            {
-              "game": "LA @ PIT · Thu 7:00pm ET",
-              "kind": "total",
-              "pick": "Under",
-              "line": 6.5,
-              "result": "Final: Los Angeles Kings 3, Pittsburgh Penguins 2 (OT) - combined 5",
-              "hit": true
-            },
-            {
-              "game": "DET @ WSH · Thu 7:00pm ET",
-              "kind": "winner",
-              "pick": "Washington Capitals",
-              "line": null,
-              "result": "Final: Detroit Red Wings 4, Washington Capitals 1",
-              "hit": false,
-              "cause": "Detroit won 4-1 in Washington, scoring on its first two shots (1:18 and 3:25) and ending the Capitals' five-game win streak; Michal Postava stopped 23 of 24."
-            },
-            {
-              "game": "DET @ WSH · Thu 7:00pm ET",
-              "kind": "spread",
-              "pick": "Detroit Red Wings",
-              "line": 1.5,
-              "result": "Final: Detroit Red Wings 4, Washington Capitals 1",
-              "hit": true
-            },
-            {
-              "game": "DET @ WSH · Thu 7:00pm ET",
-              "kind": "total",
-              "pick": "Over",
-              "line": 6.5,
-              "result": "Final: Detroit Red Wings 4, Washington Capitals 1 - combined 5",
-              "hit": false,
-              "cause": "5 total goals - under by 1.5. Both goalies were sharp (Postava 23 saves, Thompson 19) and neither power play scored."
-            },
-            {
-              "game": "DAL @ EDM · Thu 8:00pm ET",
-              "kind": "winner",
-              "pick": "Dallas Stars",
-              "line": null,
-              "result": "Final: Dallas Stars 1, Edmonton Oilers 5",
-              "hit": false,
-              "cause": "Edmonton won 5-1 at home; the model's low-grade Dallas lean (49) ran into Draisaitl (2 goals, 2 assists) and McDavid (2 goals, 1 assist)."
-            },
-            {
-              "game": "DAL @ EDM · Thu 8:00pm ET",
-              "kind": "spread",
-              "pick": "Dallas Stars",
-              "line": 1.5,
-              "result": "Final: Dallas Stars 1, Edmonton Oilers 5",
-              "hit": false,
-              "cause": "Dallas lost by 4 (5-1) - the +1.5 never had a window after Edmonton led 3-0 early in the second period."
-            },
-            {
-              "game": "DAL @ EDM · Thu 8:00pm ET",
-              "kind": "total",
-              "pick": "Over",
-              "line": 5.5,
-              "result": "Final: Dallas Stars 1, Edmonton Oilers 5 - combined 6",
-              "hit": true
-            },
-            {
-              "game": "CAR @ UTA · Thu 9:00pm ET",
-              "kind": "winner",
-              "pick": "Carolina Hurricanes",
-              "line": null,
-              "result": "Final: Carolina Hurricanes 0, Utah Mammoth 1",
-              "hit": false,
-              "cause": "Utah won 1-0 on a power-play goal off Seth Jarvis's boarding major; Karel Vejmelka shut out Carolina on 29 shots."
-            },
-            {
-              "game": "CAR @ UTA · Thu 9:00pm ET",
-              "kind": "spread",
-              "pick": "Utah Mammoth",
-              "line": 1.5,
-              "result": "Final: Carolina Hurricanes 0, Utah Mammoth 1",
-              "hit": true
-            },
-            {
-              "game": "CAR @ UTA · Thu 9:00pm ET",
-              "kind": "total",
-              "pick": "Under",
-              "line": 6.5,
-              "result": "Final: Carolina Hurricanes 0, Utah Mammoth 1 - combined 1",
-              "hit": true
-            },
-            {
-              "game": "Grambling @ Duke · Thu 8:00pm ET",
-              "kind": "winner",
-              "pick": "Duke Blue Devils",
-              "line": null,
-              "result": "Final: Grambling Tigers 64, Duke Blue Devils 99",
-              "hit": true
-            },
-            {
-              "game": "Grambling @ Duke · Thu 8:00pm ET",
-              "kind": "spread",
-              "pick": "Grambling Tigers",
-              "line": 35.5,
-              "result": "Final: Grambling Tigers 64, Duke Blue Devils 99 - Duke won by 35, Grambling covered by 0.5",
-              "hit": true
-            },
-            {
-              "game": "Grambling @ Duke · Thu 8:00pm ET",
-              "kind": "total",
-              "pick": "Under",
-              "line": 147.5,
-              "result": "Final: Grambling Tigers 64, Duke Blue Devils 99 - combined 163",
-              "hit": false,
-              "cause": "Combined 163 - over by 15.5. Duke scored 99 with a season-high 14 threes, and Grambling kept scoring in garbage time (32 in each half)."
-            },
-            {
-              "game": "Jackson State @ Auburn",
-              "kind": "winner",
-              "pick": "Auburn",
-              "line": null,
-              "result": "Final (FanDuel Predicts game): Jackson State 39, Auburn 75",
-              "hit": true
-            },
-            {
-              "game": "Georgia Tech (W) @ North Carolina (W)",
-              "kind": "winner",
-              "pick": "North Carolina (W)",
-              "line": null,
-              "result": "Final (FanDuel Predicts game): Georgia Tech 61, North Carolina 90",
-              "hit": true
-            },
-            {
-              "game": "Georgia Tech (W) @ North Carolina (W)",
-              "kind": "spread",
-              "pick": "North Carolina (W)",
-              "line": -21.5,
-              "result": "Final (FanDuel Predicts game): Georgia Tech 61, North Carolina 90 - UNC won by 29",
-              "hit": true
-            },
-            {
-              "game": "Georgia Tech (W) @ North Carolina (W)",
-              "kind": "total",
-              "pick": "Over",
-              "line": 154.5,
-              "result": "Final (FanDuel Predicts game): Georgia Tech 61, North Carolina 90 - combined 151",
-              "hit": false,
-              "cause": "Combined 151 - under by 3.5. North Carolina won 90-61 wire to wire and the fourth quarter slowed (17-10)."
-            },
-            {
-              "game": "Norfolk State (W) @ Florida (W)",
-              "kind": "winner",
-              "pick": "Florida (W)",
-              "line": null,
-              "result": "Final (FanDuel Predicts game): Norfolk State 53, Florida 88",
-              "hit": true
-            },
-            {
-              "game": "Norfolk State (W) @ Florida (W)",
-              "kind": "spread",
-              "pick": "Florida (W)",
-              "line": -26.5,
-              "result": "Final (FanDuel Predicts game): Norfolk State 53, Florida 88 - Florida won by 35",
-              "hit": true
-            },
-            {
-              "game": "Norfolk State (W) @ Florida (W)",
-              "kind": "total",
-              "pick": "Under",
-              "line": 136.5,
-              "result": "Final (FanDuel Predicts game): Norfolk State 53, Florida 88 - combined 141",
-              "hit": false,
-              "cause": "Combined 141 - over by 4.5. Florida scored 88, its press forcing a pace the Under did not price."
-            }
-          ],
-          "marketNotes": [
-            {
-              "game": "SF @ LAC · Thu 8:15pm ET",
-              "signal": "REVERSE",
-              "note": "REVERSE - right on the closing number. The line moved 3 points toward Los Angeles (open SF -12.5 to the desk's SF -9.5; closed -10.5 at most books) while Los Angeles carried only 15% of spread bets. The side the line moved toward covered the closing spread: Chargers +10.5 cashed in a 31-21 loss. The desk's spread call (SF -9.5) walked into the reverse move and survived only because its feed number was a point better than the close - SF covered -9.5 by 0.5, so both sides of the middle hit. The desk never graded the +10.5 case itself: its team grading had no opening-line, line-movement or splits input (see the Dec 17 addendum)."
-            },
-            {
-              "game": "ATL @ DEN · Thu 9:00pm ET",
-              "signal": "NEUTRAL",
-              "note": "NEUTRAL - no opening spread or betting splits were captured for this game, so there is no market signal to judge against the final (Atlanta 122, Denver 115)."
-            },
-            {
-              "game": "LA @ PIT · Thu 7:00pm ET",
-              "signal": "NEUTRAL",
-              "note": "NEUTRAL - no opening spread or betting splits were captured for this game, so there is no market signal to judge against the final (Los Angeles 3, Pittsburgh 2 OT)."
-            },
-            {
-              "game": "DET @ WSH · Thu 7:00pm ET",
-              "signal": "NEUTRAL",
-              "note": "NEUTRAL - no opening spread or betting splits were captured for this game, so there is no market signal to judge against the final (Detroit 4, Washington 1)."
-            },
-            {
-              "game": "DAL @ EDM · Thu 8:00pm ET",
-              "signal": "NEUTRAL",
-              "note": "NEUTRAL - no opening spread or betting splits were captured for this game, so there is no market signal to judge against the final (Dallas 1, Edmonton 5)."
-            },
-            {
-              "game": "CAR @ UTA · Thu 9:00pm ET",
-              "signal": "NEUTRAL",
-              "note": "NEUTRAL - no opening spread or betting splits were captured for this game, so there is no market signal to judge against the final (Carolina 0, Utah 1)."
-            },
-            {
-              "game": "Grambling @ Duke · Thu 8:00pm ET",
-              "signal": "NEUTRAL",
-              "note": "NEUTRAL - no opening spread or betting splits were captured for this game, so there is no market signal to judge against the final (Grambling 64, Duke 99)."
-            }
-          ],
-          "lessons": [
-            "Props 12-20 vs team calls 19-9: the splits-based team model (spreads 6-1 on the DraftKings slate) massively outperformed prop grading on day one. Prop grades, not team grades, are where the calibration work goes.",
-            "NFL went 2-9 and all three 95-graded NFL legs missed. The SF @ LAC game script (SF up 31-7, then 14 Chargers points in the final 1:48) plus season-average anchoring killed the Lesses: Herbert's last-2 average (266) was over his Less line before kickoff and the board still graded it 95.",
-            "The Usage desk was right before tip on the night's biggest NBA miss: it opposed the Alexander-Walker Less (he scored 32, 10.5 over the line) because Atlanta's Out list guaranteed him minutes. An opposed Less still anchored the board at 95.",
-            "NBA star Lesses are minutes bets first: Jokic (29 points) and Murray (33) both cleared their Less lines because the game stayed close and both played 39 minutes in a 122-115 comeback game.",
-            "NCAAM Unders on a blowout favorite's rotation went 0-3 (Sarr 12, Blackwell 18, Boumtje Boumtje 8 rebounds): Duke won the glass 47-25 and put six players in double figures. Balanced blowouts beat individual Unders.",
-            "NHL Shots Overs were the board's best prop family (Seider 3 and Robertson 3 both cleared; Panarin's assist More hit too) - the only Shots Over miss was Jarvis, ejected at 7:22 of ice time. Keep the family; log ejections as availability events, not performance misses.",
-            "Market: the day's only graded signal, SF @ LAC REVERSE, was right on the closing number - the line moved 3 points toward Los Angeles (15% of bets) and Chargers +10.5 covered. The desk's own SF -9.5 also covered by 0.5, so both sides of the middle cashed; the process gap (no open/move/splits input on team picks) is the lesson, not the result.",
-            "Team totals were the weakest team category (4-3 on the DraftKings slate and both FanDuel Predicts totals missed): the splits model under-rates comeback pace (ATL @ DEN 237 vs the 234.5 line) and blowout scoring depth (Grambling @ Duke 163 vs 147.5)."
-          ]
-        }
+        ]
       };
       /* =====================================================================
          Usage — the tenth analyst's reads. The desk's lens is minutes and
@@ -4653,19 +4509,58 @@
          note instead of diverging from it.
       ===================================================================== */
       var USAGE = {
-        "Nickeil Alexander-Walker": { game: "ATL @ DEN · Thu 9:00pm ET", stat: "Points", side: "Less", verdict: "oppose",
-          note: "Atlanta is short-handed on the wing and in the backcourt — Jalen Johnson, CJ McCollum and Aaron Wiggins are all Out on this game's injury report (Wiggins added to the Out list on ESPN's 11:00pm ET re-check, Achilles) — so Alexander-Walker stands to see elevated minutes and shot volume, which works against the Less on his points (graded 21.5 on this board; the 20.5 Demon under is tighter still). Denver plays at a slower, more controlled half-court pace, which trims possessions — a real counterweight, but it does not erase the minutes bump." },
-        "Onyeka Okongwu": { game: "ATL @ DEN · Thu 9:00pm ET", stat: "Rebounds+Assists", side: "Less", verdict: "oppose",
-          note: "Jalen Johnson's absence opens up extra rebounding opportunities for Okongwu in the frontcourt — Johnson is Atlanta's top rebounder on this game's leader board at 8.9 a game, and those boards have to land somewhere — even against a tough matchup with Nikola Jokic. More glass chances work against the Less 11.5 on his rebounds + assists." },
-        "Luguentz Dort": { game: "ATL @ DEN · Thu 9:00pm ET", stat: "Points", side: "Less", verdict: "oppose",
-          note: "Jalen Johnson is Out for Atlanta in this game, and Dort's own stored with/without split says the absence lifts him: 12.5 points a game in the 4 games Johnson has missed this season against 9.0 in the 19 he has played alongside him. The wing rotation is thinned further by CJ McCollum's and Aaron Wiggins' absences, leaving more minutes and shots for the Hawks who remain — which works against the Less 11.5 on his points. Denver plays at a slower, more controlled half-court pace, which trims possessions — a real counterweight, but it does not erase the bump his own split shows." },
-        "Kingston Flemings": { game: "ATL @ DEN · Thu 9:00pm ET", stat: "Points+Rebounds+Assists", side: "Less", verdict: "oppose",
-          note: "Jalen Johnson is Out for Atlanta in this game, and the rotation he leaves behind is thin — CJ McCollum and Aaron Wiggins are Out too, and this game's usage note records that the minutes of the Hawks who are out flow to the teammates who remain. Flemings is one of those teammates, and more run lifts his chances across the whole line — points, rebounds (Johnson is Atlanta's top rebounder at 8.9 a game, and those boards have to land somewhere) and assists — which works against the Less 22.5 on his points + rebounds + assists. Denver plays at a slower, more controlled half-court pace, which trims possessions — a real counterweight, but it does not erase the minutes bump." }
+        "RJ Barrett": {
+          game: "GSW @ TOR · Fri 7:00pm ET",
+          stat: "Points",
+          side: "Over",
+          verdict: "support",
+          note: "Toronto is without Kawhi Leonard (knee surgery, out indefinitely), and Scottie Barnes carried a knee contusion into the day — day-to-day on ESPN's report, reported out for Friday on the Dec 18 injury wire — so the Raptors' scoring load concentrates on the wings who remain, Barrett first among them, which supports the Over on his points. Counterweight: his own recent form is cold — 19.7 a game over his last 10 and 16.5 over his last 2 — so the bigger role has to come with shots he has not been taking lately."
+        },
+        "Victor Wembanyama": {
+          game: "CHI @ SAS · Fri 8:00pm ET",
+          stat: "Points",
+          side: "Over",
+          verdict: "support",
+          note: "De'Aaron Fox is Out for San Antonio (hamstring, no timetable), so the Spurs' offense runs through Wembanyama as the clear first option — the sets that would start with Fox start with him instead. That supports the Over on his points. Counterweight: his last-10 average (35.9) already sits over the 32.5 line, so the Fox absence confirms the role rather than adding information the line missed."
+        },
+        "Drake Batherson": {
+          game: "CHI @ OTT · Fri 1:00pm ET",
+          stat: "Shots",
+          side: "Over",
+          verdict: "support",
+          note: "Ottawa is without William Eklund (injured reserve, ankle), a top-six winger — the Senators' forward minutes and power-play time consolidate on the wingers who remain, Batherson among them, which supports the Over on his shots. Counterweight: Chicago is missing Connor Bedard, Patrick Kane and Bowen Byram, so if Ottawa controls the game early the top unit's late workload can shrink — but his base rate (at least 2 shots in 8 of his last 10) is the read here."
+        },
+        "Tim Stutzle": {
+          game: "CHI @ OTT · Fri 1:00pm ET",
+          stat: "Points",
+          side: "Under",
+          verdict: "oppose",
+          note: "William Eklund is on injured reserve for Ottawa, so the Senators' top-six minutes consolidate further onto Stutzle's line — more ice and more power-play time work against the Under on his points. Counterweight: his last-10 scoring (1.0 points a game, over the line in only 4 of 10) sits well under 1.5, so the role bump has to produce, not just exist."
+        },
+        "Nick Suzuki": {
+          game: "MTL @ BUF · Fri 7:30pm ET",
+          stat: "Shots",
+          side: "Over",
+          verdict: "support",
+          note: "Montreal is without Ivan Demidov (out), a top-six winger, so Suzuki's line absorbs a larger share of the Canadiens' attack, which supports the Over on his shots. Counterweight: his last three games produced 0, 0 and 1 shots — the role is there but the trigger has gone quiet, and Buffalo is at home."
+        },
+        "Cutter Gauthier": {
+          game: "ANA @ MIN · Fri 8:00pm ET",
+          stat: "Shots",
+          side: "Over",
+          verdict: "support",
+          note: "Anaheim is without Troy Terry (out, lower body), the Ducks' top right winger, so a share of Terry's shots redistributes to the wingers who remain, Gauthier among them. That supports the Over on his shots. Counterweight: Minnesota is the stronger team at home and Anaheim may spend long stretches defending, which trims the possessions his volume feeds on."
+        }
       };
       /* Per-game usage notes for matchup cards, keyed by game label —
-         Denzel's Dec 17 note for ATL @ DEN, lightly formatted. */
+         built for the Fri Dec 18 games whose injury reports were
+         actually read in the Dec 18 build. */
       var USAGE_GAME_NOTES = {
-        "ATL @ DEN · Thu 9:00pm ET": "Usage considerations: because Atlanta is short-handed on the wing and in the backcourt, Nickeil Alexander-Walker (Under 20.5 Points — Demon) could see elevated minutes and shot volume, though Denver plays at a slower, more controlled half-court pace. Aaron Wiggins is now Out himself (Achilles, added to ESPN's injury report at the 11:00pm ET re-check), so his earlier elevated-minutes read is cleared and his minutes flow to the teammates who remain. For Onyeka Okongwu (Under 11.5 Rebounds + Assists), the absence of Jalen Johnson opens up extra rebounding opportunities in the frontcourt, even against a tough matchup with Nikola Jokić. Henri Veesaar is listed Out again on ESPN’s league injury report at the 11:38pm ET re-check (knee); no usage read cites his absence, so no read was created or cleared for him."
+        "GSW @ TOR · Fri 7:00pm ET": "Usage considerations: Toronto is without Kawhi Leonard (knee surgery) and Scottie Barnes carried a knee contusion into the day — day-to-day on ESPN's report, reported out for Friday on the Dec 18 wire — so RJ Barrett's scoring role grows either way. Golden State's report is the bigger swing: Stephen Curry (elbow) is questionable with the team preparing for him to play, and Jimmy Butler III, Kristaps Porzingis and Moses Moody are all Out, so the Warriors' rotation is thin behind Curry if he goes.",
+        "CHI @ SAS · Fri 8:00pm ET": "Usage considerations: De'Aaron Fox is Out for San Antonio (hamstring), so the Spurs' creation runs through Victor Wembanyama and the young guards; Wembanyama's points Over is read with that role in mind.",
+        "CHI @ OTT · Fri 1:00pm ET": "Usage considerations: Ottawa is without William Eklund (injured reserve), so the Senators' top-six minutes consolidate onto Tim Stutzle and Drake Batherson. Chicago is without Connor Bedard, Patrick Kane and Bowen Byram (all injured reserve), which thins the Blackhawks at both ends.",
+        "MTL @ BUF · Fri 7:30pm ET": "Usage considerations: Montreal is without Ivan Demidov (out), so Nick Suzuki's line carries more of the Canadiens' attack. Buffalo's absences (Matt Grzelcyk out; Mattias Samuelsson and Noah Ostlund on injured reserve) sit on the defensive side and in the bottom six.",
+        "ANA @ MIN · Fri 8:00pm ET": "Usage considerations: Anaheim is without Troy Terry (out, lower body), redistributing Ducks shots to the remaining wingers, Cutter Gauthier among them. Minnesota is without Kirill Kaprizov (injured reserve) — the Wild's power play loses its top finisher, which is context for Quinn Hughes' points Under rather than a usage read on Hughes himself."
       };
       /* =====================================================================
          FanDuel Predicts — a snapshot, not a feed. Predicts is FanDuel's
@@ -5939,7 +5834,7 @@
           else if (ctx.mlAway != null && ctx.mlAway > 0) fav = "home";
           else if (ctx.mlHome != null && ctx.mlHome > 0) fav = "away";
           var D = { label: label, ctx: ctx, exp: exp, h2h: h2h, outsA: outsA, outsH: outsH, dk: dk, units: units, homeLine: homeLine, awayLine: awayLine };
-          var tp = { game: label, league: league, book: "DraftKings via ESPN", winner: null, spread: null, total: null };
+          var tp = { game: label, league: league, book: "DraftKings", winner: null, spread: null, total: null };
           if (exp) {
             var pickHome = exp.margin >= 0;
             var pickTeam = pickHome ? ctx.homeTeam : ctx.awayTeam;
@@ -6213,7 +6108,7 @@
             if (sec) sec.setAttribute("aria-label", "Final board \u2014 " + label);
           }
         })();
-        $("glance-meta").innerHTML = "Slate for <strong>Thu Dec 17, 2026</strong> · " + games.length + " games · " + PROPS.length + " graded props · " + live.length + " in the 7–9pm ET window";
+        $("glance-meta").innerHTML = "Slate for <strong>Fri Dec 18, 2026</strong> · " + games.length + " games · " + PROPS.length + " graded props · " + live.length + " in the 7–9pm ET window";
         // Best Picks preview — top 5 distinct players by grade. On a
         // settled board this box is a recommendation surface: it shows
         // the settled notice and the Build-a-set link is hidden.
@@ -6289,13 +6184,13 @@
         }
         var games = gameList();
         var desks = [
-          { label: "SCAN", n: games.length + " GAMES", l1: games.length + " games on the Thu slate", l2: "Matchups section has the head-to-heads", href: "#matchups", accent: false },
+          { label: "SCAN", n: games.length + " GAMES", l1: games.length + " games on the Fri slate", l2: "Matchups section has the head-to-heads", href: "#matchups", accent: false },
           { label: "NBA", n: "", d: deskLine("NBA"), href: "#nba", accent: false },
           { label: "NFL", n: "", d: deskLine("NFL"), href: "#nfl", accent: false },
           { label: "NHL", n: "", d: deskLine("NHL"), href: "#nhl", accent: false },
           { label: "CBB", n: "", d: deskLine("NCAAM"), href: "#ncaam", accent: false },
           { label: "WCBB", n: "", d: deskLine("NCAAW"), href: "#ncaaw", accent: false },
-          { label: "VET", n: "32 PROPS", l1: "32 props vetted", l2: boardSettled() ? "Final board — settled; the review is in End of Day" : "Top grade " + RANKED[0].score + "/100 · " + RANKED[0].p, href: "#board", accent: true },
+          { label: "VET", n: "30 PROPS", l1: "30 props vetted", l2: boardSettled() ? "Final board — settled; the review is in End of Day" : "Top grade " + RANKED[0].score + "/100 · " + RANKED[0].p, href: "#board", accent: true },
           { label: "BUILDER", n: "3–20", l1: "3 · 4 · 5 · 6 · 7 · 8 · 9 · 20", l2: "Tap to build a pick set", href: "#builder", accent: true }
         ];
         $("desks").innerHTML = desks.map(function (d) {
@@ -6360,7 +6255,7 @@
             '<div class="linetile"><div class="lab">Total</div><div class="v">' + (ctx ? ctx.total : "—") + "</div></div>" +
             '<div class="linetile"><div class="lab">Moneyline</div><div class="v" style="font-size:20px;">' + (ctx ? fmtOdds(ctx.mlAway) + " / " + fmtOdds(ctx.mlHome) : "—") + '</div><div class="s">' + esc(awayAbbr) + " / " + esc(homeAbbr) + "</div></div>" +
             "</div>" +
-            (ctx ? '<p class="mu-sub">Line: ' + esc(ctx.provider) + " via ESPN — the main desk's feed</p>" : '<p class="mu-sub">This game is not on the desk\'s ESPN feed, so no game line was returned for it.</p>') +
+            (ctx ? '<p class="mu-sub">Line: ' + esc(ctx.provider) + "</p>" : '<p class="mu-sub">This game is not on the desk\'s ESPN feed, so no game line was returned for it.</p>') +
             (ctx ? gameBooksStrip(ctx) : "");
           var form =
             '<h4 class="mu-h">Last five — form strip</h4><div class="formgrid">' +

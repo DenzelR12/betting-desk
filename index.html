@@ -288,6 +288,10 @@
       .tprow .tpkind { font-weight: 700; color: var(--dim); text-transform: uppercase; font-size: 11.5px; letter-spacing: .04em; }
       .tprow .tpgrade { color: var(--dim); font-size: 12.5px; }
       .tprow .tpreason { flex-basis: 100%; color: var(--dim); font-size: 12.5px; line-height: 1.5; }
+      .tprow .desktalk { flex-basis: 100%; font-size: 12.5px; color: var(--dim); line-height: 1.5; }
+      .talkwrap { margin-top: 8px; border-top: 1px solid rgba(38,58,94,.45); padding-top: 8px; }
+      .talkwrap p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--dim); }
+      .talkwrap strong { color: var(--text); }
       .calldesk { margin-top: 12px; }
       .calldesk .role { font-family: "Barlow Condensed", sans-serif; font-size: 22px; font-weight: 600; text-transform: uppercase; line-height: 1.15; }
       .calldesk .vote { font-size: 14px; margin-top: 4px; }
@@ -691,6 +695,10 @@
             <div class="card">
               <h3>Record books</h3>
               <p>Every analyst keeps its <strong>own book</strong>, rebuilt each night from the archived boards: the plays it <strong>supported</strong> and how they settled, the plays it <strong>opposed</strong> and whether opposing was right, sliced by the situations its lens owns — Stats by stat and side, Trends by side, Matchup by league and by team calls, Bookmaker by price band, Line Movement by moved lines, End of Day by pattern, Market by signal, and so on. When a desk votes, it checks the slice for the situation in front of it: a slice with <strong>at least 3 graded plays running at least 70% one way</strong> can set a neutral vote, and the reason cites it as <strong>&ldquo;Book: 4&ndash;1 when opposing &hellip;&rdquo;</strong> so a book citation reads differently from an archive group citation. A thinner slice is noted in the reason but never moves a vote, and a desk with no slice for the situation may cite its overall book as a note only. Each desk's card in <strong>Analyst Calls</strong> prints its book line — the overall support and oppose records plus its best and worst slices. The <strong>Live Bet</strong> desk's book is empty by design: its verdicts are computed live in your browser and never stored, so there is nothing to grade into a book.</p>
+            </div>
+            <div class="card">
+              <h3>Desk talk &amp; the shared lessons book</h3>
+              <p>The twelve desks no longer vote in isolation. After the takes on a pick are computed and <strong>before</strong> the support count, grade, caps and top-pick tally are set, the desks see each other&rsquo;s takes and may <strong>challenge</strong> one another through set channels: <strong>Injury &amp; Availability</strong> or <strong>Usage</strong> can challenge a Stats or Trends support of a volume play when the player is listed Out, Doubtful or Questionable, when a rotation teammate is Out (the Alexander-Walker pattern from Dec 17), or when the player&rsquo;s with/without split contradicts the average behind the support; <strong>Market</strong>, <strong>Line Movement</strong> and <strong>Bookmaker</strong> can challenge a team call the market or the price is fighting; <strong>Rest &amp; Travel</strong> can challenge a form read that ignores a back-to-back; <strong>Trade Impact</strong> can challenge any take that ignores a stored trade; and <strong>End of Day</strong> can challenge any desk whose take ignores a stored lesson. A challenged desk <strong>concedes</strong> — its vote softens, or flips against the pick on a hard fact like its own player being Out — when the evidence is a stored fact or the challenger&rsquo;s record on that exact situation is at least 3 graded plays at 70%+ one way; otherwise it <strong>holds</strong> and its reason says why. Every challenge and its outcome prints on the card as <strong>Desk talk</strong>; no challenges, no line. Settled mistakes become <strong>lessons</strong> in the shared book (in the End of Day section): each names the pattern it covers, the desks that own it and the desks it binds, and a grade cap where one applies — and every bound desk&rsquo;s take on a matching pick has to cite it. Each desk&rsquo;s book also keeps its <strong>deliberation record</strong>: challenges won and lost, concessions that were right or wrong, and its lone-dissenter record.</p>
             </div>
             <div class="card">
               <h3>Freshness</h3>
@@ -3443,7 +3451,8 @@
          refresh jobs carry it forward unchanged. */
       var DESK_BOOKS = {
         asOf: "Dec 17, 2026", days: 1, desks: {
-          "Stats": { support: {hits:22,misses:22}, oppose: {hits:1,misses:0}, slices: {
+          "Stats": {
+        "delib": {"issuedWon": 0, "issuedLost": 0, "concededRight": 2, "concededWrong": 2, "heldRight": 0, "heldWrong": 0, "loneRight": 0, "loneWrong": 0, "note": "Dec 17 retro-run baseline"}, support: {hits:22,misses:22}, oppose: {hits:1,misses:0}, slices: {
             "side:under": { label: "Unders/Lesses", support: {hits:7,misses:14}, oppose: {hits:1,misses:0} },
             "stat:Pass+Rush Yards": { label: "Pass+Rush Yards plays", support: {hits:0,misses:1}, oppose: {hits:0,misses:0} },
             "stat:Receiving Yards": { label: "Receiving Yards plays", support: {hits:1,misses:5}, oppose: {hits:1,misses:0} },
@@ -3457,46 +3466,57 @@
             "stat:Assists": { label: "Assists plays", support: {hits:1,misses:1}, oppose: {hits:0,misses:0} },
             "stat:Shots": { label: "Shots plays", support: {hits:3,misses:1}, oppose: {hits:0,misses:0} }
           } },
-          "Trends": { support: {hits:14,misses:14}, oppose: {hits:8,misses:3}, slices: {
+          "Trends": {
+        "delib": {"issuedWon": 0, "issuedLost": 0, "concededRight": 1, "concededWrong": 2, "heldRight": 0, "heldWrong": 0, "loneRight": 3, "loneWrong": 0, "note": "Dec 17 retro-run baseline"}, support: {hits:14,misses:14}, oppose: {hits:8,misses:3}, slices: {
             "side:under": { label: "Unders/Lesses", support: {hits:4,misses:6}, oppose: {hits:7,misses:2} },
             "side:over": { label: "Overs/Mores", support: {hits:5,misses:3}, oppose: {hits:1,misses:0} }
           } },
-          "Matchup": { support: {hits:9,misses:8}, oppose: {hits:5,misses:4}, slices: {
+          "Matchup": {
+        "delib": {"issuedWon": 0, "issuedLost": 0, "concededRight": 0, "concededWrong": 0, "heldRight": 0, "heldWrong": 0, "loneRight": 0, "loneWrong": 3, "note": "Dec 17 retro-run baseline"}, support: {hits:9,misses:8}, oppose: {hits:5,misses:4}, slices: {
             "league:NFL": { label: "NFL props", support: {hits:2,misses:6}, oppose: {hits:3,misses:0} },
             "league:NHL": { label: "NHL props", support: {hits:0,misses:1}, oppose: {hits:0,misses:3} },
             "team:all": { label: "team calls", support: {hits:7,misses:1}, oppose: {hits:2,misses:1} },
             "team:league:NBA": { label: "NBA team calls", support: {hits:2,misses:0}, oppose: {hits:0,misses:0} },
             "team:league:NHL": { label: "NHL team calls", support: {hits:5,misses:1}, oppose: {hits:2,misses:1} }
           } },
-          "Injury & Availability": { support: {hits:9,misses:11}, oppose: {hits:1,misses:5}, slices: {
+          "Injury & Availability": {
+        "delib": {"issuedWon": 1, "issuedLost": 2, "concededRight": 0, "concededWrong": 0, "heldRight": 0, "heldWrong": 0, "loneRight": 0, "loneWrong": 2, "note": "Dec 17 retro-run baseline"}, support: {hits:9,misses:11}, oppose: {hits:1,misses:5}, slices: {
             "avail": { label: "plays with a with/without read", support: {hits:4,misses:1}, oppose: {hits:1,misses:2} }
           } },
-          "Rest & Travel": { support: {hits:4,misses:11}, oppose: {hits:0,misses:0}, slices: {
+          "Rest & Travel": {
+        "delib": {"issuedWon": 0, "issuedLost": 0, "concededRight": 0, "concededWrong": 0, "heldRight": 0, "heldWrong": 0, "loneRight": 0, "loneWrong": 0, "note": "Dec 17 retro-run baseline"}, support: {hits:4,misses:11}, oppose: {hits:0,misses:0}, slices: {
             "rest:home": { label: "home games", support: {hits:4,misses:11}, oppose: {hits:0,misses:0} }
           } },
-          "Line Movement": { support: {hits:0,misses:0}, oppose: {hits:0,misses:0}, slices: {
+          "Line Movement": {
+        "delib": {"issuedWon": 0, "issuedLost": 0, "concededRight": 0, "concededWrong": 0, "heldRight": 0, "heldWrong": 0, "loneRight": 0, "loneWrong": 0, "note": "Dec 17 retro-run baseline"}, support: {hits:0,misses:0}, oppose: {hits:0,misses:0}, slices: {
             "moved:toward": { label: "lines that moved toward the graded side", support: {hits:0,misses:0}, oppose: {hits:0,misses:0}, plays: {hits:1,misses:3} },
             "moved:away": { label: "lines that moved away from the graded side", support: {hits:0,misses:0}, oppose: {hits:0,misses:0}, plays: {hits:1,misses:1} }
           } },
-          "Bookmaker": { support: {hits:6,misses:8}, oppose: {hits:0,misses:0}, slices: {
+          "Bookmaker": {
+        "delib": {"issuedWon": 0, "issuedLost": 0, "concededRight": 0, "concededWrong": 0, "heldRight": 0, "heldWrong": 0, "loneRight": 0, "loneWrong": 0, "note": "Dec 17 retro-run baseline"}, support: {hits:6,misses:8}, oppose: {hits:0,misses:0}, slices: {
             "band:-119--105": { label: "plays priced -119 to -105", support: {hits:2,misses:6}, oppose: {hits:0,misses:0} },
             "band:le-120": { label: "plays priced -120 or shorter", support: {hits:3,misses:1}, oppose: {hits:0,misses:0} },
             "band:gt+100": { label: "plays priced above +100", support: {hits:0,misses:1}, oppose: {hits:0,misses:0} }
           } },
-          "Trade Impact": { support: {hits:0,misses:0}, oppose: {hits:2,misses:1}, slices: {
+          "Trade Impact": {
+        "delib": {"issuedWon": 0, "issuedLost": 0, "concededRight": 0, "concededWrong": 0, "heldRight": 0, "heldWrong": 0, "loneRight": 0, "loneWrong": 0, "note": "Dec 17 retro-run baseline"}, support: {hits:0,misses:0}, oppose: {hits:2,misses:1}, slices: {
             "trade": { label: "traded-player plays", support: {hits:0,misses:0}, oppose: {hits:2,misses:1} }
           } },
-          "End of Day": { support: {hits:2,misses:1}, oppose: {hits:13,misses:3}, slices: {
+          "End of Day": {
+        "delib": {"issuedWon": 0, "issuedLost": 0, "concededRight": 0, "concededWrong": 0, "heldRight": 0, "heldWrong": 0, "loneRight": 3, "loneWrong": 1, "note": "Dec 17 retro-run baseline"}, support: {hits:2,misses:1}, oppose: {hits:13,misses:3}, slices: {
             "pattern:nfl-less-under-group": { label: "the \"NFL Less/Under group\" pattern", support: {hits:0,misses:0}, oppose: {hits:7,misses:2} },
             "pattern:nba-points-lesses": { label: "the \"NBA Points Lesses\" pattern", support: {hits:0,misses:0}, oppose: {hits:3,misses:1} },
             "pattern:nhl-shots-overs": { label: "the \"NHL Shots Overs\" pattern", support: {hits:2,misses:1}, oppose: {hits:0,misses:0} },
             "pattern:ncaam-points-unders-lesses": { label: "the \"NCAAM Points Unders/Lesses\" pattern", support: {hits:0,misses:0}, oppose: {hits:3,misses:0} }
           } },
-          "Usage": { support: {hits:2,misses:0}, oppose: {hits:1,misses:1}, slices: {
+          "Usage": {
+        "delib": {"issuedWon": 2, "issuedLost": 2, "concededRight": 0, "concededWrong": 0, "heldRight": 0, "heldWrong": 0, "loneRight": 0, "loneWrong": 1, "note": "Dec 17 retro-run baseline"}, support: {hits:2,misses:0}, oppose: {hits:1,misses:1}, slices: {
             "absence": { label: "plays off an absence read", support: {hits:0,misses:0}, oppose: {hits:1,misses:1} }
           } },
-          "Live Bet": { support: {hits:0,misses:0}, oppose: {hits:0,misses:0}, slices: { }, empty: true, note: "No settled record yet — this desk's verdicts are computed live in the visitor's browser and are never stored, so there is nothing to grade into a book." },
-          "Market": { support: {hits:0,misses:0}, oppose: {hits:0,misses:0}, slices: {
+          "Live Bet": {
+        "delib": {"issuedWon": 0, "issuedLost": 0, "concededRight": 0, "concededWrong": 0, "heldRight": 0, "heldWrong": 0, "loneRight": 0, "loneWrong": 0, "note": "Dec 17 retro-run baseline \u2014 exempt pre-game; no stored challenges on the archived board"}, support: {hits:0,misses:0}, oppose: {hits:0,misses:0}, slices: { }, empty: true, note: "No settled record yet — this desk's verdicts are computed live in the visitor's browser and are never stored, so there is nothing to grade into a book." },
+          "Market": {
+        "delib": {"issuedWon": 0, "issuedLost": 0, "concededRight": 0, "concededWrong": 0, "heldRight": 0, "heldWrong": 0, "loneRight": 0, "loneWrong": 0, "note": "Dec 17 retro-run baseline"}, support: {hits:0,misses:0}, oppose: {hits:0,misses:0}, slices: {
             "signal:REVERSE": { label: "REVERSE signals", support: {hits:0,misses:0}, oppose: {hits:0,misses:0}, plays: {hits:1,misses:0} }
           } },
         }
@@ -4896,6 +4916,97 @@
         "asOf": "2026-12-18"
        }
       };
+      /* ---------- LESSONS: the shared lessons book (Dec 18, 2026) ----------
+         Every settled mistake the desk makes becomes a lesson the OTHER
+         desks have to live by, not just a note in the review. A lesson
+         carries the pattern it covers (league / stat family / side /
+         situation tags derived only from stored fields), the desk(s)
+         whose lens owned the miss (owns), the desks it binds, its
+         constraint in plain language, a grade cap where the original
+         adjustment stated one, and its live record: dirRecord is how
+         the lesson's direction fared on its origin day; apps counts
+         its applications since adoption (applied / right / wrong),
+         updated by the End of Day job. A lesson retires when its
+         constrained side wins 3 straight applications (the End of Day
+         analyst's call, recorded in the review). The first nine lessons
+         are the Dec 17, 2026 adjustments migrated in — the two NHL
+         Shots Over entries in that list are one lesson (L6). The
+         7-analyst top-pick rule is a standing rule, not a lesson, and
+         stays in the adjustments list where it was. */
+      var LESSONS = [
+        { id: "L1", date: "2026-12-17", cite: "12/17", status: "in effect",
+          pattern: { kind: "team", callKind: "spread", situation: ["reverse move"] },
+          owns: ["Market"], binds: ["Market", "Line Movement", "Bookmaker", "Stats", "Matchup", "End of Day"],
+          verdict: null, cap: 55,
+          text: "Market input on team picks (from the Dec 17 Chargers +10.5 addendum): team-pick grading records each game's opening spread vs current spread and the direction of the move; a spread move of 2+ points toward a team carrying a minority of public bets (reverse line movement) is a graded input for that team's spread call, and at minimum caps confidence in laying the favorite.",
+          short: "a reverse line move is a graded input on the spread call it touches, and caps laying the favorite at 55",
+          example: "Chargers +10.5 vs the 49ers, Dec 17: the line moved 3 points toward Los Angeles on 15% of bets and the Chargers covered (31\u201321) \u2014 the desk had no market input on the call and missed it.",
+          dirRecord: { right: 1, wrong: 0 }, apps: { applied: 0, right: 0, wrong: 0 } },
+        { id: "L2", date: "2026-12-17", cite: "12/17", status: "in effect",
+          pattern: { kind: "prop", side: "Less", situation: ["teammate OUT", "usage oppose"] },
+          owns: ["Usage"], binds: ["Stats", "Trends", "Matchup", "Injury & Availability", "Rest & Travel", "Line Movement", "Bookmaker", "Trade Impact", "End of Day", "Usage", "Live Bet", "Market"],
+          verdict: null, cap: null,
+          text: "Usage oppose counts double on Less plays: a Less the Usage desk opposes (teammate absences raising the player's minutes and shots) is barred from Best Picks anchor legs (sizes 3-5) until two straight clean days.",
+          short: "a Less the Usage desk opposes (teammate absences raising the player's minutes) is barred from Best Picks anchor legs until two straight clean days",
+          example: "Nickeil Alexander-Walker Points Less 21.5, Dec 17: Usage opposed pregame (Johnson, McCollum, Wiggins Out) and he scored 32 \u2014 missed by 10.5 while the Less still anchored the board at 95.",
+          dirRecord: { right: 1, wrong: 2 }, apps: { applied: 0, right: 0, wrong: 0 } },
+        { id: "L3", date: "2026-12-17", cite: "12/17", status: "in effect",
+          pattern: { kind: "prop", side: "Less", situation: ["last-2 wrong side"] },
+          owns: ["Stats", "Trends"], binds: ["Stats", "Trends", "End of Day"],
+          verdict: null, cap: 55,
+          text: "Last-2 check on Less/Under grades: a Less or Under whose player's last-2 average already sits on the wrong side of the line cannot grade above 55.",
+          short: "a Less/Under whose last-2 average already sits on the wrong side of the line caps at 55",
+          example: "Justin Herbert Pass+Rush Less 248.5, Dec 17: his last-2 average was 266 \u2014 already over the line before kickoff \u2014 and the board still graded it 95; he finished at 299.",
+          dirRecord: { right: 3, wrong: 0 }, apps: { applied: 0, right: 0, wrong: 0 } },
+        { id: "L4", date: "2026-12-17", cite: "12/17", status: "in effect",
+          pattern: { kind: "prop", league: "NFL", statFamily: ["QB volume", "Receiving"], side: "Less", situation: ["blowout script"] },
+          owns: ["End of Day"], binds: ["Stats", "Trends", "Bookmaker", "End of Day"],
+          verdict: null, cap: null,
+          text: "Blowout-script cap on NFL Lesses: no Less on a quarterback's volume stats (pass attempts, pass+rush yards) or his receivers when his team is a double-digit underdog \u2014 garbage-time volume is the base case, not the tail.",
+          short: "no Less on a quarterback's volume stats or his receivers when his team is a double-digit underdog \u2014 garbage-time volume is the base case",
+          example: "Herbert again, Dec 17: San Francisco led 31\u20137 and he still threw 45 times; the Chargers scored 14 points in the final 1:48.",
+          dirRecord: { right: 2, wrong: 0 }, apps: { applied: 0, right: 0, wrong: 0 } },
+        { id: "L5", date: "2026-12-17", cite: "12/17", status: "in effect",
+          pattern: { kind: "prop", league: "NCAAM", side: "Under", situation: ["30+ spread"] },
+          owns: ["End of Day"], binds: ["Stats", "Trends", "Matchup", "End of Day"],
+          verdict: null, cap: 61,
+          text: "NCAAM blowout Unders capped: individual Under/Less props on a favorite's rotation players in games lined at 30+ points are capped at medium confidence \u2014 balanced scoring in blowouts beat three of them on Dec 17.",
+          short: "individual Unders on a blowout favorite's rotation players (30+ point lines) cap at medium confidence",
+          example: "Duke over Grambling, Dec 17: Sarr 12 vs Under 10.5, Blackwell 18 vs Under 13.5, Boumtje 8 rebounds vs Under 7.5 \u2014 all three missed in a 35-point win with six Duke players in double figures.",
+          dirRecord: { right: 3, wrong: 0 }, apps: { applied: 0, right: 0, wrong: 0 } },
+        { id: "L6", date: "2026-12-17", cite: "12/17", status: "in effect",
+          pattern: { kind: "prop", league: "NHL", statFamily: ["Shots"], side: "Over" },
+          owns: ["Stats", "End of Day"], binds: ["Stats", "Trends", "Bookmaker", "End of Day"],
+          verdict: "support", cap: null,
+          text: "NHL Shots Overs stay a preferred family; a miss caused by an ejection or injury exit is logged as an availability event and does not count against the family.",
+          short: "NHL Shots Overs are a preferred family; ejection/injury-exit misses are availability events, not family misses",
+          example: "Dec 17: Seider 3 and Robertson 3 both cleared their Shots Overs (Panarin's assist More hit too); the only Shots Over miss was Jarvis, ejected at 7:22 of ice time.",
+          dirRecord: { right: 2, wrong: 1 }, apps: { applied: 0, right: 0, wrong: 0 } },
+        { id: "L7", date: "2026-12-17", cite: "12/17", status: "in effect",
+          pattern: { kind: "prop", league: "NFL", side: "Less" },
+          owns: ["End of Day"], binds: ["End of Day"],
+          verdict: "oppose", cap: null,
+          text: "NFL Less/Under group opposed until it posts a winning day: 2 hits, 7 misses on Dec 17 (only McConkey and Mitchell, by 0.5, hit).",
+          short: "NFL Less/Unders are opposed as a group until the group posts a winning day (2\u20137 on Dec 17)",
+          example: "Dec 17 NFL Lesses: Herbert, Hampton, Purdy, Evans, Johnston, McCaffrey and Kolar missed; McConkey and Mitchell hit by 0.5 each.",
+          dirRecord: { right: 7, wrong: 2 }, apps: { applied: 0, right: 0, wrong: 0 } },
+        { id: "L8", date: "2026-12-17", cite: "12/17", status: "in effect",
+          pattern: { kind: "prop", league: "NCAAM", statFamily: ["Points"], side: "Under" },
+          owns: ["End of Day"], binds: ["End of Day"],
+          verdict: "oppose", cap: null,
+          text: "NCAAM Points Under/Less opposed: 0 hits, 3 misses on Dec 17 (Sarr, Blackwell, Sage).",
+          short: "NCAAM Points Unders are opposed as a group (0\u20133 on Dec 17)",
+          example: "Dec 17: Sarr 12 vs 10.5, Blackwell 18 vs 13.5, Sage 13 vs 11.5 \u2014 every NCAAM Points Under missed.",
+          dirRecord: { right: 3, wrong: 0 }, apps: { applied: 0, right: 0, wrong: 0 } },
+        { id: "L9", date: "2026-12-17", cite: "12/17", status: "in effect",
+          pattern: { kind: "prop", league: "NBA", statFamily: ["Points"], side: "Less" },
+          owns: ["End of Day", "Usage"], binds: ["End of Day"],
+          verdict: "oppose", cap: null,
+          text: "NBA Points Less opposed when the Usage desk flags elevated minutes, and discounted generally after a 1-3 night (only Dort, by 0.5, hit).",
+          short: "NBA Points Lesses are opposed, double weight when Usage flags the player's minutes rising (1\u20133 on Dec 17)",
+          example: "Dec 17: Alexander-Walker 32, Jokic 29 and Murray 33 all cleared their Points Lesses in a close, high-minute game; Dort 11 hit his by 0.5.",
+          dirRecord: { right: 3, wrong: 1 }, apps: { applied: 0, right: 0, wrong: 0 } }
+      ];
       var EOD = {
         "status": "waiting",
         "dayLabel": "Fri Dec 18, 2026",
@@ -5637,6 +5748,379 @@
         }
         p.contested = p.analysts.filter(function (a) { return a.verdict === "oppose"; }).length >= 2;
       }
+
+      /* ---------- deliberation & shared lessons (Dec 18, 2026) ----------
+         The twelve desks no longer vote in isolation. After the takes
+         for a pick are computed and BEFORE support counts, grades,
+         caps and contested flags are finalized, the desks see each
+         other's takes and may CHALLENGE through bounded channels.
+         Every challenge is generated from stored fields only — injury
+         designations, the Usage store, with/without splits, rest
+         fields, the trade store, the market wire, the record books
+         and the LESSONS book — and cites its evidence. A challenged
+         desk CONCEDES (to mixed, or to oppose on a hard fact: its own
+         player Out/Doubtful, or a REVERSE signal on the exact team
+         call) when the challenger's evidence is a stored fact of the
+         kinds listed per channel, or the challenger's record on that
+         exact slice is at least 3 decided and at least 70% one way;
+         otherwise it HOLDS and its reason gains a one-line rebuttal
+         from its own stored read. At most 2 challenges land on a
+         pick, a desk is challenged at most once per pick, and a
+         challenger issues at most 2 per pick (strongest evidence
+         first). Live Bet is exempt pre-game: it is never a challenger
+         or a target here; End of Day may challenge it only after
+         finals, in the nightly settlement. Support counts, the
+         7-analyst top-pick tally, caps and contested all read the
+         post-deliberation verdicts. On props the main desk runs this
+         same round server-side and stores it as the prop's dt; when
+         dt is present the page applies it verbatim and does not
+         re-run the round. */
+      var VOL_STAT_RE = /points|rebounds|assists|shots|yards|attempts|targets|receptions|saves|goals|hits|strikeouts|blocks|steals/i;
+      var DELIB_ROLE_ORDER = ["Stats", "Trends", "Matchup", "Injury & Availability", "Rest & Travel", "Line Movement", "Bookmaker", "Trade Impact", "End of Day", "Usage", "Market", "Live Bet"];
+      var DELIB_CHANNEL_ORDER = { C1a: 1, C1b: 2, C1c: 3, C2a: 4, C2b: 5, C2c: 6, C3: 7, C4: 8, C5: 9 };
+      function statFamily(s) {
+        if (!s) return "";
+        var x = String(s);
+        if (/pass\+rush/i.test(x) || /passing yards/i.test(x) || /pass attempts/i.test(x)) return "QB volume";
+        if (/\+/.test(x)) return "PRA";
+        if (/^points/i.test(x)) return "Points";
+        if (/^rebounds/i.test(x)) return "Rebounds";
+        if (/^assists/i.test(x)) return "Assists";
+        if (/^shots/i.test(x)) return "Shots";
+        if (/receiving/i.test(x)) return "Receiving";
+        if (/rushing/i.test(x)) return "Rushing";
+        return x;
+      }
+      function takeOfRole(takes, role) { for (var i = 0; i < takes.length; i++) if (takes[i].role === role) return takes[i]; return null; }
+      function statusClass(s) {
+        var x = String(s || "").toLowerCase();
+        if (x.indexOf("doubtful") >= 0) return "Doubtful";
+        if (x.indexOf("questionable") >= 0) return "Questionable";
+        if (/(^|[^a-z])out([^a-z]|$)/.test(x)) return "Out";
+        return null;
+      }
+      function firstClause(reason) {
+        var r = String(reason || "").split(/\.\s/)[0].replace(/\.$/, "").trim();
+        if (r.length > 110) r = r.slice(0, 107).trim() + "\u2026";
+        return r || "its stored read stands";
+      }
+      function resolveChallenges(pick, takes, cands) {
+        cands.sort(function (a, b) {
+          if (b.strength !== a.strength) return b.strength - a.strength;
+          var co = (DELIB_CHANNEL_ORDER[a.channel] || 99) - (DELIB_CHANNEL_ORDER[b.channel] || 99);
+          if (co) return co;
+          var to = DELIB_ROLE_ORDER.indexOf(a.target) - DELIB_ROLE_ORDER.indexOf(b.target);
+          if (to) return to;
+          return DELIB_ROLE_ORDER.indexOf(a.challenger) - DELIB_ROLE_ORDER.indexOf(b.challenger);
+        });
+        var applied = [], targeted = {}, issued = {};
+        cands.forEach(function (c) {
+          if (applied.length >= 2) return;
+          if (targeted[c.target]) return;
+          if ((issued[c.challenger] || 0) >= 2) return;
+          var t = takeOfRole(takes, c.target);
+          if (!t) return;
+          targeted[c.target] = true; issued[c.challenger] = (issued[c.challenger] || 0) + 1;
+          var line;
+          if (c.barMet) {
+            t.verdict = c.hardTo || "mixed";
+            t.reason += " Conceded to " + c.challenger + " in deliberation: " + c.short + ".";
+            line = c.challenger + " challenged " + c.target + ": " + c.evidence + " \u2014 " + c.target + " conceded.";
+            applied.push({ challenger: c.challenger, challenged: c.target, evidence: c.evidence, outcome: "conceded", line: line });
+          } else {
+            t.reason += " Holds vs " + c.challenger + ": " + firstClause(t.reason) + ".";
+            line = c.challenger + " challenged " + c.target + ": " + c.evidence + " \u2014 " + c.target + " held (" + (c.barNote || "the challenge's record is not at the bar \u2014 no hard fact, and no 3-decided, 70%-one-way slice behind it") + ").";
+            applied.push({ challenger: c.challenger, challenged: c.target, evidence: c.evidence, outcome: "held", line: line });
+          }
+        });
+        pick.talk = applied.map(function (a) { return a.line; });
+        pick.delib = applied;
+        return applied;
+      }
+      /* ----- lessons: matching and binding (props) ----- */
+      function gameSpreadFor(p, ctx) {
+        if (!ctx || !ctx.books || !ctx.books.dk || !ctx.books.dk.spread) return null;
+        var sm = String(ctx.books.dk.spread).match(/^(\S+)\s+([+-]?\d+(?:\.\d+)?)$/);
+        if (!sm) return null;
+        var num = parseFloat(sm[2]);
+        var awayLine = sm[1] === ctx.awayAbbr ? num : sm[1] === ctx.homeAbbr ? -num : null;
+        if (awayLine == null) return null;
+        var homeLine = -awayLine;
+        if (p.t && p.t === ctx.homeTeam) return homeLine;
+        if (p.t && p.t === ctx.awayTeam) return awayLine;
+        return p.hm ? homeLine : awayLine;
+      }
+      function lessonSituations(p) {
+        var tags = [];
+        if (p.a2 != null && p.ln > 0) {
+          var d = isOver(p.sd) ? p.a2 - p.ln : p.ln - p.a2;
+          if (d < 0) tags.push("last-2 wrong side");
+        }
+        var ctx = ctxFor(p);
+        var teamOuts = 0;
+        if (ctx && ctx.injuries) ctx.injuries.forEach(function (inj) { if (inj.team === p.t && inj.status === "Out" && inj.player !== p.p) teamOuts++; });
+        var us = (typeof USAGE !== "undefined" && USAGE) ? USAGE[p.p] : null;
+        if (teamOuts > 0 || (us && us.verdict === "oppose")) tags.push("teammate OUT");
+        if (us && us.verdict === "oppose") tags.push("usage oppose");
+        var myLine = gameSpreadFor(p, ctx);
+        if (myLine != null && myLine >= 9.5) tags.push("blowout script");
+        if (myLine != null && myLine >= 30) tags.push("30+ spread");
+        return tags;
+      }
+      function lessonMatchesProp(L, p) {
+        var pat = L.pattern || {};
+        if (pat.kind && pat.kind !== "prop") return false;
+        if (L.status && L.status !== "in effect") return false;
+        if (pat.league && pat.league !== p.l) return false;
+        if (pat.side) {
+          var want = String(pat.side).toLowerCase(), grp = isOver(p.sd) ? "over" : "under";
+          if ((want.indexOf("less") >= 0 || want.indexOf("under") >= 0) && grp !== "under") return false;
+          if ((want.indexOf("over") >= 0 || want.indexOf("more") >= 0) && grp !== "over") return false;
+        }
+        if (pat.statFamily) {
+          var fams = Array.isArray(pat.statFamily) ? pat.statFamily : [pat.statFamily];
+          if (fams.indexOf(statFamily(p.s)) < 0) return false;
+        }
+        if (pat.situation && pat.situation.length) {
+          var tags = lessonSituations(p);
+          for (var i = 0; i < pat.situation.length; i++) if (tags.indexOf(pat.situation[i]) < 0) return false;
+        }
+        return true;
+      }
+      function applyLessonBinding(p, citeOnly) {
+        if (typeof LESSONS === "undefined" || !LESSONS || !p.analysts) return;
+        var matched = [], gaps = [], caps = [];
+        LESSONS.forEach(function (L) {
+          if (!lessonMatchesProp(L, p)) return;
+          matched.push(L);
+          if (L.cap != null) caps.push({ cap: L.cap, id: L.id });
+          (L.binds || []).forEach(function (role) {
+            var t = takeOfRole(p.analysts, role);
+            if (!t) return;
+            var cited = t.reason.indexOf("Lesson " + L.cite) >= 0 || t.reason.indexOf("(" + L.id + ")") >= 0;
+            if (!cited) {
+              gaps.push({ lesson: L, role: role });
+              t.reason += " Lesson " + L.cite + " (" + L.id + "): " + L.short + ".";
+            }
+          });
+        });
+        p._lessonsMatched = matched;
+        p._lessonGaps = gaps;
+        if (!citeOnly && caps.length) p._lessonCaps = caps;
+      }
+      function applyLessonCap(p) {
+        if (!p._lessonCaps || !p._lessonCaps.length) return;
+        var best = null;
+        p._lessonCaps.forEach(function (c) { if (!best || c.cap < best.cap) best = c; });
+        if (best && p.score > best.cap) {
+          p.score = best.cap;
+          p.lessonCap = best;
+          p.confidence = p.score >= 62 ? "high" : p.score >= 45 ? "medium" : "low";
+        }
+      }
+      function applyStoredTalk(p) {
+        p.delib = p.dt;
+        p.talk = p.dt.map(function (d) { return d.line || (d.challenger + " challenged " + d.challenged + ": " + d.evidence + " \u2014 " + d.challenged + " " + d.outcome + "."); });
+      }
+      /* ----- deliberation: props ----- */
+      function deliberateProp(p) {
+        var takes = p.analysts;
+        if (!takes || !takes.length) { p.talk = []; p.delib = []; return; }
+        var over = isOver(p.sd), volume = VOL_STAT_RE.test(p.s), ctx = ctxFor(p), cands = [];
+        function T(role) { return takeOfRole(takes, role); }
+        var ownStatus = null;
+        if (p.av) ownStatus = statusClass(p.av);
+        if (!ownStatus && ctx && ctx.injuries) ctx.injuries.forEach(function (inj) { if (inj.player === p.p) { var sc = statusClass(inj.status); if (sc) ownStatus = sc; } });
+        if (ownStatus && volume) {
+          ["Stats", "Trends"].forEach(function (role) {
+            var t = T(role);
+            if (t && t.verdict === "support") cands.push({ channel: "C1a", challenger: "Injury & Availability", target: role, strength: ownStatus === "Questionable" ? 95 : 100, hardTo: ownStatus === "Questionable" ? "mixed" : "oppose", barMet: true,
+              evidence: p.p + " is listed " + ownStatus + " on this game's injury report, and this " + p.sd + " on his " + p.s.toLowerCase() + " is graded on his normal minutes and role",
+              short: "own-player " + ownStatus + " designation on a volume play" });
+          });
+        }
+        var usTake = T("Usage");
+        if (!over && volume && usTake && usTake.verdict === "oppose") {
+          var outs = [];
+          if (ctx && ctx.injuries) ctx.injuries.forEach(function (inj) { if (inj.team === p.t && inj.status === "Out" && inj.player !== p.p) outs.push(inj.player); });
+          var usStore = (typeof USAGE !== "undefined" && USAGE) ? USAGE[p.p] : null;
+          ["Stats", "Trends"].forEach(function (role) {
+            var t = T(role);
+            if (t && t.verdict === "support") cands.push({ channel: "C1b", challenger: "Usage", target: role, strength: usStore ? 90 : 88, hardTo: "mixed", barMet: true,
+              evidence: "rotation teammates are Out (" + (outs.length ? outs.join(", ") : "named in the Usage desk's own take on this pick") + ") \u2014 their minutes and shots flow to " + p.p + ", which works against the " + p.sd + " on his " + p.s.toLowerCase() + " (the Alexander-Walker pattern from Dec 17)",
+              short: "teammate-Out minutes risk on a " + p.sd });
+          });
+        }
+        var wwList = (typeof WW !== "undefined" && WW[p.p]) || [];
+        wwList.forEach(function (s) {
+          if (!s || s.wN == null || s.wN < 3 || s.vN == null || s.vN < 3 || !s.vAvg) return;
+          if (s.stat && s.stat !== p.s) return;
+          if (Math.abs(s.wAvg - s.vAvg) / s.vAvg < 0.10) return;
+          var contra = over ? (s.wAvg < p.ln && (p.sa == null || p.sa >= p.ln)) : (s.wAvg > p.ln && (p.sa == null || p.sa <= p.ln));
+          if (!contra) return;
+          ["Stats", "Trends"].forEach(function (role) {
+            var t = T(role);
+            if (t && t.verdict === "support") cands.push({ channel: "C1c", challenger: "Injury & Availability", target: role, strength: 85, hardTo: "mixed", barMet: true,
+              evidence: "the stored with/without split contradicts the average behind the support: without " + s.out + " (Out for this game) he averages " + s.wAvg + " in " + s.wN + " games vs " + s.vAvg + " in " + s.vN + " with him \u2014 the without-split sits on the other side of the " + p.ln + " line from the season average" + (p.sa != null ? " " + p.sa : ""),
+              short: "with/without split contradicts the cited average" });
+          });
+        });
+        var rtFact = null, rtStrength = 0;
+        if (p.bb === true) { rtFact = "the second night of a back-to-back"; rtStrength = 82; }
+        else if (p.g7 != null && p.g7 >= 4) { rtFact = p.g7 + " games in the last 7 days"; rtStrength = 76; }
+        else if (p.rd === 0 && p.hm === false) { rtFact = "a road game on zero rest days"; rtStrength = 74; }
+        var trTake = T("Trends");
+        if (rtFact && trTake && trTake.verdict === "support") cands.push({ channel: "C3", challenger: "Rest & Travel", target: "Trends", strength: rtStrength, hardTo: "mixed", barMet: true,
+          evidence: "this game is " + rtFact + ", and the Trends support rests on the raw recent-form window (L10/L5/L2) with no rest discount in it",
+          short: "rest/travel fact the form window ignores" });
+        var trade = null;
+        if (typeof TRADES !== "undefined" && TRADES) TRADES.forEach(function (tr) { if (tr.player === p.p) trade = tr; });
+        var reshaped = (typeof TRADE_IMPACTS !== "undefined" && TRADE_IMPACTS) ? TRADE_IMPACTS[p.p] : null;
+        if (trade || reshaped) {
+          var yetToDebut = trade ? !trade.newTeamLine : false;
+          var tiBar = yetToDebut, tiNote = "the player has debuted and Trade Impact's trade slice is not at the 3-and-70% bar";
+          if (!tiBar) {
+            var sl = bookSlice("Trade Impact", "trade");
+            if (sl) {
+              var recs = [sl.oppose, sl.support];
+              for (var ri = 0; ri < recs.length; ri++) { var rc = recs[ri]; if (rc && rc.hits + rc.misses >= 3 && Math.max(rc.hits, rc.misses) / (rc.hits + rc.misses) >= 0.7) { tiBar = true; break; } }
+            }
+          }
+          takes.forEach(function (t) {
+            if (t.role === "Trade Impact" || t.role === "Live Bet") return;
+            if (t.verdict !== "support" && t.verdict !== "oppose") return;
+            if (/trad(e|ed|ing)/i.test(t.reason)) return;
+            cands.push({ channel: "C4", challenger: "Trade Impact", target: t.role, strength: 72, hardTo: "mixed", barMet: tiBar, barNote: tiNote,
+              evidence: trade ? (p.p + " was traded " + trade.date + " (" + trade.from + " \u2192 " + trade.to + ")" + (yetToDebut ? " and has yet to debut for " + trade.to + " \u2014 no new-team numbers stand behind this take" : " and is still inside the stored trade window") + ", and this take does not cite the trade") : ("a stored trade read reshapes " + p.p + "'s role, and this take does not cite it"),
+              short: "trade window not cited" });
+          });
+        }
+        (p._lessonGaps || []).forEach(function (g) {
+          if (g.role === "End of Day") return;
+          var L = g.lesson, t = T(g.role);
+          if (!t) return;
+          var against = (L.verdict === "oppose" && t.verdict === "support") || (L.verdict === "support" && t.verdict === "oppose") || (L.cap != null && t.verdict === "support");
+          if (!against) return;
+          var dr = L.dirRecord || { right: 0, wrong: 0 }, dn = dr.right + dr.wrong;
+          var ap = L.apps || { applied: 0, right: 0, wrong: 0 }, an = ap.right + ap.wrong;
+          var barMet = (dn >= 3 && dr.right / dn >= 0.7) || (an >= 3 && ap.right / an >= 0.7);
+          cands.push({ channel: "C5", challenger: "End of Day", target: g.role, strength: 70, hardTo: "mixed", barMet: barMet,
+            barNote: "the lesson's own record is not at the bar yet (direction " + dr.right + "\u2013" + dr.wrong + " at adoption, " + ap.right + "\u2013" + ap.wrong + " since)",
+            evidence: "stored lesson " + L.id + " (" + L.cite + ") covers this pattern \u2014 " + L.short + " \u2014 and this take did not cite it",
+            short: "lesson " + L.id + " not cited" });
+        });
+        resolveChallenges(p, takes, cands);
+      }
+      /* ----- lessons: matching and binding (team calls) ----- */
+      function lessonMatchesTeam(L, call, kind, D) {
+        var pat = L.pattern || {};
+        if (pat.kind !== "team") return false;
+        if (L.status && L.status !== "in effect") return false;
+        if (pat.callKind && pat.callKind !== kind) return false;
+        if (!D) return false;
+        var mk = (typeof marketSignal === "function") ? marketSignal(D.label) : null;
+        if (pat.situation && pat.situation.length) {
+          for (var i = 0; i < pat.situation.length; i++) {
+            var tag = pat.situation[i];
+            if (tag === "reverse move") {
+              var ok = kind === "spread" ? !!(mk && mk.tag === "REVERSE") : kind === "total" ? !!(mk && mk.totTag === "REVERSE") : false;
+              if (!ok) return false;
+            } else return false;
+          }
+        }
+        return true;
+      }
+      function applyLessonBindingTeam(call, kind, D) {
+        if (typeof LESSONS === "undefined" || !LESSONS || !call.takes) return;
+        var matched = [], gaps = [];
+        LESSONS.forEach(function (L) {
+          if (!lessonMatchesTeam(L, call, kind, D)) return;
+          matched.push(L);
+          (L.binds || []).forEach(function (role) {
+            var t = takeOfRole(call.takes, role);
+            if (!t) return;
+            var cited = t.reason.indexOf("Lesson " + L.cite) >= 0 || t.reason.indexOf("(" + L.id + ")") >= 0;
+            if (!cited) { gaps.push({ lesson: L, role: role }); t.reason += " Lesson " + L.cite + " (" + L.id + "): " + L.short + "."; }
+          });
+        });
+        call._lessonsMatched = matched;
+        call._lessonGaps = gaps;
+      }
+      /* ----- deliberation: team calls ----- */
+      function deliberateTeam(call, kind, D) {
+        var takes = call.takes;
+        if (!takes || !takes.length || !D) { call.talk = call.talk || []; return; }
+        var ctx = D.ctx, cands = [];
+        function T(role) { return takeOfRole(takes, role); }
+        var mk = (typeof marketSignal === "function") ? marketSignal(D.label) : null;
+        if (kind === "spread" && mk && mk.tag === "REVERSE" && mk.revTeam && call.pick !== mk.revTeam) {
+          ["Stats", "Matchup"].forEach(function (role) {
+            var t = T(role);
+            if (t && t.verdict === "support") cands.push({ channel: "C2a", challenger: "Market", target: role, strength: 100, hardTo: "oppose", barMet: true,
+              evidence: "the wire flags REVERSE on this game \u2014 the line moved " + mk.moveTxt + " while the public sat on " + call.pick + ", and this call takes " + call.pick,
+              short: "REVERSE signal against the exact call" });
+          });
+        }
+        var lm = T("Line Movement");
+        if (lm && lm.verdict === "oppose") {
+          var sl = bookSlice("Line Movement", "moved:away"), bar = false;
+          if (sl && sl.plays) { var n = sl.plays.hits + sl.plays.misses; if (n >= 3 && sl.plays.misses / n >= 0.7) bar = true; }
+          ["Stats", "Matchup"].forEach(function (role) {
+            var t = T(role);
+            if (t && t.verdict === "support") cands.push({ channel: "C2b", challenger: "Line Movement", target: role, strength: 78, hardTo: "mixed", barMet: bar,
+              barNote: "Line Movement's moved-lines record stands " + (sl && sl.plays ? sl.plays.hits + "\u2013" + sl.plays.misses : "empty") + " \u2014 not at the 3-and-70% bar",
+              evidence: "the number moved against this call and Line Movement votes against it (" + firstClause(lm.reason) + ")",
+              short: "line moved against the call" });
+          });
+        }
+        if (kind === "winner") {
+          var ml = call.pick === ctx.homeTeam ? ctx.mlHome : call.pick === ctx.awayTeam ? ctx.mlAway : null;
+          if (ml != null) {
+            var band = ml <= -120 ? "band:le-120" : ml <= -105 ? "band:-119--105" : ml <= 100 ? "band:-104-+100" : "band:gt+100";
+            var bs = bookSlice("Bookmaker", band);
+            if (bs && bs.support) {
+              var bn = bs.support.hits + bs.support.misses;
+              if (bn >= 3 && bs.support.hits / bn <= 0.3) {
+                ["Stats", "Matchup"].forEach(function (role) {
+                  var t = T(role);
+                  if (t && t.verdict === "support") cands.push({ channel: "C2c", challenger: "Bookmaker", target: role, strength: 77, hardTo: "mixed", barMet: true,
+                    evidence: "this call is priced " + fmtOdds(ml) + ", inside the Bookmaker book's losing band for backing (" + bs.label + ": backed plays stand " + bs.support.hits + "\u2013" + bs.support.misses + " on " + bn + " decided)",
+                    short: "price in the book's losing band" });
+                });
+              }
+            }
+          }
+        }
+        var tradeHit = null;
+        if (typeof TRADES !== "undefined" && TRADES) TRADES.forEach(function (tr) { var s = JSON.stringify(tr); if (s.indexOf(ctx.awayTeam) >= 0 || s.indexOf(ctx.homeTeam) >= 0) tradeHit = tr; });
+        if (tradeHit) {
+          var yetToDebutT = !tradeHit.newTeamLine;
+          takes.forEach(function (t) {
+            if (t.role === "Trade Impact" || t.role === "Live Bet") return;
+            if (t.verdict !== "support" && t.verdict !== "oppose") return;
+            if (/trad(e|ed|ing)/i.test(t.reason)) return;
+            cands.push({ channel: "C4", challenger: "Trade Impact", target: t.role, strength: 72, hardTo: "mixed", barMet: yetToDebutT,
+              barNote: "the traded player has debuted and Trade Impact's trade slice is not at the 3-and-70% bar",
+              evidence: "a trade on file touches this game (" + tradeHit.player + ", " + tradeHit.date + ": " + tradeHit.from + " \u2192 " + tradeHit.to + ") and the splits behind this call were earned with the pre-trade rotations, which this take does not cite",
+              short: "trade window not cited" });
+          });
+        }
+        (call._lessonGaps || []).forEach(function (g) {
+          if (g.role === "End of Day") return;
+          var L = g.lesson, t = T(g.role);
+          if (!t) return;
+          var against = (L.verdict === "oppose" && t.verdict === "support") || (L.verdict === "support" && t.verdict === "oppose") || (L.cap != null && t.verdict === "support");
+          if (!against) return;
+          var dr = L.dirRecord || { right: 0, wrong: 0 }, dn = dr.right + dr.wrong;
+          var ap = L.apps || { applied: 0, right: 0, wrong: 0 }, an = ap.right + ap.wrong;
+          var barMet = (dn >= 3 && dr.right / dn >= 0.7) || (an >= 3 && ap.right / an >= 0.7);
+          cands.push({ channel: "C5", challenger: "End of Day", target: g.role, strength: 70, hardTo: "mixed", barMet: barMet,
+            barNote: "the lesson's own record is not at the bar yet (direction " + dr.right + "\u2013" + dr.wrong + " at adoption)",
+            evidence: "stored lesson " + L.id + " (" + L.cite + ") covers this call \u2014 " + L.short + " \u2014 and this take did not cite it",
+            short: "lesson " + L.id + " not cited" });
+        });
+        resolveChallenges(call, takes, cands);
+      }
       PROPS.forEach(function (p) {
         if (p.dv && p.dv.length) {
           // Desk votes (Dec 18, 2026): this prop carries the main
@@ -5655,13 +6139,18 @@
           p.confidence = p.score >= 62 ? "high" : p.score >= 45 ? "medium" : "low";
           p.factors = p.df || [];
           p.trendingDown = !!p.dtd;
+          if (p.dt && p.dt.length) { applyStoredTalk(p); }
+          else { applyLessonBinding(p, true); deliberateProp(p); }
           p.contested = p.analysts.filter(function (a) { return a.verdict === "oppose"; }).length >= 2;
           return;
         }
         var g = gradeProp(p);
         p.score = g.score; p.confidence = g.confidence; p.factors = g.factors; p.trendingDown = g.trendingDown;
         p.analysts = analystTakes(p);
+        applyLessonBinding(p, false);
+        deliberateProp(p);
         applyConsensus(p);
+        applyLessonCap(p);
       });
       var RANKED = PROPS.slice().sort(function (a, b) { return b.score - a.score; });
       function supportCount(p) { return p.analysts.filter(function (a) { return a.verdict === "support"; }).length; }
@@ -5811,6 +6300,7 @@
           txt += " · best slice: " + best.label + " " + best.h + "–" + best.m + " (" + best.n + ")";
           if (worst !== best) txt += " · worst slice: " + worst.label + " " + worst.h + "–" + worst.m + " (" + worst.n + ")";
         }
+        if (b.delib) { var dl = b.delib; txt += " · Deliberation — challenges won " + dl.issuedWon + "–" + dl.issuedLost + " · conceded right/wrong " + dl.concededRight + "/" + dl.concededWrong + " · held right/wrong " + dl.heldRight + "/" + dl.heldWrong + " · lone dissenter right " + dl.loneRight + " of " + (dl.loneRight + dl.loneWrong) + (dl.note ? " (" + dl.note + ")" : ""); }
         return '<div class="callbook" style="color:var(--dim);font-size:12.5px;margin-top:2px;">' + esc(txt) + ".</div>";
       }
       function histRec(key) {
@@ -6153,6 +6643,8 @@
           (mk.moneyGap ? "; money runs " + mk.moneyGap + " points above tickets on " + mk.sharpTeam : "") +
           (mk.keyCross ? "; the move crossed a key number" : "") + ". Splits: " + m.splits.source + ", " + m.splits.asOf + ". Grade = signal strength, not a model projection.";
         call.takes = dkTeamTakes(call.kind, call, D);
+        applyLessonBindingTeam(call, call.kind, D);
+        deliberateTeam(call, call.kind, D);
         call.contested = call.takes.filter(function (a) { return a.verdict === "oppose"; }).length >= 2;
         return call;
       }
@@ -6564,7 +7056,7 @@
           }
           ["winner", "spread", "total"].forEach(function (k) {
             var c = tp[k];
-            if (c && c.takes) c.contested = c.takes.filter(function (a) { return a.verdict === "oppose"; }).length >= 2;
+            if (c && c.takes) { applyLessonBindingTeam(c, k, D); deliberateTeam(c, k, D); c.contested = c.takes.filter(function (a) { return a.verdict === "oppose"; }).length >= 2; }
           });
           tp.sharp = sharpCallFor(label, D);
           if (tp.sharp && tp[tp.sharp.kind] && tp[tp.sharp.kind].pick === tp.sharp.pick) tp.sharp.agrees = true;
@@ -6624,7 +7116,7 @@
             }
             ["winner", "spread", "total"].forEach(function (k) {
               var c = tp[k];
-              if (c && c.takes) c.contested = c.takes.filter(function (a) { return a.verdict === "oppose"; }).length >= 2;
+              if (c && c.takes) { deliberateTeam(c, k, null); c.contested = c.takes.filter(function (a) { return a.verdict === "oppose"; }).length >= 2; }
             });
             out[gm.match] = tp;
           });
@@ -6654,7 +7146,7 @@
       function teamCallRow(kindLabel, call) {
         if (!call) return "";
         var lineTxt = call.line != null ? " " + (/Spread|Sharp/.test(kindLabel) && call.line > 0 ? "+" : "") + call.line : "";
-        return '<div class="tprow"><span class="tag team">TEAM</span><span class="tpkind">' + kindLabel + '</span><strong>' + esc(call.pick) + lineTxt + '</strong><span class="pill ' + call.conf + '">' + call.conf + '</span><span class="tpgrade">Grade ' + call.grade + '/100</span>' + (call.cappedBy ? '<span class="tag cap">Capped by ' + esc(call.cappedBy) + '</span>' : "") + (call.contested ? '<span class="tag contested">Contested</span>' : "") + '<span class="tpreason">' + esc(call.reason) + "</span></div>";
+        return '<div class="tprow"><span class="tag team">TEAM</span><span class="tpkind">' + kindLabel + '</span><strong>' + esc(call.pick) + lineTxt + '</strong><span class="pill ' + call.conf + '">' + call.conf + '</span><span class="tpgrade">Grade ' + call.grade + '/100</span>' + (call.cappedBy ? '<span class="tag cap">Capped by ' + esc(call.cappedBy) + '</span>' : "") + (call.contested ? '<span class="tag contested">Contested</span>' : "") + '<span class="tpreason">' + esc(call.reason) + "</span>" + (call.talk && call.talk.length ? '<span class="desktalk"><strong>Desk talk:</strong> ' + call.talk.map(esc).join(" ") + "</span>" : "") + "</div>";
       }
       function teamLeg(label, kind) {
         var tp = TEAMPICKS[label];
@@ -6750,6 +7242,7 @@
             '<div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">' +
             (p.trendingDown ? '<span class="tag down">Form against this side</span>' : "") +
             (p.cappedBy ? '<span class="tag cap">Capped by ' + esc(p.cappedBy) + '</span>' : "") +
+            (p.lessonCap ? '<span class="tag cap">Lesson cap ' + p.lessonCap.cap + " (" + p.lessonCap.id + ")</span>" : "") +
             (p.contested ? '<span class="tag contested">Contested</span>' : "") +
             '<span class="pill ' + p.confidence + '">' + p.confidence + "</span></div></div>" +
           (p.mv != null
@@ -6766,7 +7259,7 @@
             (p.av ? '<span class="tag warn">Availability: ' + esc(p.av) + "</span>" : "") +
           "</div>" +
           (p.factors.length ? '<p class="why">Why this grade: ' + esc(p.factors.join(" · ")) + "</p>" : "") +
-          '<details class="analysts"><summary data-livesum="' + esc(p.p) + " · " + esc(p.s) + '">Analyst desk — ' + sup + " support · " + opp + " oppose · " + mix + " mixed</summary><ul>" + lis + "</ul></details>" +
+          '<details class="analysts"><summary data-livesum="' + esc(p.p) + " · " + esc(p.s) + '">Analyst desk — ' + sup + " support · " + opp + " oppose · " + mix + " mixed</summary><ul>" + lis + "</ul>" + (p.talk && p.talk.length ? '<div class="talkwrap"><strong>Desk talk</strong>' + p.talk.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div>" : "") + "</details>" +
           '<p class="why" style="margin-top:6px;">Checked Thu Dec 17, 2026, 10:02pm ET · Grade score ' + p.score + "/100" + (p.cappedBy ? " (raw " + p.rawScore + " before the consensus cap)" : "") + "</p>" +
         "</article>";
       }
@@ -7641,6 +8134,13 @@
           (items.length ? liList(items)
             : '<p style="margin:6px 0 0;font-size:13.5px;line-height:1.55;">None yet — the first review posts after tonight\'s games, and every adjustment the desk adopts stands here until a later review replaces it.</p>') +
           "</div>";
+        if (typeof LESSONS !== "undefined" && LESSONS && LESSONS.length) {
+          html += '<div class="card" style="margin-top:12px;"><h3>Shared lessons book \u2014 the desks learn from each other</h3>' + LESSONS.map(function (L) {
+            return '<p style="margin:8px 0 0;font-size:13.5px;line-height:1.55;"><strong>' + esc(L.id) + " \u00b7 " + esc(L.date) + "</strong> \u2014 " + esc(L.text) + "<br>" +
+              '<span style="color:var(--dim);font-size:12.5px;">From: ' + esc(L.example || "") + "</span><br>" +
+              '<span style="color:var(--dim);font-size:12.5px;">Owned by ' + esc((L.owns || []).join(", ")) + " \u00b7 binds " + esc((L.binds || []).join(", ")) + (L.cap != null ? " \u00b7 grade cap " + L.cap : "") + " \u00b7 direction record at adoption " + (L.dirRecord ? L.dirRecord.right + "\u2013" + L.dirRecord.wrong : "\u2014") + " \u00b7 since adoption: applied " + (L.apps ? L.apps.applied : 0) + " (right " + (L.apps ? L.apps.right : 0) + ", wrong " + (L.apps ? L.apps.wrong : 0) + ") \u00b7 " + esc(L.status || "in effect") + "</span></p>";
+          }).join("") + "</div>";
+        }
         if (!eod || !eod.review) {
           html += '<div class="card" style="margin-top:12px;"><h3>The review — ' + esc(eod && eod.dayLabel ? eod.dayLabel : "") + '</h3>' +
             '<p style="margin:6px 0 0;font-size:14.5px;line-height:1.6;">' + esc(eod && eod.waitingNote ? eod.waitingNote : "") + '</p>' +

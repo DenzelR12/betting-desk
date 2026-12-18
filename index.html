@@ -407,6 +407,7 @@
     <div class="topnav" role="navigation" aria-label="Desk sections">
       <a href="#home">Floor</a>
       <a href="#best">Best Picks</a>
+      <a href="#opportunities">Opportunities</a>
       <a href="#calls">Analyst Calls</a>
       <a href="#live">Live</a>
       <a href="#builder">Pick Builder</a>
@@ -431,6 +432,7 @@
         <div class="navlist">
           <a class="navlink" href="#home">The Floor</a>
           <a class="navlink" href="#best">Best Picks of the Day</a>
+          <a class="navlink" href="#opportunities">Opportunities — Reverse Moves</a>
           <a class="navlink" href="#calls">Analyst Calls</a>
           <a class="navlink" href="#live">Live — Pace Board</a>
           <a class="navlink" href="#builder">Pick Builder</a>
@@ -504,6 +506,13 @@
             <div class="tape" aria-hidden="true"><div class="tape-track" id="tape"></div></div>
           </div>
         </div>
+
+        <!-- ============ OPPORTUNITIES — REVERSE LINE MOVEMENT ============ -->
+        <section class="block" id="opportunities">
+          <h2 class="secttl">Opportunities — Reverse Line Movement</h2>
+          <p class="sectsub">Hunted, not noticed. This list exists because of the Chargers +10.5 cash on Dec 17 and the read behind it — in TheSpread's words, “the line has moved toward Los Angeles while 85% of tickets sit on San Francisco.” Every game on the board is scanned for that shape: the line moving toward the side the tickets are fading. A game makes this list only when the Market Wire flags <strong>REVERSE</strong> — the line moved 1.5+ points toward the side carrying under 40% of the bets, the Market desk's own definition, the same signal that votes on team calls and caps the spread call it runs against. Splits print exactly as read, with source and read time; where the money split is not published, the read is labeled tickets-only and no money figure is shown or estimated. Nothing pads this list — when no game qualifies, it says so.</p>
+          <div id="oppsbody" style="margin-top:14px;"></div>
+        </section>
 
         <!-- ============ BEST PICKS / BUILDER ============ -->
         <section class="block" id="best">
@@ -6888,6 +6897,100 @@
                 teamCallRow("Winner", tp.winner) + teamCallRow("Spread", tp.spread) + teamCallRow("Total", tp.total) + "</div>";
             }).join("");
         }).join("");
+      })();
+
+      /* ---------- opportunities — the reverse-line-movement hunt ----------
+         Denzel's directive (Dec 18, 2026): opportunities are HUNTED from
+         line movement against the ticket majority, not noticed as a
+         by-product of grading — the pattern behind TheSpread's
+         Chargers +10.5 pick on Dec 17 ("the line has moved toward Los
+         Angeles while 85% of tickets sit on San Francisco"). A game
+         makes this list only when the shared wire signal
+         (marketSignal) flags REVERSE: the line moved 1.5+ points
+         toward the side carrying under 40% of the bets — the existing
+         definition, unchanged. The list renders from the stored MARKET
+         entries at load; nothing is hardcoded. Splits print exactly as
+         read (source + time); a game whose money split is not
+         published is labeled a tickets-only read. On NHL games the
+         wire stores the opener as the puck line and the current line
+         as the moneyline, so no point-move or key-number figure is
+         printed there — the open and current lines print verbatim
+         and the flag is the direction. When no game qualifies, the
+         section says so plainly instead of padding with near-misses. */
+      (function () {
+        var host = $("oppsbody");
+        if (!host) return;
+        if (boardSettled()) {
+          host.innerHTML = '<div class="card"><p style="margin:6px 0 0;font-size:14.5px;line-height:1.6;">' + esc(SETTLED_NOTE) + " The day's reverse-move record settles with the Market Wire in the End of Day review.</p></div>";
+          return;
+        }
+        function fmtSigned(n) { return (n > 0 ? "+" : "") + n; }
+        var opps = [];
+        if (typeof MARKET !== "undefined" && MARKET && typeof marketSignal === "function") {
+          Object.keys(MARKET).forEach(function (label) {
+            var sig = marketSignal(label);
+            if (!sig || sig.tag !== "REVERSE") return;
+            var m = MARKET[label];
+            var ctx = (typeof GAMECTX !== "undefined" && GAMECTX) ? GAMECTX[label] : null;
+            if (!ctx || !m.splits || m.splits.betsHome == null || m.splits.betsAway == null) return;
+            var revHome = sig.moveToward === "home";
+            var revTeam = revHome ? ctx.homeTeam : ctx.awayTeam;
+            var majTeam = revHome ? ctx.awayTeam : ctx.homeTeam;
+            var revAbbr = revHome ? ctx.homeAbbr : ctx.awayAbbr;
+            var revShare = revHome ? m.splits.betsHome : m.splits.betsAway;
+            var majShare = revHome ? m.splits.betsAway : m.splits.betsHome;
+            var revMoney = revHome ? m.splits.moneyHome : m.splits.moneyAway;
+            var majMoney = revHome ? m.splits.moneyAway : m.splits.moneyHome;
+            var openP = parseSpreadLine(m.openSpread), curP = parseSpreadLine(m.curSpread);
+            var backedLine = m.curSpread;
+            if (curP && curP.abbr !== revAbbr) backedLine = revAbbr + " " + fmtSigned(-curP.num);
+            var mixedUnits = !!(openP && curP && ((Math.abs(openP.num) <= 3.5 && Math.abs(curP.num) >= 100) || (Math.abs(curP.num) <= 3.5 && Math.abs(openP.num) >= 100)));
+            var league = null;
+            if (typeof PROPS !== "undefined") { for (var i = 0; i < PROPS.length; i++) { if (PROPS[i].gl === label) { league = PROPS[i].l; break; } } }
+            var stance = null;
+            var tp = (typeof TEAMPICKS !== "undefined" && TEAMPICKS) ? TEAMPICKS[label] : null;
+            if (tp && tp.spread) {
+              var mkTake = null;
+              (tp.spread.takes || []).forEach(function (tk) { if (tk.role === "Market") mkTake = tk; });
+              stance = { pick: tp.spread.pick, line: tp.spread.line, grade: tp.spread.grade,
+                cappedBy: tp.spread.cappedBy || null, rawGrade: tp.spread.rawGrade != null ? tp.spread.rawGrade : null,
+                verdict: mkTake ? mkTake.verdict : null, onRevSide: tp.spread.pick === revTeam };
+            }
+            opps.push({ label: label, game: ctx.awayTeam + " @ " + ctx.homeTeam, when: label.split(" \u00b7 ")[1] || "", league: league,
+              revTeam: revTeam, majTeam: majTeam, revShare: revShare, majShare: majShare,
+              revMoney: revMoney, majMoney: majMoney, openSpread: m.openSpread, curSpread: m.curSpread,
+              backedLine: backedLine, movePts: mixedUnits ? null : sig.movePts, mixedUnits: mixedUnits,
+              keyNumber: !mixedUnits && !!sig.keyNumber, source: m.splits.source, asOf: m.splits.asOf, stance: stance });
+          });
+        }
+        if (!opps.length) {
+          host.innerHTML = '<div class="card"><p style="margin:6px 0 0;font-size:14.5px;line-height:1.6;"><strong>No reverse-line-movement opportunities on the board right now</strong> — no game\'s line has moved 1.5+ points toward the side carrying under 40% of the tickets. The hunt re-runs on every refresh; near-misses are never padded in.</p></div>';
+          return;
+        }
+        host.innerHTML = '<p style="margin:2px 0 4px;font-size:13.5px;color:var(--dim);">' + opps.length + (opps.length === 1 ? " game qualifies" : " games qualify") + ' right now — the market is moving toward the side the tickets are fading:</p>' +
+          opps.map(function (o) {
+            var moneyTxt = (o.revMoney != null && o.majMoney != null)
+              ? 'Money splits: ' + o.majMoney + '% of the money sits on ' + esc(o.majTeam) + ' too (' + o.revMoney + '% on ' + esc(o.revTeam) + ') — the move runs against the tickets and the money.'
+              : 'Tickets-only read — the money split is not published for this game (Action Network locks it), so no money figure is shown or estimated.';
+            var stanceTxt;
+            if (!o.stance) {
+              stanceTxt = 'No graded spread call is stored for this game, so there is no desk call for the Market desk to judge — the opportunity stands on the wire alone.';
+            } else if (o.stance.onRevSide) {
+              stanceTxt = 'The desk\'s spread call is on the sharp side — <strong>' + esc(o.stance.pick) + (o.stance.line != null ? ' ' + fmtSigned(o.stance.line) : '') + '</strong> (grade ' + o.stance.grade + ') — and the Market desk supports it.';
+            } else if (o.stance.verdict === "oppose") {
+              stanceTxt = 'The desk\'s own spread call runs the other way — <strong>' + esc(o.stance.pick) + (o.stance.line != null ? ' ' + fmtSigned(o.stance.line) : '') + '</strong> (grade ' + o.stance.grade + (o.stance.cappedBy ? ', capped by ' + esc(o.stance.cappedBy) + (o.stance.rawGrade != null ? ' — raw ' + o.stance.rawGrade : '') : '') + ') — and the Market desk <strong>opposes</strong> it: laying into a reverse move is the Chargers +10.5 side of this market. The opportunity is the other side.';
+            } else {
+              stanceTxt = 'The desk\'s spread call: <strong>' + esc(o.stance.pick) + (o.stance.line != null ? ' ' + fmtSigned(o.stance.line) : '') + '</strong> (grade ' + o.stance.grade + ') — the Market desk records no stance on it.';
+            }
+            return '<div class="card" style="margin-top:10px;">' +
+              '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;"><strong>' + esc(o.game) + '</strong><span><span class="tag rev">REVERSE</span>' + (o.league ? ' <span style="color:var(--dim);font-size:12.5px;">' + esc(o.league) + (o.when ? ' \u00b7 ' + esc(o.when) : '') + '</span>' : '') + '</span></div>' +
+              '<p style="margin:6px 0 0;font-size:15px;line-height:1.55;">Line moved toward <strong>' + esc(o.revTeam) + '</strong> while <strong>' + o.majShare + '% of tickets</strong> sit on ' + esc(o.majTeam) + '.</p>' +
+              '<p style="margin:6px 0 0;font-size:13.5px;line-height:1.55;"><strong>Backed side: ' + esc(o.revTeam) + ' — ' + esc(o.backedLine) + '</strong> · Wire: ' + esc(o.openSpread || "open not captured") + ' \u2192 ' + esc(o.curSpread) + (o.movePts != null ? ' — moved ' + o.movePts + ' point' + (o.movePts === 1 ? '' : 's') + ' toward ' + esc(o.revTeam) : '') + (o.keyNumber ? ' · <strong>key number</strong> — the current number sits on, or the move crossed, 3, 7 or 10' : '') + '</p>' +
+              '<p style="margin:6px 0 0;font-size:13.5px;line-height:1.55;color:var(--dim);">Tickets: ' + o.revShare + '% on ' + esc(o.revTeam) + ' / ' + o.majShare + '% on ' + esc(o.majTeam) + ' (' + esc(o.source) + ', ' + esc(o.asOf) + '). ' + moneyTxt + '</p>' +
+              (o.mixedUnits ? '<p style="margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--dim);">Wire note: on NHL games the opener on file is the puck line and the current line is the moneyline — the flag is the direction: the market favors the side holding ' + o.revShare + '% of the tickets.</p>' : '') +
+              '<p style="margin:6px 0 0;font-size:13.5px;line-height:1.55;">' + stanceTxt + '</p>' +
+              '</div>';
+          }).join("");
       })();
 
       /* ---------- pick builder + book panel + analyst team ---------- */

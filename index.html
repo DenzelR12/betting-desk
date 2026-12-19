@@ -279,6 +279,9 @@
       .tag.neu { background: var(--surface2); color: var(--dim); border: 1px solid var(--border); }
       .tag.contested { background: var(--bad-bg); color: #fff; }
       .tag.cap { background: var(--warn); color: #131a08; }
+      .tag.lowvar { background: var(--good); color: #fff; }
+      .tag.highvar { background: var(--bad-bg); color: #fff; }
+      .doctrine-line { margin-top: 8px; font-size: 13px; color: var(--dim); }
       .mkt .splitrow { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
       .mkt .splitrow .sl { width: 46px; font-weight: 700; flex-shrink: 0; }
       .mkt .splitbar { flex: 1; height: 8px; border-radius: 4px; background: var(--surface2); overflow: hidden; }
@@ -692,7 +695,7 @@
             </div>
             <div class="card">
               <h3>Market Wire</h3>
-              <p>The <strong>Market</strong> desk — the twelfth analyst — reads the <strong>market wire</strong> printed on every matchup card: the <strong>opening spread</strong> against the <strong>current line</strong>, how far the line has moved and toward whom, and the <strong>public betting splits</strong> (each side's share of the bets) when a check has actually read them. Splits are labeled with their source and read time and are <strong>never estimated</strong> — a game whose splits have not been read yet says so on its strip. The signals: <strong>REVERSE</strong>: the number moved toward the side carrying under 40% of the bets by the league threshold (see Opportunities), meaning respected money is fading the public (the Chargers +10.5 case on Dec 17: San Francisco opened −12.5, took about 85% of the bets, and the line still moved to −10.5). <strong>STEAM</strong> — a move of 2+ points with the bet majority. <strong>PUBLIC HEAVY</strong> — one side holds 75%+ of the bets with no contrary move. <strong>NEUTRAL</strong> — nothing to read. A <strong>key number</strong> flag marks a spread sitting on, or a move crossing, 3, 7 or 10 — where the half point is worth the most. The wire is shared by all twelve desks — it prints on every prop card as context — and it votes on team calls: it backs the side a reverse move favors, opposes laying points into one, and a REVERSE signal against the desk's spread call <strong>caps that call at 55</strong>. It is also why the grades here are <strong>consensus grades</strong>, not raw grades with warnings underneath: when the desk whose lens owns a pick's risk opposes it — <strong>Usage</strong> on a minutes/usage read, <strong>Trade Impact</strong> on a stored rotation read, <strong>Injury &amp; Availability</strong> on the player's own status — the displayed grade is capped at 60 and the card shows <strong>capped by</strong> that desk, and a capped pick can fill a Best Picks set but never anchors one at the top slot. A pick with two or more analyst opposes is tagged <strong>CONTESTED</strong>, and contested picks are held out of Best Picks sets unless fewer than three uncontested legs exist for the size requested.</p>
+              <p>The <strong>Market</strong> desk — the twelfth analyst — reads the <strong>market wire</strong> printed on every matchup card: the <strong>opening spread</strong> against the <strong>current line</strong>, how far the line has moved and toward whom, and the <strong>public betting splits</strong> (each side's share of the bets) when a check has actually read them. Splits are labeled with their source and read time and are <strong>never estimated</strong> — a game whose splits have not been read yet says so on its strip. The signals: <strong>REVERSE</strong>: the number moved toward the side carrying under 40% of the bets by the league threshold (see Opportunities), meaning respected money is fading the public (the Chargers +10.5 case on Dec 17: San Francisco opened −12.5, took about 85% of the bets, and the line still moved to −10.5). <strong>STEAM</strong> — a move of 2+ points with the bet majority. <strong>PUBLIC HEAVY</strong> — one side holds 75%+ of the bets with no contrary move. <strong>NEUTRAL</strong> — nothing to read. A <strong>key number</strong> flag marks a spread sitting on, or a move crossing, 3, 7 or 10 — where the half point is worth the most. The wire is shared by all twelve desks — it prints on every prop card as context — and it votes on team calls: it backs the side a reverse move favors, opposes laying points into one, and a REVERSE signal against the desk's spread call <strong>caps that call at 55</strong>. It is also why the grades here are <strong>consensus grades</strong>, not raw grades with warnings underneath: when the desk whose lens owns a pick's risk opposes it — <strong>Usage</strong> on a minutes/usage read, <strong>Trade Impact</strong> on a stored rotation read, <strong>Injury &amp; Availability</strong> on the player's own status — the displayed grade is capped at 60 and the card shows <strong>capped by</strong> that desk. A pick with two or more analyst opposes is tagged <strong>CONTESTED</strong>. How capped and contested picks are treated when Best Picks sets are built is set by the set doctrine — capped picks are eligible at their raw grade and contested picks at raw 85 or higher — see <strong>How sets are built</strong>.</p>
             </div>
             <div class="card">
               <h3>Record books</h3>
@@ -701,6 +704,11 @@
             <div class="card">
               <h3>Desk talk &amp; the shared lessons book</h3>
               <p>The twelve desks no longer vote in isolation. After the takes on a pick are computed and <strong>before</strong> the support count, grade, caps and top-pick tally are set, the desks see each other&rsquo;s takes and may <strong>challenge</strong> one another through set channels: <strong>Injury &amp; Availability</strong> or <strong>Usage</strong> can challenge a Stats or Trends support of a volume play when the player is listed Out, Doubtful or Questionable, when a rotation teammate is Out (the Alexander-Walker pattern from Dec 17), or when the player&rsquo;s with/without split contradicts the average behind the support; <strong>Market</strong>, <strong>Line Movement</strong> and <strong>Bookmaker</strong> can challenge a team call the market or the price is fighting; <strong>Rest &amp; Travel</strong> can challenge a form read that ignores a back-to-back; <strong>Trade Impact</strong> can challenge any take that ignores a stored trade; and <strong>End of Day</strong> can challenge any desk whose take ignores a stored lesson. A challenged desk <strong>concedes</strong> — its vote softens, or flips against the pick on a hard fact like its own player being Out — when the evidence is a stored fact or the challenger&rsquo;s record on that exact situation is at least 3 graded plays at 70%+ one way; otherwise it <strong>holds</strong> and its reason says why. Every challenge and its outcome prints on the card as <strong>Desk talk</strong>; no challenges, no line. Settled mistakes become <strong>lessons</strong> in the shared book (in the End of Day section): each names the pattern it covers, the desks that own it and the desks it binds, and a grade cap where one applies — and every bound desk&rsquo;s take on a matching pick has to cite it. Each desk&rsquo;s book also keeps its <strong>deliberation record</strong>: challenges won and lost, concessions that were right or wrong, and its lone-dissenter record.</p>
+            </div>
+            <div class="card">
+              <h3>How sets are built</h3>
+              <p>Best Picks sets follow the <strong>set doctrine</strong> (adopted Dec 18, 2026, from the Dec 17 review: the night&rsquo;s 12 winners clustered in low-variance families while the losers clustered in the fragile ones, eleven props shared grade 95 and the grade alone could not separate them, and the set anchors were three legs of one correlated game script). Every prop carries a <strong>variance class</strong>, derived only from its stored fields and printed next to its grade. <strong>LOW-VAR</strong>: Shots props on either side; a More/Over whose line is at or below 60% of the player&rsquo;s season average (the low-bar / milestone class); or an Under/Less whose line is at or above 150% of the season average. <strong>HIGH-VAR</strong>: the lesson-flagged fragile families — an NFL QB-volume or receiving Less in a blowout script (L4), a college Under on a game lined at 30 or more (L5), any Less/Under the Usage desk opposes (L2), and any prop whose last-2 average sits on the wrong side of its line (L3). Everything else is STANDARD and carries no tag; when a HIGH overlay and a LOW family class both fire, HIGH wins.</p>
+              <p>Selection ranks by <strong>raw grade</strong> — the grade before any consensus cap — tie-broken by support count, then variance class (LOW before STANDARD before HIGH), then <strong>cushion</strong>: how far the line sits from the season average in the pick&rsquo;s favor. A <strong>capped</strong> pick is eligible at its raw grade, with the cap shown in the listing — a cap is one desk&rsquo;s oppose, not a burial. A <strong>contested</strong> pick is eligible when its raw grade is 85 or higher, tagged; below that it is held out unless fewer than three uncontested legs exist. A <strong>correlation guard</strong> allows at most one leg per game among the first three slots (the anchors) and at most two legs per game in any set, at most one leg per player, and anchors are never HIGH-variance — a 7+ top pick still leads a set when one exists, and the guard binds the other anchor slots. Each set aims for at least <strong>40% LOW-variance legs</strong>: after the ranked fill, the builder swaps the best unselected LOW-variance legs in for selected legs of equal or lower raw grade (never the lead slot, guards re-checked), so reaching the target never costs raw grade; when the board itself cannot supply enough, the set fills with the best available and prints the shortfall. Displayed grades and caps on the cards do not change — the doctrine governs <strong>selection only</strong> — and the End of Day review settles each set&rsquo;s legs by variance class, so the doctrine itself is graded nightly. The same doctrine is stored on the main desk, so both surfaces build sets the same way.</p>
             </div>
             <div class="card">
               <h3>Freshness</h3>
@@ -5031,6 +5039,77 @@
           example: "Dec 17: Alexander-Walker 32, Jokic 29 and Murray 33 all cleared their Points Lesses in a close, high-minute game; Dort 11 hit his by 0.5.",
           dirRecord: { right: 3, wrong: 1 }, apps: { applied: 0, right: 0, wrong: 0 } }
       ];
+      /* ---------- set doctrine (Dec 18, 2026) ----------
+         Denzel's direction, from the Dec 17 winners' analysis: the 12
+         winners clustered in low-variance families (NHL shots, tiny
+         milestone bars, low combo bars) while the losers clustered in
+         the lesson-flagged fragile families, the grade alone could not
+         separate them (eleven props shared grade 95, five won), the
+         set anchors were three legs of ONE correlated game script, and
+         the consensus caps buried three winners below the cutoffs.
+         This doctrine governs SET SELECTION only — displayed grades,
+         caps, lessons, deliberation and the 7-analyst top-pick rule
+         are unchanged. The main desk carries the identical doctrine. */
+      var SET_DOCTRINE = {
+        name: "Set doctrine — how Best Picks sets are built",
+        adopted: "Dec 18, 2026, at Denzel's direction, from the Dec 17 winners' analysis (12 winners vs 20 losers; every set lost)",
+        variance: {
+          low: "LOW-VAR: Shots props on either side; a More/Over whose line is at or below 60% of the player's season average (the low-bar / milestone class); or an Under/Less whose line is at or above 150% of the season average (the line sits far beyond what the player usually does).",
+          high: "HIGH-VAR: the lesson-flagged fragile families — an NFL QB-volume or receiving Less in a blowout script (lesson L4: the player's team is getting 9.5 or more), a college Under on a game lined at 30 or more (L5), any Less/Under the Usage desk opposes (the L2 situation), and any prop whose last-2 average sits on the wrong side of its line (L3).",
+          standard: "Everything else is STANDARD and carries no tag. The class prints on the prop card next to the grade (LOW-VAR / HIGH-VAR) and derives only from stored fields — the stat, side, line, season and last-2 averages, the Usage take, and the game's stored spread. When a situation overlay (HIGH) and a family class (LOW) both fire, HIGH wins: the overlay is about this pick tonight."
+        },
+        selection: "Sets are picked by raw grade (the grade before any consensus cap), tie-broken by analyst support count, then by variance class (LOW before STANDARD before HIGH), then by cushion — how far the line sits from the player's season average in the pick's favor. A capped pick is eligible at its raw grade, with the cap shown in the set listing: a cap is one desk's oppose, not a burial. A contested pick is eligible when its raw grade is 85 or higher, tagged; below that it is held out unless fewer than three uncontested legs exist for the size requested. Displayed grades and caps on the cards do not change — this doctrine governs selection only.",
+        correlation: "At most one leg per game among the first three slots (the anchors) and at most two legs per game in any set; at most one leg per player. Anchors are never HIGH-variance. A 7+ top pick still leads a set when one exists — the correlation guard binds the other anchor slots. Winner and spread from the same game never share a set, and a set holds at most one total per game.",
+        composition: "Each set aims for at least 40% LOW-variance legs: after the ranked fill, the builder swaps the best unselected LOW-variance legs in for selected legs of equal or lower raw grade (never the lead slot, and only when every guard still passes), so reaching the target never costs raw grade. When the board itself cannot supply enough LOW-variance legs, the set fills with the best available and prints the shortfall instead of pretending; when swaps run out first, the set prints that it is under target. The End of Day review settles each set's legs by variance class, so the doctrine itself is graded nightly."
+      };
+      function doctrineOver(sd) { return sd === "Over" || sd === "More"; }
+      function doctrineTeamAbbr(p, ctx) {
+        if (!ctx) return null;
+        if (p.t === ctx.awayTeam) return ctx.awayAbbr;
+        if (p.t === ctx.homeTeam) return ctx.homeAbbr;
+        if (p.t === ctx.awayAbbr || p.t === ctx.homeAbbr) return p.t;
+        return null;
+      }
+      function doctrineGameSpread(p) {
+        var ctx = GAMECTX[p.gl];
+        if (!ctx) return null;
+        var sp = parseSpreadLine(ctx.spread);
+        if (!sp && ctx.books && ctx.books.dk) sp = parseSpreadLine(ctx.books.dk.spread);
+        if (!sp && ctx.books && ctx.books.fd) sp = parseSpreadLine(ctx.books.fd.spread);
+        return sp ? { fav: sp.abbr, pts: Math.abs(sp.num), signed: sp.num, ctx: ctx } : null;
+      }
+      function varianceClass(x) {
+        if (!x || x.teamPick) return "STANDARD";
+        if (x._vc) return x._vc;
+        var over = doctrineOver(x.sd);
+        var fam = statFamily(x.s);
+        var high = false;
+        if (x.a2 != null && ((over && x.a2 < x.ln) || (!over && x.a2 > x.ln))) high = true; // L3: last-2 on the wrong side of the line
+        if (!over) {
+          var u = takeOfRole(x.analysts || [], "Usage");
+          if (u && u.verdict === "oppose") high = true; // L2 situation: Usage opposes this Less/Under
+        }
+        if (x.l === "NFL" && !over && (fam === "QB volume" || fam === "Receiving")) {
+          var gs = doctrineGameSpread(x);
+          var ab = gs ? doctrineTeamAbbr(x, gs.ctx) : null;
+          if (gs && gs.signed <= -9.5 && ab && gs.fav !== ab) high = true; // L4: blowout script — this team is getting 9.5+
+        }
+        if (x.l === "NCAAM" && x.sd === "Under") {
+          var gs2 = doctrineGameSpread(x);
+          if (gs2 && gs2.pts >= 30) high = true; // L5: college Under in a game lined 30+
+        }
+        var vc = "STANDARD";
+        if (high) vc = "HIGH";
+        else if (fam === "Shots") vc = "LOW";
+        else if (over && x.sa != null && x.sa > 0 && x.ln <= 0.6 * x.sa) vc = "LOW";
+        else if (!over && x.sa != null && x.sa > 0 && x.ln >= 1.5 * x.sa) vc = "LOW";
+        x._vc = vc;
+        return vc;
+      }
+      function cushionOf(x) {
+        if (!x || x.teamPick || x.sa == null) return null;
+        return doctrineOver(x.sd) ? (x.sa - x.ln) : (x.ln - x.sa);
+      }
       var EOD = {
         "status": "waiting",
         "dayLabel": "Fri Dec 18, 2026",
@@ -7747,6 +7826,7 @@
             (p.cappedBy ? '<span class="tag cap">Capped by ' + esc(p.cappedBy) + '</span>' : "") +
             (p.lessonCap ? '<span class="tag cap">Lesson cap ' + p.lessonCap.cap + " (" + p.lessonCap.id + ")</span>" : "") +
             (p.contested ? '<span class="tag contested">Contested</span>' : "") +
+            (varianceClass(p) === "LOW" ? '<span class="tag lowvar">LOW-VAR</span>' : varianceClass(p) === "HIGH" ? '<span class="tag highvar">HIGH-VAR</span>' : "") +
             '<span class="pill ' + p.confidence + '">' + p.confidence + "</span></div></div>" +
           (p.mv != null
             ? '<div class="moveline"><b>Line movement:</b> graded at ' + esc(p.sd) + " " + p.ln + " " + esc(p.s) + " — " + esc(p.bk) + " has since moved this line to <b>" + p.mv + "</b>. The grade, averages and hit rate on this card are all against the graded " + p.ln + " line; " + p.mv + " is a different, harder number and is not the graded play.</div>"
@@ -8287,20 +8367,23 @@
       var PICK_SIZES = [3, 4, 5, 6, 7, 8, 9, 20];
       var currentSize = 5;
       function buildLegs(size) {
-        // Props and team calls in one grade-sorted pool. Team calls are
-        // tagged TEAM; a set never holds both the winner and the spread
-        // from the same game (the same outcome counted twice), and never
-        // two totals from one game.
-        // Consensus rules (Dec 17-18): a pick leads a set as the TOP
-        // PICK when topPickOk() passes — 7+ of the 12 analysts support
-        // it; the count alone decides (Denzel's rule, Dec 18).
-        // A CAPPED pick — its displayed grade
-        // was cut by the desk that owns its risk, or by the Market cap
-        // on a team call — never anchors a set at the #1 slot; it may
-        // fill later slots only, and its card always carries the cap
-        // flag. A CONTESTED pick (2+ analyst opposes) is held out
-        // unless fewer than 3 uncontested legs exist for the requested
-        // size; contested legs then fill the remaining slots, flagged.
+        // SET DOCTRINE (Dec 18, 2026 — see SET_DOCTRINE): selection is
+        // by RAW grade (the grade before any consensus cap), tie-broken
+        // by support count, then variance class (LOW before STANDARD
+        // before HIGH), then cushion. Displayed grades and caps on the
+        // cards do not change — a capped pick is eligible at its raw
+        // grade with the cap shown in the listing; a contested pick is
+        // eligible when its raw grade is 85+, otherwise held out unless
+        // fewer than 3 uncontested legs exist for the size requested.
+        // Correlation guard: at most ONE leg per game among the first
+        // three slots (anchors), at most TWO legs per game in any set,
+        // at most ONE leg per player; anchors are never HIGH-variance
+        // (a 7+ top pick still leads slot 1 — Denzel's rule — and the
+        // guard binds the other anchor slots). Team calls are tagged
+        // TEAM; a set never holds both the winner and the spread from
+        // the same game, and never two totals from one game. Each set
+        // aims for at least 40% LOW-variance legs (repair pass below);
+        // when the board cannot supply them the shortfall is printed.
         var pool = RANKED.slice();
         Object.keys(TEAMPICKS).forEach(function (label) {
           ["winner", "spread", "total"].forEach(function (kind) {
@@ -8308,31 +8391,126 @@
             if (leg) pool.push(leg);
           });
         });
-        pool.sort(function (a, b) { return b.score - a.score; });
-        var anyUncapped = pool.some(function (x) { return !x.cappedBy; });
+        pool.forEach(function (x) {
+          x._raw = x.rawScore != null ? x.rawScore : x.score;
+          x._sup = supportCount(x);
+          x._vc = varianceClass(x);
+          x._cush = cushionOf(x);
+        });
+        var VC_RANK = { LOW: 0, STANDARD: 1, HIGH: 2 };
+        pool.sort(function (a, b) {
+          if (b._raw !== a._raw) return b._raw - a._raw;
+          if (b._sup !== a._sup) return b._sup - a._sup;
+          if (VC_RANK[a._vc] !== VC_RANK[b._vc]) return VC_RANK[a._vc] - VC_RANK[b._vc];
+          var ca = a._cush == null ? -1e9 : a._cush, cb = b._cush == null ? -1e9 : b._cush;
+          return cb - ca;
+        });
         var anyTop = pool.some(function (x) { return topPickOk(x); });
         var uncontestedCount = pool.filter(function (x) { return !x.contested; }).length;
         var allowContested = uncontestedCount < Math.min(size, 3);
-        var seen = {}, gameWS = {}, gameTotal = {}, out = [], heldContested = [];
-        function tryAdd(p) {
+        var seen = {}, gameWS = {}, gameTotal = {}, gameCount = {}, out = [], held = [];
+        function guardsOk(p, anchorZone) {
           if (p.teamPick) {
-            if (p.kind === "total") { if (gameTotal[p.gl]) return false; gameTotal[p.gl] = true; }
-            else { if (gameWS[p.gl]) return false; gameWS[p.gl] = true; }
-            out.push(p); return true;
-          }
-          if (seen[p.p]) return false;
-          seen[p.p] = true; out.push(p); return true;
+            if (p.kind === "total") { if (gameTotal[p.gl]) return false; }
+            else if (gameWS[p.gl]) return false;
+          } else if (seen[p.p]) return false;
+          var gc = gameCount[p.gl] || 0;
+          if (anchorZone && gc >= 1) return false;
+          if (gc >= 2) return false;
+          return true;
         }
+        function commit(p) {
+          if (p.teamPick) {
+            if (p.kind === "total") gameTotal[p.gl] = true; else gameWS[p.gl] = true;
+          } else seen[p.p] = true;
+          gameCount[p.gl] = (gameCount[p.gl] || 0) + 1;
+          out.push(p);
+        }
+        function contestedBlocked(p) { return p.contested && !(p._raw >= 85) && !allowContested; }
         for (var i = 0; i < pool.length && out.length < size; i++) {
           var p = pool[i];
-          if (out.length === 0 && !topPickOk(p) && anyTop) continue;
-          if (out.length === 0 && p.cappedBy && anyUncapped && !anyTop) continue;
-          if (p.contested && !allowContested) { heldContested.push(p); continue; }
-          tryAdd(p);
+          if (out.length === 0 && anyTop && !topPickOk(p)) continue;
+          if (contestedBlocked(p)) { held.push(p); continue; }
+          if (out.length < 3 && p._vc === "HIGH" && !(out.length === 0 && topPickOk(p))) { held.push(p); continue; }
+          if (!guardsOk(p, out.length < 3)) { held.push(p); continue; }
+          commit(p);
         }
+        // Second pass: the anchor-zone game rule relaxes (legs land at
+        // slot 4+); HIGH-variance legs may enter from slot 4; the hard
+        // guards (one per player, two per game, team-kind rules) and
+        // the contested rule still bind.
+        if (out.length < size) {
+          for (var j = 0; j < held.length && out.length < size; j++) {
+            var q = held[j];
+            if (out.length === 0 && anyTop && !topPickOk(q)) continue;
+            if (contestedBlocked(q)) continue;
+            if (q._vc === "HIGH" && out.length < 3 && !(out.length === 0 && topPickOk(q))) continue;
+            if (!guardsOk(q, false)) continue;
+            commit(q);
+          }
+        }
+        // Last resort: fewer than 3 legs — fill with anything the hard
+        // guards allow, contested included, so a set exists at all.
         if (out.length < Math.min(size, 3)) {
-          for (var j = 0; j < heldContested.length && out.length < size; j++) tryAdd(heldContested[j]);
+          for (var k = 0; k < held.length && out.length < size; k++) {
+            var r = held[k];
+            if (out.indexOf(r) >= 0) continue;
+            if (!guardsOk(r, false)) continue;
+            commit(r);
+          }
         }
+        // Composition repair: while the set is under the 40% LOW
+        // target, swap an unselected LOW candidate (in doctrine rank
+        // order) in for a selected non-LOW leg of EQUAL OR LOWER raw
+        // grade — never the lead slot, and only when every guard still
+        // passes (one per player, two per game, one per game among the
+        // anchors after the swap, team-kind rules). The swap never
+        // costs raw grade; when no such swap exists the set keeps the
+        // ranking's legs and the doctrine line says it is under target.
+        var lowTarget = Math.ceil(0.4 * out.length);
+        function lowCount() { return out.filter(function (x) { return x._vc === "LOW"; }).length; }
+        var guardN = 0;
+        while (out.length >= 3 && lowCount() < lowTarget && guardN++ < 12) {
+          var swapped = false;
+          for (var ci = 0; ci < pool.length && !swapped; ci++) {
+            var cand = pool[ci];
+            if (cand._vc !== "LOW" || out.indexOf(cand) >= 0) continue;
+            if (contestedBlocked(cand)) continue;
+            for (var si = out.length - 1; si >= 1; si--) {
+              var cur = out[si];
+              if (cur._vc === "LOW") continue;
+              if (cand._raw < cur._raw) continue;
+              var rest = out.filter(function (_, ix) { return ix !== si; });
+              if (cand.teamPick) {
+                var clash = rest.some(function (y) {
+                  return y.teamPick && y.gl === cand.gl && ((cand.kind === "total") === (y.kind === "total"));
+                });
+                if (clash) continue;
+              } else if (rest.some(function (y) { return !y.teamPick && y.p === cand.p; })) continue;
+              if (rest.filter(function (y) { return y.gl === cand.gl; }).length >= 2) continue;
+              if (si < 3) {
+                var anchorGames = [0, 1, 2].filter(function (ix) { return ix !== si && out[ix]; }).map(function (ix) { return out[ix].gl; });
+                if (anchorGames.indexOf(cand.gl) >= 0) continue;
+              }
+              out[si] = cand; swapped = true; break;
+            }
+          }
+          if (!swapped) break;
+        }
+        var counts = { LOW: 0, STANDARD: 0, HIGH: 0 };
+        out.forEach(function (x) { counts[x._vc]++; });
+        var boardLow = pool.filter(function (x) { return x._vc === "LOW"; }).length;
+        var corrOk = true, firstGames = {}, gcAll = {}, maxGame = 0;
+        out.slice(0, 3).forEach(function (x) { if (firstGames[x.gl]) corrOk = false; firstGames[x.gl] = true; });
+        out.forEach(function (x) { gcAll[x.gl] = (gcAll[x.gl] || 0) + 1; if (gcAll[x.gl] > maxGame) maxGame = gcAll[x.gl]; });
+        if (maxGame > 2) corrOk = false;
+        out._doctrine = {
+          counts: counts, lowTarget: lowTarget, boardLow: boardLow, corrOk: corrOk,
+          shortfall: counts.LOW < lowTarget && boardLow < lowTarget ? boardLow : null,
+          anchors: out.slice(0, 3).map(function (x) {
+            return { label: x.teamPick ? x.label : x.p, cush: x._cush, vc: x._vc };
+          })
+        };
         return out;
       }
       function renderSet() {
@@ -8351,7 +8529,20 @@
             ? '<div class="alert-ok">Top pick: <strong>' + esc(legs[0].p) + "</strong> — " + supportCount(legs[0]) + " of 12 analysts agree. That consensus is what leads this set." + (fbSupCount(legs[0]) ? " " + fbSupCount(legs[0]) + " of those supports are on fallback evidence" + (supportCount(legs[0]) - fbSupCount(legs[0]) < 7 ? " — the count reaches 7 only with the ladder." : ".") : "") + "</div>"
             : '<div class="alert-warn">No consensus top pick in this set — no leg has 7 of the 12 analysts behind it (best leg: ' + supportCount(legs[0]) + "/12). It leads with the best available; treat the set as weaker than the grades alone suggest.</div>";
         }
-        $("setalert").innerHTML = topLine +
+        var doctrineLine = "";
+        if (legs.length && legs._doctrine) {
+          var dl = legs._doctrine;
+          doctrineLine = '<div class="doctrine-line"><strong>Set doctrine:</strong> ' +
+            dl.counts.LOW + " LOW-VAR · " + dl.counts.STANDARD + " STANDARD · " + dl.counts.HIGH + " HIGH-VAR" +
+            " — correlation check " + (dl.corrOk ? "passed (no game repeated in the anchors; at most 2 legs per game)" : "FAILED") +
+            " · anchor cushions: " + dl.anchors.map(function (a) {
+              return esc(a.label) + " " + (a.cush == null ? "—" : (a.cush >= 0 ? "+" : "") + (Math.round(a.cush * 10) / 10));
+            }).join(", ") +
+            (dl.shortfall != null ? " · <strong>only " + dl.shortfall + " low-variance leg" + (dl.shortfall === 1 ? "" : "s") + " on this board</strong> — the set fills with the best available instead" : "") +
+            (dl.shortfall == null && dl.counts.LOW < dl.lowTarget ? " · under the 40% low-variance target — no equal-grade low-variance swap was left" : "") +
+            "</div>";
+        }
+        $("setalert").innerHTML = topLine + doctrineLine +
           (currentSize >= 20
             ? '<div class="alert-bad">20-pick = lottery-style. The combined odds look huge because the real chance is tiny — read “How the book sees it” below before staking anything.</div>'
             : currentSize >= 9

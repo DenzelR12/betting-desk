@@ -409,6 +409,22 @@
         .linetile .v { font-size: 19px; }
         .leadrow .cols { gap: 8px; }
       }
+      /* ---------- board filter toolbar + collapsible sections (Dec 19, 2026) ---------- */
+      .bd-toolbar { position: sticky; top: 8px; z-index: 60; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; margin-bottom: 14px; box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+      .bd-trow { display: flex; align-items: center; gap: 8px; }
+      .bd-q { flex: 1 1 auto; min-width: 0; height: 44px; -webkit-appearance: none; appearance: none; background: var(--surface2); border: 1px solid var(--border); border-radius: 999px; color: var(--text); font: inherit; font-size: 16px; padding: 0 16px; }
+      .bd-q::placeholder { color: var(--dim); }
+      .bd-q:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .bd-count { color: var(--dim); font-size: 13px; font-weight: 600; white-space: nowrap; }
+      .bd-clear { flex: 0 0 auto; min-height: 40px; padding: 8px 14px; border-radius: 999px; background: transparent; border: 1px solid var(--border); color: var(--dim); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+      .bd-chips { margin-top: 8px; overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+      .bd-chips::-webkit-scrollbar { display: none; }
+      .bd-chip { flex: 0 0 auto; min-height: 40px; padding: 8px 14px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--border); color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+      .bd-chip.on { background: var(--accent); border-color: var(--accent); color: #060b16; }
+      .bd-sep { flex: 0 0 auto; width: 1px; align-self: stretch; background: var(--border); margin: 2px; }
+      h2.bd-collapsible { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .bd-chev { display: inline-block; width: 0; height: 0; margin-left: 12px; vertical-align: middle; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 10px solid var(--accent); transform: rotate(-90deg); transition: transform .15s ease; }
+      .bd-chev.open { transform: none; }
     </style>
   </head>
   <body>
@@ -462,6 +478,24 @@
       </nav>
 
       <main>
+        <div class="bd-toolbar" id="bd-toolbar">
+          <div class="bd-trow">
+            <input id="bd-q" class="bd-q" type="search" placeholder="Search players, teams, stats…" aria-label="Search the board" autocomplete="off" />
+            <span class="bd-count" id="bd-count"></span>
+            <button type="button" class="bd-clear" id="bd-clear">Clear</button>
+          </div>
+          <div class="bd-trow bd-chips" id="bd-chips" role="group" aria-label="Filter the board">
+            <button type="button" class="bd-chip on" data-lg="">All</button>
+            <button type="button" class="bd-chip" data-lg="NBA">NBA</button>
+            <button type="button" class="bd-chip" data-lg="NFL">NFL</button>
+            <button type="button" class="bd-chip" data-lg="NHL">NHL</button>
+            <button type="button" class="bd-chip" data-lg="NCAAM">NCAAM</button>
+            <button type="button" class="bd-chip" data-lg="NCAAW">NCAAW</button>
+            <span class="bd-sep" aria-hidden="true"></span>
+            <button type="button" class="bd-chip" id="bd-top" aria-pressed="false">Top picks (7+)</button>
+            <button type="button" class="bd-chip" id="bd-fin" aria-pressed="false">Hide final</button>
+          </div>
+        </div>
         <!-- ============ LANDING ============ -->
         <div id="home">
           <div class="snapbar" role="status">
@@ -7384,7 +7418,7 @@
           var hook = a.role === "Live Bet" ? ' data-livetake="' + esc(p.p) + " · " + esc(p.s) + '"' : "";
           return '<li' + hook + '><span class="verdict ' + a.verdict + '">' + label + "</span>" + (a.fb ? '<span class="fbt">F' + a.fb + '</span>' : "") + "<strong style=\"color:var(--text)\">" + esc(a.role) + ":</strong> " + esc(a.reason) + "</li>";
         }).join("");
-        return '<article class="prop">' +
+        return '<article class="prop" data-search="' + esc((p.p + " " + p.t + " " + (p.o || "") + " " + p.s + " " + (p.gl || "")).toLowerCase()).replace(/"/g, "&quot;") + '" data-league="' + esc(p.l) + '" data-top="' + (topPickOk(p) ? "1" : "0") + '" data-game="' + esc(p.gl || "").replace(/"/g, "&quot;") + '">' +
           '<div class="head"><div><div class="name">' + (rank != null ? '<span style="color:var(--dim)">' + rank + ". </span>" : "") +
             esc(p.p) + " — " + esc(p.sd) + " " + p.ln + " " + esc(p.s) +
             (p.pr != null ? ' <span style="color:var(--dim)">' + fmtOdds(p.pr) + "</span>" : "") + "</div>" +
@@ -7734,7 +7768,7 @@
               teamCallRow("Winner", tpick.winner) + teamCallRow("Spread", tpick.spread) + teamCallRow("Total", tpick.total) +
               '<p class="muted-note" style="margin:6px 0 0;">Graded against ' + esc(tpick.book) + "'s line, from the splits, head-to-head, form and injury data on this card. Team calls also appear in the Team Picks list and Analyst Calls, and can be drawn into Best Picks sets, tagged TEAM.</p></div>";
           }
-          return '<article class="matchup">' + head + lineTiles + marketBlock + form + history + leaders + injuries + injuryImpact + tradeImpact + usageImpact + teamBlock + graded + "</article>";
+          return '<article class="matchup" data-search="' + esc((g.label + " " + awayName + " " + homeName).toLowerCase()).replace(/"/g, "&quot;") + '" data-league="' + esc(g.league) + '" data-game="' + esc(g.label).replace(/"/g, "&quot;") + '">' + head + lineTiles + marketBlock + form + history + leaders + injuries + injuryImpact + tradeImpact + usageImpact + teamBlock + graded + "</article>";
         }).join("");
       })();
 
@@ -9292,5 +9326,127 @@
         } catch (e) {}
       })();
 </script>
+    <script>
+      /* ---------- board filter toolbar + collapsible sections (Dec 19, 2026) ----------
+         Display-only layer: filtering toggles card visibility, it never
+         re-renders or re-grades anything; clearing restores every card. */
+      (function () {
+        var F = { q: "", lg: "", top: false, fin: false };
+        var qEl = document.getElementById("bd-q");
+        var countEl = document.getElementById("bd-count");
+        var chips = document.querySelectorAll("#bd-chips .bd-chip[data-lg]");
+        function filtersActive() { return !!(F.q || F.lg || F.top || F.fin); }
+        function finalGames() {
+          var finals = {};
+          var cards = document.querySelectorAll("#matchuplist article.matchup");
+          for (var i = 0; i < cards.length; i++) {
+            var ls = cards[i].querySelector(".livestat");
+            var isF = !!(ls && /final/i.test(ls.textContent || ""));
+            cards[i].setAttribute("data-final", isF ? "1" : "0");
+            if (isF) finals[cards[i].getAttribute("data-game")] = true;
+          }
+          return finals;
+        }
+        function applyFilters() {
+          var finals = finalGames();
+          var cards = document.querySelectorAll("#leagueboards article.prop");
+          var shown = 0, i, j, c, ok;
+          for (i = 0; i < cards.length; i++) {
+            c = cards[i]; ok = true;
+            if (F.q && (c.getAttribute("data-search") || "").indexOf(F.q) === -1) ok = false;
+            if (ok && F.lg && c.getAttribute("data-league") !== F.lg) ok = false;
+            if (ok && F.top && c.getAttribute("data-top") !== "1") ok = false;
+            if (ok && F.fin && finals[c.getAttribute("data-game")]) ok = false;
+            c.style.display = ok ? "" : "none";
+            if (ok) shown++;
+          }
+          var wraps = document.querySelectorAll("#leagueboards > div");
+          for (i = 0; i < wraps.length; i++) {
+            var w = wraps[i];
+            var wLg = (w.id || "").toUpperCase();
+            var pcards = w.querySelectorAll("article.prop");
+            var anyVis = false;
+            for (j = 0; j < pcards.length; j++) if (pcards[j].style.display !== "none") { anyVis = true; break; }
+            var show;
+            if (!filtersActive()) show = true;
+            else if (F.lg && wLg !== F.lg) show = false;
+            else show = anyVis || pcards.length === 0;
+            w.style.display = show ? "" : "none";
+          }
+          var mc = document.querySelectorAll("#matchuplist article.matchup");
+          var mshown = 0;
+          for (i = 0; i < mc.length; i++) {
+            c = mc[i]; ok = true;
+            if (F.q && (c.getAttribute("data-search") || "").indexOf(F.q) === -1) ok = false;
+            if (ok && F.lg && c.getAttribute("data-league") !== F.lg) ok = false;
+            if (ok && F.fin && c.getAttribute("data-final") === "1") ok = false;
+            c.style.display = ok ? "" : "none";
+            if (ok) mshown++;
+          }
+          if (countEl) countEl.textContent = shown + " props" + (filtersActive() ? " · " + mshown + " matchups" : "");
+        }
+        window.bdApplyFilters = applyFilters;
+        if (qEl) qEl.addEventListener("input", function () { F.q = qEl.value.trim().toLowerCase(); applyFilters(); });
+        for (var ci = 0; ci < chips.length; ci++) chips[ci].addEventListener("click", function () {
+          F.lg = this.getAttribute("data-lg") || "";
+          for (var j = 0; j < chips.length; j++) chips[j].classList.toggle("on", chips[j] === this);
+          applyFilters();
+        });
+        function wireToggle(id, key) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener("click", function () {
+            F[key] = !F[key];
+            el.classList.toggle("on", F[key]);
+            el.setAttribute("aria-pressed", F[key] ? "true" : "false");
+            applyFilters();
+          });
+        }
+        wireToggle("bd-top", "top");
+        wireToggle("bd-fin", "fin");
+        var clearEl = document.getElementById("bd-clear");
+        if (clearEl) clearEl.addEventListener("click", function () {
+          F.q = ""; F.lg = ""; F.top = false; F.fin = false;
+          if (qEl) qEl.value = "";
+          for (var j = 0; j < chips.length; j++) chips[j].classList.toggle("on", (chips[j].getAttribute("data-lg") || "") === "");
+          ["bd-top", "bd-fin"].forEach(function (id) { var el = document.getElementById(id); if (el) { el.classList.remove("on"); el.setAttribute("aria-pressed", "false"); } });
+          applyFilters();
+        });
+        applyFilters();
+        setInterval(function () { if (filtersActive()) applyFilters(); }, 30000);
+
+        /* Collapsible heavy sections: the section body is wrapped in a
+           container and toggled; the body elements the renderers write
+           into keep their ids and are never touched. */
+        var SECTIONS = [["calls", false], ["coaches", false], ["history", false], ["matchups", true], ["teampicks", true], ["eod", true]];
+        SECTIONS.forEach(function (pair) {
+          var sec = document.getElementById(pair[0]);
+          if (!sec) return;
+          var h2 = sec.querySelector("h2.secttl");
+          if (!h2) return;
+          var body = document.createElement("div");
+          body.className = "bd-sect-body";
+          var kids = Array.prototype.slice.call(sec.childNodes);
+          for (var k = 0; k < kids.length; k++) if (kids[k] !== h2) body.appendChild(kids[k]);
+          sec.appendChild(body);
+          var chev = document.createElement("span");
+          chev.setAttribute("aria-hidden", "true");
+          h2.appendChild(chev);
+          h2.classList.add("bd-collapsible");
+          h2.setAttribute("role", "button");
+          h2.setAttribute("tabindex", "0");
+          var open = pair[1];
+          function setOpen() {
+            body.style.display = open ? "" : "none";
+            h2.setAttribute("aria-expanded", open ? "true" : "false");
+            chev.className = "bd-chev" + (open ? " open" : "");
+          }
+          setOpen();
+          function toggle() { open = !open; setOpen(); }
+          h2.addEventListener("click", toggle);
+          h2.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+        });
+      })();
+    </script>
   </body>
 </html>

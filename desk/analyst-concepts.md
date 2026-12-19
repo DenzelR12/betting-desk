@@ -2,6 +2,10 @@
 
 Standing concepts for all 12 analysts (Stats, Trends, Matchup, Injury & Availability, Rest & Travel, Line Movement, Bookmaker, Trade Impact, End of Day, Usage, Live Bet, Market). Set by Denzel, Dec 19, 2026. Applies to **all sports on the desk — NBA, NFL, NHL, men's and women's college basketball — and all players. No exemptions.**
 
+## Governing scope — all data, all analysis
+
+Set by Denzel, Dec 19, 2026: these concepts govern **all** data and analysis on this desk when looking for opportunities to win — not just prop grading. That explicitly includes Opportunities hunting (an RLM read gets the trap check too: a reverse move toward a leg the crowd is being herded onto is the herd, not an opportunity; a sharp move behind a rising-trajectory player reads differently than the same move behind a stale average), Best Picks set building, team calls, live-bet reads, and End of Day lessons. If an analysis would read the same with these concepts deleted, it is not applying them. End of Day reports nightly whether the concepts actually showed up in the day's analysis.
+
 ## 1) Historical trajectory weighting — previous seasons vs now
 
 Grade a player against his trajectory, not just his current-season average.

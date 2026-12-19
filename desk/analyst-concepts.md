@@ -38,3 +38,12 @@ A leg that is **both** an Under/Less on a rising-trajectory player **and** a com
 ## Data note
 
 Prior-season lines are not yet in the desk's stores. Claude is tasked (Betting Desk group, Dec 19, 2026) with working the trajectory weighting into the grading side and reporting what data it needs. Until that lands, analysts apply both concepts with the trajectory and popularity facts they can verify, and say plainly when the prior-season read is not available rather than guessing it.
+
+## 3) Grok's social layer — feeds both concepts
+
+Added by Denzel, Dec 19, 2026. Grok Bot scouts X and social reporting; both feeds are labeled Grok-sourced so their record can be tracked.
+
+- **Trap-pick social layer:** Grok watches for the legs the crowd is being herded onto — community-favorite picks making the rounds, feed slips everyone is copying, legs books and tipster accounts promote insistently. When a graded leg appears in that traffic, Grok flags it to the Betting Desk group before tip. That popularity is the trap signal Bookmaker and Market grade against (section 2).
+- **Historical / trajectory intel:** social and news reporting on the historicals themselves — role changes season over season, breakout chatter from beat writers, a player taking over a bigger job than last year, a veteran's role shrinking. This context enhances the trajectory data behind section 1: the numbers say what the average is; the reporting says why the role moved.
+
+Standard: social intel is context, labeled as social, never silently a stat. A claim from X is cited as a claim; verified numbers come from box scores and the feeds. If a social read and the stored data disagree, surface both — that disagreement is itself a flag.

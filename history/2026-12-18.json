@@ -2,7 +2,7 @@
  "date": "2026-12-18",
  "dayLabel": "Fri Dec 18, 2026",
  "archivedAt": "2026-12-19T06:35:00.000Z",
- "note": "Archived by the Dec 18 End of Day run before the page's MARKET reset and EOD overwrite. Props are the main desk's full 155-prop graded board for 2026-12-18 (all books), settled against final box scores read from ESPN-linked box-score sources (Sportradar/CornerWire/WMT/Inside the Hall tables opened by the review's stat passes). 3 props voided on DNPs (Jalen Duren x2, Davion Mitchell). Team calls are the main desk's server-settled results (45-30), reported as-is.",
+ "note": "Archived by the Dec 18 End of Day run before the page's MARKET reset and EOD overwrite. Props are the main desk's full 155-prop graded board for 2026-12-18 (all books), settled against final box scores read from ESPN-linked box-score sources (Sportradar/CornerWire/WMT/Inside the Hall tables opened by the review's stat passes). 3 props voided on DNPs (Jalen Duren x2, Davion Mitchell). Team calls are the main desk's server-settled results (45-30), reported as-is. Correction filed the same night: the top-pick and deliberation figures were aligned to the main desk's settled consensus/deliberation records (see review.topPicks7.note), and L8 was retired in the page's lessons book after NCAAM Points Unders went 4-1.",
  "props": [
   {
    "player": "Sebastian Aho",
@@ -18426,39 +18426,59 @@
    }
   },
   "topPicks7": {
-   "qualifiedMainDesk": 39,
-   "qualifiedTotal": 155,
-   "uniqueBoard": {
-    "qualified": {
-     "hits": 7,
-     "misses": 17
-    },
-    "rest": {
-     "hits": 42,
-     "misses": 37
-    }
+   "qualifiedAtGrading": 39,
+   "qualifiedSettled": 27,
+   "qualifiedRecord": {
+    "hits": 22,
+    "misses": 5
    },
-   "note": "39 of the main desk's 155 graded props carried 7+ analyst supports. On the page's unique-play board (103 decided), the 24 qualifiers went 7-17 while the rest went 42-37 \u2014 support count alone did not make a pick safer tonight."
+   "restRecord": {
+    "hits": 58,
+    "misses": 67
+   },
+   "note": "Main desk's settled consensus (authoritative): 39 of the day's 155 props carried 7+ analyst supports at grading; the 27 decided qualifiers on the desk's distinct-play record went 22-5, against 58-67 for the rest of the board \u2014 the 7+ support group was the desk's best pocket tonight, even though its 95-grade marquee cluster (SGA assists, Hartenstein rebounds, Gobert assists, Harden points) went 0-for-4 decided. Team calls: 0 of 75 qualified. An earlier draft of this review quoted 7-17 from stale page-snapshot support counts; that figure was wrong against the desk's settled record and is corrected here."
   },
   "deliberation": {
-   "challengesStored": 41,
-   "challengesSettled": 35,
-   "concededRight": 12,
-   "concededWrong": 8,
-   "heldRight": 5,
-   "heldWrong": 10,
-   "challengersWon": {
-    "End of Day": 6,
-    "Rest & Travel": 6,
-    "Injury": 5,
-    "Usage": 1
+   "source": "main desk deliberationSettlement for 2026-12-18 (full board records)",
+   "byDesk": {
+    "Stats": {
+     "concededRight": 9,
+     "concededWrong": 6,
+     "heldRight": 3,
+     "heldWrong": 3
+    },
+    "Trends": {
+     "concededRight": 17,
+     "concededWrong": 12,
+     "heldRight": 4,
+     "heldWrong": 6
+    },
+    "Bookmaker": {
+     "concededRight": 0,
+     "concededWrong": 0,
+     "heldRight": 3,
+     "heldWrong": 6
+    }
    },
-   "challengersLost": {
-    "End of Day": 7,
-    "Rest & Travel": 4,
-    "Usage": 6
+   "challengers": {
+    "Usage": {
+     "won": 16,
+     "lost": 7
+    },
+    "Rest & Travel": {
+     "won": 10,
+     "lost": 8
+    },
+    "End of Day": {
+     "won": 10,
+     "lost": 13
+    },
+    "Injury": {
+     "won": 5,
+     "lost": 0
+    }
    },
-   "note": "20 concessions moved a take to mixed, changing those picks' published support/oppose counts versus the pre-deliberation takes; no conceded support take belonged to a pick at the 7-support boundary in the stored board, so no top-pick status flip is recorded. Usage's challenges went 1-6 \u2014 its evidence was the weakest of the round."
+   "note": "Usage was the round's strongest challenger (16-7); End of Day's challenges went 10-13. Concessions were common (Stats 15, Trends 29) and landed right more often than wrong (26-18 across the three challenged desks). The GitHub page's own stored deliberation arrays are a subset (41 challenges visible in the page snapshots); the desk's server-side settlement above is the full record."
   },
   "fallback": {
    "takes": 204,

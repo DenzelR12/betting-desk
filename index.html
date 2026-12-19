@@ -224,6 +224,7 @@
       .verdict.support { background: var(--good); } .verdict.oppose { background: var(--bad-bg); }
       .verdict.mixed { background: var(--warn); color: #131a08; }
       .verdict.nodata { background: #5c7186; }
+      .fbt { display: inline-block; border-radius: 4px; padding: 0 4px; margin-right: 5px; font-size: 10.5px; font-weight: 700; background: #5c7186; color: #fff; vertical-align: 1px; }
 
       /* pick builder */
       .sizes { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
@@ -655,6 +656,7 @@
             <div class="card">
               <h3>The twelve analysts</h3>
               <p>Every prop card is voted on by twelve desks: <strong>Stats</strong> (averages vs line), <strong>Matchup</strong> (opponent and pace), <strong>Injury &amp; Availability</strong>, <strong>Rest &amp; Travel</strong> (back-to-backs, road trips), <strong>Line Movement</strong> (which way the market is pushing), <strong>Market</strong> (the twelfth desk — the market wire: opener vs current line and the public splits, shared by every desk; it votes on team calls and caps a spread call the sharp money is running against), <strong>Trends</strong> (recent form), <strong>Bookmaker</strong> (price and value), <strong>Trade Impact</strong> (recent trades and the rotation holes they leave — it votes only when a trade touches the player's team), <strong>End of Day</strong> (the post-mortem desk — it votes from the desk's own graded results and the adjustments in effect, and only where a real pattern exists), and <strong>Usage</strong> (minutes and usage redistribution — it votes only where an absence or pace read is on record for the player), and <strong>Live Bet</strong> (the in-game desk — it reads the live box scores while games are in progress and judges each graded prop against live pace). A green chip means that desk <strong>supports</strong> the play, brick means it <strong>opposes</strong> — tap a card open and each vote gives its reason. And the <strong>Analyst Calls</strong> section lists every desk's every call by name — who it backed, who it rejected, and the reason for each — so a count like "2 against" never stands on this page without the names behind it.</p>
+              <p><strong>Fallback votes (F1 / F2 / F3).</strong> When a desk has no direct read on a pick, it no longer just shrugs "mixed": it walks a ladder — <strong>F1</strong> adjacent evidence in its own lens (a sibling line's schedule fields, a stored home/away split, the other book's number on the same prop, the game's pace), <strong>F2</strong> the archive base rate for that league and side (it votes only with 5+ decided behind it and a record running 60%+ one way; thinner records are printed as a note, not a vote), <strong>F3</strong> borrowing the strongest direct read from another desk on the same pick. The reason always starts "No direct read — " and names the tier and the evidence. Fallback votes count like any vote — including toward the 7-analyst top-pick bar — but the card shows how many of the supports are on fallback evidence, and in the desks' deliberation a fallback vote concedes to any direct-evidence challenge. Trade Impact still abstains when no trade touches the game, and Live Bet still reads live pace only.</p>
             </div>
             <div class="card">
               <h3>End of Day analyst</h3>
@@ -5844,10 +5846,12 @@
           if (!t) return;
           targeted[c.target] = true; issued[c.challenger] = (issued[c.challenger] || 0) + 1;
           var line;
+          var fbWeak = !c.barMet && t.fb && (c.channel === "C1a" || c.channel === "C1b" || c.channel === "C1c" || c.channel === "C2a" || c.channel === "C3" || c.channel === "C4");
+          if (fbWeak) c.barMet = true;
           if (c.barMet) {
             t.verdict = c.hardTo || "mixed";
             t.reason += " Conceded to " + c.challenger + " in deliberation: " + c.short + ".";
-            line = c.challenger + " challenged " + c.target + ": " + c.evidence + " \u2014 " + c.target + " conceded.";
+            line = c.challenger + " challenged " + c.target + ": " + c.evidence + " \u2014 " + c.target + " conceded" + (t.fb && c.channel !== "C5" ? " (fallback vote)" : "") + ".";
             applied.push({ challenger: c.challenger, challenged: c.target, evidence: c.evidence, outcome: "conceded", line: line });
           } else {
             t.reason += " Holds vs " + c.challenger + ": " + firstClause(t.reason) + ".";
@@ -6143,6 +6147,464 @@
         });
         resolveChallenges(call, takes, cands);
       }
+      /* ---------- the fallback ladder (Dec 18, 2026) ----------
+         Denzel: "We need to do something for mixed feeling because there is
+         no data there for them. Needs something that can still help them
+         vote and not just guess." When a desk's primary read on a pick is
+         EMPTY (it would otherwise vote mixed for no-data reasons, or
+         nodata), the desk walks three tiers and votes from the first tier
+         with real stored evidence:
+           Tier 1 — adjacent evidence in the desk's own lens, stored on
+             the pick or its game;
+           Tier 2 — archive / base-rate evidence (the HISTORY_READ
+             aggregate for the league + side, or the desk's own record
+             book overall): needs 5+ decided to vote, and only when the
+             record runs 60%+ one way; 3–4 decided, or a record under
+             60%, annotates the mixed reason only;
+           Tier 3 — borrowed evidence: lean with the strongest DIRECT read
+             among the other desks on the same pick (hard fact > proven
+             slice > lesson > plain direct read). Never from another
+             fallback vote (no chains).
+         Every fallback vote's reason begins "No direct read — " and names
+         the tier and the evidence with sample sizes; the take carries
+         fb: 1|2|3, rendered as a small F1/F2/F3 tag. Trade Impact keeps
+         its honest no-call and Live Bet stays live-pace only — both are
+         exempt. If no tier has anything, the desk stays mixed/nodata:
+         honest empty, never invention. Fallback votes count in support
+         counts and the 7-rule exactly like direct votes, but the support
+         line prints the split ("N on fallback evidence"), and in
+         deliberation a fallback verdict concedes to any challenge that
+         cites direct evidence from the challenger's own lens. The main
+         desk runs the identical ladder server-side; its fallback takes
+         arrive inside dv and are shown verbatim. */
+      function fbSet(take, tier, verdict, evidence, notes) {
+        take.verdict = verdict;
+        take.fb = tier;
+        take.reason = "No direct read — " + evidence + (notes && notes.length ? " " + notes.join(" ") : "");
+      }
+      function fbSupCount(x) {
+        var t = (x && (x.analysts || x.takes)) || [];
+        return t.filter(function (a) { return a.verdict === "support" && a.fb; }).length;
+      }
+      function histFor(p) {
+        var H = (typeof HIST !== "undefined" && HIST) || {};
+        return H[p.gl] || (p.gl2 ? H[p.gl2] : null) || null;
+      }
+      function fbSideRate(rec) {
+        if (!rec || !rec.support || !rec.oppose) return null;
+        var n = rec.support.hits + rec.support.misses + rec.oppose.hits + rec.oppose.misses;
+        if (!n) return null;
+        return { n: n, right: rec.support.hits + rec.oppose.misses, wrong: rec.support.misses + rec.oppose.hits, rate: (rec.support.hits + rec.oppose.misses) / n };
+      }
+      function fbTier2Book(take, role, notes, what) {
+        var sr = fbSideRate(bookOf(role));
+        if (!sr) return false;
+        var lbl = "this desk's own stance record on " + what + " runs " + sr.right + "–" + sr.wrong + " across " + sr.n + " decided";
+        if (sr.n >= 5) {
+          if (sr.rate >= 0.6) { fbSet(take, 2, "support", "Tier 2 (own record book): " + lbl + " — when it takes a stance its side is usually right, so it votes with its own base rate.", notes); return true; }
+          if (sr.rate <= 0.4) { fbSet(take, 2, "oppose", "Tier 2 (own record book): " + lbl + " — when it takes a stance its side is usually wrong, so it votes against its own base rate.", notes); return true; }
+          if (!/Book:/.test(take.reason || "")) notes.push("Fallback base rate noted: " + lbl + " — real, but not one-sided enough (the ladder needs 60% one way) to vote from.");
+        } else if (sr.n >= 3 && !/Book:/.test(take.reason || "")) {
+          notes.push("Fallback base rate noted: " + lbl + " — under the ladder's 5-decided bar to vote from; noted only.");
+        }
+        return false;
+      }
+      function fbTier2Prop(take, role, p, notes) {
+        var g = histRec(p.l + "|" + p.sd);
+        if (g) {
+          var n = g.hits + g.misses, lbl = p.l + " " + p.sd + " plays stand at " + g.hits + "–" + g.misses + " across " + n + " decided in the desk's graded archive";
+          var cited = (take.reason || "").indexOf("archived record " + g.hits + "–" + g.misses) >= 0;
+          if (n >= 5) {
+            var rate = g.hits / n;
+            if (rate >= 0.6) { fbSet(take, 2, "support", "Tier 2 (archive base rate): " + lbl + " — a record running one way, so this desk votes with the base rate.", notes); return true; }
+            if (rate <= 0.4) { fbSet(take, 2, "oppose", "Tier 2 (archive base rate): " + lbl + " — the base rate runs against this side, so this desk votes against it.", notes); return true; }
+            if (!cited) notes.push("Fallback base rate noted: " + lbl + " — real, but not one-sided enough (the ladder needs 60% one way) to vote from.");
+          } else if (n >= 3 && !cited) {
+            notes.push("Fallback base rate noted: " + lbl + " — under the ladder's 5-decided bar to vote from; noted only.");
+          }
+        }
+        return fbTier2Book(take, role, notes, "graded props");
+      }
+      function fbTier2Team(take, role, kind, league, notes) {
+        var g = league ? histRec(league + "|" + kind) : null;
+        if (g) {
+          var n = g.hits + g.misses, lbl = league + " " + kind + " calls stand at " + g.hits + "–" + g.misses + " across " + n + " decided in the desk's graded archive";
+          var cited = (take.reason || "").indexOf("archived record " + g.hits + "–" + g.misses) >= 0;
+          if (n >= 5) {
+            var rate = g.hits / n;
+            if (rate >= 0.6) { fbSet(take, 2, "support", "Tier 2 (archive base rate): " + lbl + " — a record running one way, so this desk votes with the base rate.", notes); return true; }
+            if (rate <= 0.4) { fbSet(take, 2, "oppose", "Tier 2 (archive base rate): " + lbl + " — the base rate runs against this side, so this desk votes against it.", notes); return true; }
+            if (!cited) notes.push("Fallback base rate noted: " + lbl + " — real, but not one-sided enough (the ladder needs 60% one way) to vote from.");
+          } else if (n >= 3 && !cited) {
+            notes.push("Fallback base rate noted: " + lbl + " — under the ladder's 5-decided bar to vote from; noted only.");
+          }
+        }
+        return fbTier2Book(take, role, notes, "graded picks");
+      }
+      function fbBorrowRank(t) {
+        var r = t.reason || "";
+        if (t.role === "Injury & Availability" && /(listed|flag)/.test(r) && /(Out|Doubtful)/.test(r)) return 3;
+        if (t.role === "Usage" && t.verdict === "oppose" && /usage read|USAGE|minutes\/usage/.test(r)) return 3;
+        if (t.role === "Market" && /REVERSE/.test(r)) return 3;
+        if (/The book sets this vote|The archive sets this vote/.test(r)) return 2;
+        if (/^From the desk's own post-mortem:/.test(r) || /\bLesson (L?\d|C)/.test(r)) return 1;
+        return 0;
+      }
+      function fbBorrow(takes, selfRole) {
+        var best = null, bestRank = -1, tie = false;
+        takes.forEach(function (t) {
+          if (t.role === selfRole || t.fb || t.role === "Live Bet" || t.role === "Trade Impact") return;
+          if (t.verdict !== "support" && t.verdict !== "oppose") return;
+          var rk = fbBorrowRank(t);
+          if (rk > bestRank) { bestRank = rk; best = t; tie = false; }
+          else if (rk === bestRank && best && t.verdict !== best.verdict) tie = true;
+        });
+        return (!best || tie) ? null : best;
+      }
+      function fbBorrowSet(take, src, notes) {
+        fbSet(take, 3, src.verdict, "Tier 3 (borrowed read): leaning with " + src.role + "'s read: " + firstClause(src.reason), notes);
+      }
+      /* ----- Tier 1, props ----- */
+      function fbStatsT1(p, take, notes) {
+        if (p.s.indexOf("+") < 0) return false;
+        var comps = ["Points", "Rebounds", "Assists"], got = [], sum = 0;
+        comps.forEach(function (cs) {
+          var rows = PROPS.filter(function (q) { return q !== p && q.p === p.p && q.s === cs && q.sa != null; });
+          rows.sort(function (a, b) { return (b.bk === p.bk ? 1 : 0) - (a.bk === p.bk ? 1 : 0); });
+          if (rows.length) { got.push(cs + " " + rows[0].sa); sum += rows[0].sa; }
+        });
+        if (got.length < 2 || sum === p.ln) return false;
+        var over = isOver(p.sd), above = sum > p.ln, verdict = (above === over) ? "support" : "oppose";
+        fbSet(take, 1, verdict, "Tier 1 (stat family): no hit rate is stored for the combined line, but his stored component averages — " + got.join(" + ") + " = " + fmtN(sum) + " per game — sit " + (above ? "above" : "below") + " the " + p.ln + " line, so this desk leans " + (verdict === "support" ? "with" : "against") + " the " + p.sd + ".", notes);
+        return true;
+      }
+      function fbTrendsT1(p, take, notes) {
+        var H = histFor(p); if (!H || !H.players) return false;
+        var pl = H.players[p.p]; if (!pl) return false;
+        var over = isOver(p.sd), fam = statFamily(p.s).toLowerCase();
+        function lean(avg, srcTxt) {
+          if (avg == null || isNaN(avg) || avg === p.ln) return false;
+          var above = avg > p.ln, verdict = (above === over) ? "support" : "oppose";
+          fbSet(take, 1, verdict, "Tier 1 (stored split): no recent-form averages are stored for this prop, but " + srcTxt + " — " + (above ? "above" : "below") + " the " + p.ln + " line, so this desk leans " + (verdict === "support" ? "with" : "against") + " the " + p.sd + ".", notes);
+          return true;
+        }
+        if (pl.haTxt) {
+          var m = pl.haTxt.match(/home ([\d.]+) · road ([\d.]+)/);
+          var pm = pl.haTxt.match(/\((\w+) per game/);
+          if (m && pm && pm[1].toLowerCase() === fam) {
+            if (lean(parseFloat(p.hm ? m[1] : m[2]), "his stored " + (p.hm ? "home" : "road") + " split in the matchup file averages " + (p.hm ? m[1] : m[2]) + " " + pm[1] + " per game")) return true;
+          }
+        }
+        if (pl.vsTxt) {
+          var vm = pl.vsTxt.match(/: ([\d.]+) (\w+) per game in (\d+) game/);
+          if (vm && vm[2].toLowerCase() === fam) {
+            if (lean(parseFloat(vm[1]), "his stored average against " + p.o + " is " + vm[1] + " " + vm[2] + " per game across " + vm[3] + " meetings")) return true;
+          }
+        }
+        return false;
+      }
+      function fbMatchupT1(p, take, notes) {
+        var H = histFor(p);
+        if (H) {
+          var oppS = p.hm ? (H.away && H.away.road) : (H.home && H.home.home);
+          var ownS = p.hm ? (H.home && H.home.home) : (H.away && H.away.road);
+          if (oppS && ownS && oppS.pa != null && ownS.pf != null && oppS.n >= 3 && ownS.n >= 3) {
+            var gap = oppS.pa - ownS.pf, over = isOver(p.sd);
+            if (Math.abs(gap) >= 4) {
+              var verdict = ((gap > 0) === over) ? "support" : "oppose";
+              fbSet(take, 1, verdict, "Tier 1 (opponent allowance): no form or record read is stored for " + p.o + ", but the matchup file has them allowing " + oppS.pa + " points per game in this split against " + ownS.pf + " scored per game by " + p.t + " (" + oppS.n + " / " + ownS.n + " games) — a " + (gap > 0 ? "leaky" : "stingy") + " matchup on paper, so this desk leans " + (verdict === "support" ? "with" : "against") + " the " + p.sd + ".", notes);
+              return true;
+            }
+          }
+        }
+        var clash = (typeof schemeClash === "function") ? schemeClash(p.t, p.o) : null;
+        if (clash && clash.txt) {
+          var od = coachOf(p.o), def = od && od.schemeDefense ? String(od.schemeDefense) : "";
+          var over2 = isOver(p.sd), v2 = null, why = "";
+          if (/\b(best|fewest|top-five|top-5|elite|stingiest|least)\b/i.test(def)) { v2 = over2 ? "oppose" : "support"; why = p.o + "'s stored scheme reads as a top-end defense"; }
+          else if (/\b(worst|most allowed|bottom|leaky|last)\b/i.test(def)) { v2 = over2 ? "support" : "oppose"; why = p.o + "'s stored scheme reads as a bottom-end defense"; }
+          if (v2) { fbSet(take, 1, v2, "Tier 1 (coaching scheme): no form or record read is stored for this matchup, but the coaching book's scheme-clash read is on file — " + clash.txt + " " + why + " — upgraded here from annotation to a lean.", notes); return true; }
+        }
+        return false;
+      }
+      function fbInjuryT1(p, take, notes) {
+        var ctx = ctxFor(p); if (!ctx || !ctx.injuries) return false;
+        var oppOut = ctx.injuries.filter(function (i) { return i.team === p.o && (i.status === "Out" || i.status === "Injured Reserve"); });
+        var oppFlag = ctx.injuries.filter(function (i) { return i.team === p.o && i.status !== "Out" && i.status !== "Injured Reserve"; });
+        if (oppOut.length === 1) {
+          fbSet(take, 1, "support", "Tier 1 (opponent availability): the graded player is clean, but the opponent is missing " + oppOut[0].player + " (Out) in the stored injury report — one rotation piece short on the other side, a small real edge for this leg.", notes);
+          return true;
+        }
+        if (oppFlag.length >= 2) {
+          fbSet(take, 1, "support", "Tier 1 (opponent availability): the graded player is clean, but the opponent carries " + oppFlag.length + " flagged players in the stored injury report (" + oppFlag.map(function (i) { return i.player + " " + i.status; }).join(", ") + ") — a thinned rotation on the other side, a small real edge for this leg.", notes);
+          return true;
+        }
+        return false;
+      }
+      function fbRestT1(p, take, notes) {
+        var sib = null;
+        for (var i = 0; i < PROPS.length; i++) { var q = PROPS[i]; if (q !== p && q.gl === p.gl && q.t === p.t && (q.rd != null || q.bb != null || q.g7 != null)) { sib = q; break; } }
+        if (!sib) return false;
+        var bits = [];
+        if (sib.rd != null) bits.push(sib.rd + " rest day(s)");
+        if (sib.bb) bits.push("the second night of a back-to-back");
+        if (sib.g7 != null) bits.push(sib.g7 + " game(s) in the last 7 days");
+        var ev = "Tier 1 (sibling schedule fields): this row stores no rest fields, but " + p.t + "'s schedule is on file on " + sib.p + "'s row for this game — " + bits.join(", ") + " — so this desk reads the same schedule";
+        if (sib.bb) { fbSet(take, 1, "oppose", ev + " and votes against the leg on the back-to-back.", notes); return true; }
+        if (p.hm === true && sib.rd != null && sib.rd >= 2) { fbSet(take, 1, "support", ev + " and votes with the leg: rested, at home.", notes); return true; }
+        if (p.hm === false && sib.rd === 0) { fbSet(take, 1, "oppose", ev + " and votes against the leg: no rest, on the road.", notes); return true; }
+        return false;
+      }
+      function fbLineMoveT1(p, take, notes) {
+        var over = isOver(p.sd);
+        if (p.mv != null && p.ln != null && p.mv !== p.ln) {
+          var w1 = over ? p.mv > p.ln : p.mv < p.ln;
+          fbSet(take, 1, w1 ? "support" : "oppose", "Tier 1 (own line drift): no opener is stored, but the line itself moved " + p.ln + " → " + p.mv + " after this board was graded — the market moved " + (w1 ? "with" : "away from") + " this side, so this desk votes " + (w1 ? "with" : "against") + " it.", notes);
+          return true;
+        }
+        if (p.ol != null && p.ln != null && p.ol !== p.ln) {
+          var w2 = over ? p.ln > p.ol : p.ln < p.ol;
+          fbSet(take, 1, w2 ? "support" : "oppose", "Tier 1 (own line drift): the prop's own stored line moved " + p.ol + " → " + p.ln + " from first capture — the market moved " + (w2 ? "with" : "away from") + " this side, so this desk votes " + (w2 ? "with" : "against") + " it.", notes);
+          return true;
+        }
+        var label = (typeof MARKET !== "undefined" && MARKET && MARKET[p.gl]) ? p.gl : (p.gl2 && typeof MARKET !== "undefined" && MARKET && MARKET[p.gl2] ? p.gl2 : null);
+        if (label) {
+          var mk = marketSignal(label), ctx = ctxFor(p);
+          if (mk && ctx && mk.moveToward && mk.moveTxt) {
+            var mag = mk.isML ? (mk.probMove || 0) : Math.abs(mk.movePts || 0);
+            if ((mk.isML && mag >= 0.03) || (!mk.isML && mag >= 1)) {
+              var towardTeam = mk.moveToward === "home" ? ctx.homeTeam : ctx.awayTeam;
+              var towardMine = towardTeam === p.t, v = (towardMine === over) ? "support" : "oppose";
+              fbSet(take, 1, v, "Tier 1 (game market movement): no line drift is stored on the prop itself, but the game's market wire moved " + mk.moveTxt + " — toward " + (towardMine ? "his own team" : "the opponent") + " — so this desk leans " + (v === "support" ? "with" : "against") + " the " + p.sd + ".", notes);
+              return true;
+            }
+          }
+        }
+        return false;
+      }
+      var FB_BANDS = [["band:le-120", "priced −120 or shorter"], ["band:-119--105", "priced −119 to −105"], ["band:-104-+100", "priced −104 to +100"], ["band:gt+100", "priced longer than +100"]];
+      function fbBookT1(p, take, notes) {
+        if (p.pr == null) return false;
+        var key = p.pr <= -120 ? "band:le-120" : p.pr <= -105 ? "band:-119--105" : p.pr <= 100 ? "band:-104-+100" : "band:gt+100";
+        var idx = -1;
+        FB_BANDS.forEach(function (b, i) { if (b[0] === key) idx = i; });
+        var order = [idx - 1, idx + 1, idx - 2, idx + 2].filter(function (i) { return i >= 0 && i < FB_BANDS.length; });
+        for (var k = 0; k < order.length; k++) {
+          var b = FB_BANDS[order[k]], sl = bookSlice("Bookmaker", b[0]);
+          if (!sl || !sl.support) continue;
+          var n = sl.support.hits + sl.support.misses;
+          if (n < 3) continue;
+          var rate = sl.support.hits / n;
+          if (rate >= 0.6) { fbSet(take, 1, "support", "Tier 1 (adjacent price band): no estimate clears the bar at this exact price, but in this desk's own book the adjacent band (" + b[1] + ") has backed plays at " + sl.support.hits + "–" + sl.support.misses + " across " + n + " decided — cited as adjacent evidence, this desk leans with it.", notes); return true; }
+          if (rate <= 0.4) { fbSet(take, 1, "oppose", "Tier 1 (adjacent price band): no estimate clears the bar at this exact price, but in this desk's own book the adjacent band (" + b[1] + ") has backed plays at only " + sl.support.hits + "–" + sl.support.misses + " across " + n + " decided — cited as adjacent evidence, this desk leans against it.", notes); return true; }
+          notes.push("Fallback note: the adjacent price band (" + b[1] + ") stands at " + sl.support.hits + "–" + sl.support.misses + " (" + n + " decided) in this desk's book — real, but not one-sided enough (60%) to lean from.");
+          return false;
+        }
+        return false;
+      }
+      function fbPaceClass(team) {
+        var c = coachOf(team); if (!c) return 0;
+        var pv = String(c.pace || "").toLowerCase();
+        if (pv === "fast") return 1;
+        if (pv === "slow") return -1;
+        var s = (c.styleTags || []).join(" ").toLowerCase();
+        if (/fast|uptempo|up-tempo/.test(s)) return 1;
+        if (/slow|deliberate|grind|half-court|half court/.test(s)) return -1;
+        return 0;
+      }
+      function fbUsageT1(p, take, notes) {
+        var a = fbPaceClass(p.t), b = fbPaceClass(p.o);
+        if (!a || !b || a !== b) return false;
+        var cT = coachOf(p.t), cO = coachOf(p.o), over = isOver(p.sd), fast = a > 0;
+        var v = (fast === over) ? "support" : "oppose";
+        fbSet(take, 1, v, "Tier 1 (game pace): no usage read names this play, but the coaching book has both teams playing " + (fast ? "fast" : "slow") + " (" + p.t + " — " + (cT.pace || (cT.styleTags || []).join(", ")) + "; " + p.o + " — " + (cO.pace || (cO.styleTags || []).join(", ")) + ") — " + (fast ? "more possessions feed volume plays" : "fewer possessions starve volume plays") + ", so this desk leans " + (v === "support" ? "with" : "against") + " the " + p.sd + ".", notes);
+        return true;
+      }
+      function fbMarketT1(p, take, notes) {
+        if (!p.bks) return false;
+        var cmp = null, cmpName = "";
+        if (p.bk !== "DraftKings" && p.bks.dk && p.bks.dk.ln != null) { cmp = p.bks.dk; cmpName = "DraftKings"; }
+        else if (p.bk !== "FanDuel" && p.bks.fd && p.bks.fd.ln != null) { cmp = p.bks.fd; cmpName = "FanDuel"; }
+        if (!cmp) return false;
+        var diff = cmp.ln - p.ln;
+        if (Math.abs(diff) < 1) return false;
+        var over = isOver(p.sd), v;
+        if (over) v = diff <= -1 ? "oppose" : "support"; else v = diff >= 1 ? "oppose" : "support";
+        fbSet(take, 1, v, "Tier 1 (cross-book disagreement): the graded line is " + p.ln + " (" + p.bk + "), but " + cmpName + "'s stored line for the same prop is " + cmp.ln + " — a full " + fmtN(Math.abs(diff)) + " the other way. The disagreement itself is the read: this desk leans " + (v === "support" ? "with the graded number's value" : "against the graded side's value") + ".", notes);
+        return true;
+      }
+      function fbEodT1(p, take, notes) {
+        var fam = statFamily(p.s), best = null;
+        (typeof LESSONS !== "undefined" && LESSONS ? LESSONS : []).forEach(function (L) {
+          if (!L.verdict || L.status === "retired") return;
+          var pat = L.pattern || {};
+          if (pat.kind === "team") return;
+          if (pat.league && pat.league !== p.l) return;
+          if (pat.sides && pat.sides.length && pat.sides.indexOf(p.sd) < 0) return;
+          if (lessonMatchesProp(L, p)) return;
+          if (pat.statFamilies && pat.statFamilies.length && pat.statFamilies.indexOf(fam) >= 0) return;
+          var rec = L.dirRecord || { right: 0, wrong: 0 }, score = (rec.right + 1) / (rec.right + rec.wrong + 2);
+          if (!best || score > best.score) best = { L: L, score: score };
+        });
+        if (best) {
+          var L = best.L;
+          fbSet(take, 1, L.verdict, "Tier 1 (partial lesson match): lesson " + L.id + " (\"" + (L.title || L.cite || "") + "\") covers " + (L.pattern.league || "any league") + " " + p.sd + " plays, and this desk leans with its " + L.verdict + " — the match is partial (this prop's stat family is " + fam + ", outside the lesson's family), so it is cited as a lean, not the lesson itself.", notes);
+          return true;
+        }
+        var pats = (typeof EOD !== "undefined" && EOD && EOD.patterns) || [];
+        for (var i = 0; i < pats.length; i++) {
+          var m = pats[i];
+          if (!m.verdict || m.player) continue;
+          if (m.league && m.league !== p.l) continue;
+          if (m.side && m.side !== p.sd) continue;
+          if (m.stat && statFamily(m.stat) === fam) continue;
+          fbSet(take, 1, m.verdict, "Tier 1 (partial pattern match): the stored End of Day pattern \"" + m.title + "\" covers " + p.l + " " + p.sd + " plays (" + (m.record || "record on file") + ") — this prop differs on stat family (" + fam + "), so the desk leans with the pattern's " + m.verdict + " rather than voting it outright.", notes);
+          return true;
+        }
+        return false;
+      }
+      function applyFallbackLadder(p) {
+        var takes = p.analysts; if (!takes) return;
+        var notes = {}, elig = [];
+        function T(role) { return takeOfRole(takes, role); }
+        function N(role) { return (notes[role] = notes[role] || []); }
+        function isE(role, pred) {
+          var t = T(role);
+          if (!t || (t.verdict !== "mixed" && t.verdict !== "nodata")) return false;
+          if (pred && !pred(t)) return false;
+          elig.push(role); return true;
+        }
+        var oc = oppCtx(p), ctx = ctxFor(p);
+        if (isE("Stats", function () { return !(p.g > 0 && p.h != null); })) { var t1 = T("Stats"); if (!fbStatsT1(p, t1, N("Stats"))) fbTier2Prop(t1, "Stats", p, N("Stats")); }
+        if (isE("Trends", function () { return p.a10 == null && p.a5 == null && p.a2 == null; })) { var t2 = T("Trends"); if (!fbTrendsT1(p, t2, N("Trends"))) fbTier2Prop(t2, "Trends", p, N("Trends")); }
+        if (isE("Matchup", function () { return !(oc && (formWL(oc.form) || oc.rec)); })) { var t3 = T("Matchup"); if (!fbMatchupT1(p, t3, N("Matchup"))) fbTier2Prop(t3, "Matchup", p, N("Matchup")); }
+        if (isE("Injury & Availability", function (t) { return !p.av && !/with\/without split/.test(t.reason || "") && !(ctx && outsFor(ctx, p.t) >= 1) && !(ctx && outsFor(ctx, p.o) >= 2); })) { var t4 = T("Injury & Availability"); if (!fbInjuryT1(p, t4, N("Injury & Availability"))) fbTier2Prop(t4, "Injury & Availability", p, N("Injury & Availability")); }
+        if (isE("Rest & Travel", function () { return p.rd == null && p.bb == null && p.g7 == null; })) { var t5 = T("Rest & Travel"); if (!fbRestT1(p, t5, N("Rest & Travel"))) fbTier2Prop(t5, "Rest & Travel", p, N("Rest & Travel")); }
+        if (isE("Line Movement")) { var t6 = T("Line Movement"); if (!fbLineMoveT1(p, t6, N("Line Movement"))) fbTier2Prop(t6, "Line Movement", p, N("Line Movement")); }
+        if (isE("Bookmaker", function (t) { return /No hit-rate estimate|pick'em with no price/.test(t.reason || ""); })) { var t7 = T("Bookmaker"); if (!fbBookT1(p, t7, N("Bookmaker"))) fbTier2Prop(t7, "Bookmaker", p, N("Bookmaker")); }
+        if (isE("Usage", function (t) { return /No minutes\/usage shift is recorded|No usage note on file names/.test(t.reason || ""); })) { var t8 = T("Usage"); if (!fbUsageT1(p, t8, N("Usage"))) fbTier2Prop(t8, "Usage", p, N("Usage")); }
+        if (isE("Market")) { var t9 = T("Market"); if (!fbMarketT1(p, t9, N("Market"))) fbTier2Prop(t9, "Market", p, N("Market")); }
+        if (isE("End of Day", function (t) { return /No stored pattern from the nightly reviews|without a for\/against call/.test(t.reason || ""); })) { var t10 = T("End of Day"); if (!fbEodT1(p, t10, N("End of Day"))) fbTier2Prop(t10, "End of Day", p, N("End of Day")); }
+        elig.forEach(function (role) {
+          var t = T(role);
+          if (!t || t.fb || (t.verdict !== "mixed" && t.verdict !== "nodata")) return;
+          var src = fbBorrow(takes, role);
+          if (src) fbBorrowSet(t, src, N(role));
+        });
+        Object.keys(notes).forEach(function (role) {
+          var t = T(role);
+          if (t && !t.fb && notes[role].length && (t.verdict === "mixed" || t.verdict === "nodata")) t.reason += " " + notes[role].join(" ");
+        });
+      }
+      /* ----- Tier 1, team calls ----- */
+      function fbRestTeamT1(kind, call, label, take, notes) {
+        var ctx = (typeof GAMECTX !== "undefined" && GAMECTX) ? GAMECTX[label] : null;
+        if (!ctx) return false;
+        var rows = PROPS.filter(function (q) { return q.gl === label || q.gl2 === label; });
+        if (!rows.length) return false;
+        function sched(team) {
+          var rs = rows.filter(function (q) { return q.t === team && (q.rd != null || q.bb != null || q.g7 != null); });
+          if (!rs.length) return null;
+          var rds = rs.map(function (q) { return q.rd; }).filter(function (x) { return x != null; });
+          return { bb: rs.some(function (q) { return !!q.bb; }), rdMin: rds.length ? Math.min.apply(null, rds) : null, n: rs.length };
+        }
+        function desc(team, s) { return team + ": " + (s.bb ? "back-to-back" : "not on a back-to-back") + (s.rdMin != null ? ", " + s.rdMin + " rest day(s) at worst" : "") + " (" + s.n + " stored row" + (s.n === 1 ? "" : "s") + ")"; }
+        var ev = "Tier 1 (stored schedule fields): this page stores no team-level rest split, but the desk's per-player rows for this game carry the schedule — ";
+        if (kind === "total") {
+          var sa = sched(ctx.awayTeam), sh = sched(ctx.homeTeam);
+          if (!sa && !sh) return false;
+          var anyBb = (sa && sa.bb) || (sh && sh.bb);
+          var bothRested = sa && sh && !sa.bb && !sh.bb && sa.rdMin != null && sh.rdMin != null && sa.rdMin >= 2 && sh.rdMin >= 2;
+          var parts = [];
+          if (sa) parts.push(desc(ctx.awayTeam, sa));
+          if (sh) parts.push(desc(ctx.homeTeam, sh));
+          if (anyBb) {
+            var v = call.pick === "Under" ? "support" : "oppose";
+            fbSet(take, 1, v, ev + parts.join("; ") + ". A back-to-back drags scoring, so this desk leans " + (v === "support" ? "with" : "against") + " the " + call.pick + ".", notes);
+            return true;
+          }
+          if (bothRested) {
+            var v2 = call.pick === "Over" ? "support" : "oppose";
+            fbSet(take, 1, v2, ev + parts.join("; ") + ". Both teams are rested, which feeds scoring, so this desk leans " + (v2 === "support" ? "with" : "against") + " the " + call.pick + ".", notes);
+            return true;
+          }
+          return false;
+        }
+        var oppTeam = call.pick === ctx.homeTeam ? ctx.awayTeam : ctx.homeTeam;
+        var sp = sched(call.pick), so = sched(oppTeam);
+        if (!sp || !so) return false;
+        var both = desc(call.pick, sp) + "; " + desc(oppTeam, so);
+        if (sp.bb && !so.bb) { fbSet(take, 1, "oppose", ev + both + ". The pick is the side on the back-to-back, so this desk votes against it.", notes); return true; }
+        if (so.bb && !sp.bb) { fbSet(take, 1, "support", ev + both + ". The opponent is the side on the back-to-back, so this desk votes with the pick.", notes); return true; }
+        if (sp.rdMin != null && so.rdMin != null && sp.rdMin >= 2 && so.rdMin === 0) { fbSet(take, 1, "support", ev + both + ". The pick is rested while the opponent is on no rest, so this desk votes with the pick.", notes); return true; }
+        if (sp.rdMin != null && so.rdMin != null && so.rdMin >= 2 && sp.rdMin === 0) { fbSet(take, 1, "oppose", ev + both + ". The opponent is rested while the pick is on no rest, so this desk votes against it.", notes); return true; }
+        return false;
+      }
+      function fbBooksDisagreeT1(kind, call, label, take, notes) {
+        var ctx = (typeof GAMECTX !== "undefined" && GAMECTX) ? GAMECTX[label] : null;
+        if (!ctx || !ctx.books || !ctx.books.dk || !ctx.books.fd) return false;
+        var dk = ctx.books.dk, fd = ctx.books.fd;
+        if (kind === "spread") {
+          var d = parseSpreadLine(dk.spread), f = parseSpreadLine(fd.spread);
+          if (!d || !f) return false;
+          var dSide = sideOfAbbr(d.abbr, ctx), fSide = sideOfAbbr(f.abbr, ctx);
+          if (!dSide || dSide !== fSide) return false;
+          var namedTeam = dSide === "home" ? ctx.homeTeam : ctx.awayTeam;
+          var pickIsNamed = call.pick === namedTeam;
+          var dkV = pickIsNamed ? -d.num : d.num, fdV = pickIsNamed ? -f.num : f.num;
+          if (Math.abs(fdV - dkV) < 1.5) return false;
+          var v = fdV < dkV ? "oppose" : "support";
+          fbSet(take, 1, v, "Tier 1 (cross-book disagreement): the two stored books hang different numbers on this game — DraftKings " + dk.spread + " (the graded line) against FanDuel " + fd.spread + ". For this pick the graded number sits on the " + (v === "oppose" ? "hard" : "soft") + " side of a " + fmtN(Math.abs(fdV - dkV)) + "-point disagreement, so this desk leans " + (v === "support" ? "with" : "against") + " the call.", notes);
+          return true;
+        }
+        if (kind === "total") {
+          var dt = parseFloat(dk.total), ft = parseFloat(fd.total);
+          if (isNaN(dt) || isNaN(ft) || Math.abs(ft - dt) < 1.5) return false;
+          var over = call.pick === "Over", v2 = ((ft > dt) === over) ? "support" : "oppose";
+          fbSet(take, 1, v2, "Tier 1 (cross-book disagreement): DraftKings hangs " + dt + " (the graded total) against FanDuel's " + ft + " — a " + fmtN(Math.abs(ft - dt)) + "-point disagreement between the two stored books, and the graded number is the " + (v2 === "support" ? "softer" : "harder") + " side of it for this call, so this desk leans " + (v2 === "support" ? "with" : "against") + " it.", notes);
+          return true;
+        }
+        var pickHome = call.pick === ctx.homeTeam;
+        var dml = pickHome ? dk.mlHome : dk.mlAway, fml = pickHome ? fd.mlHome : fd.mlAway;
+        if (dml == null || fml == null) return false;
+        var dp = impliedProb(dml), fp = impliedProb(fml);
+        if (Math.abs(fp - dp) < 0.04) return false;
+        var v3 = fp > dp ? "support" : "oppose";
+        fbSet(take, 1, v3, "Tier 1 (cross-book disagreement): DraftKings prices " + call.pick + " at " + dml + " (the graded line) while FanDuel's stored price is " + fml + " — FanDuel rates the pick " + (v3 === "support" ? "stronger" : "weaker") + " than the graded book does, so this desk leans " + (v3 === "support" ? "with" : "against") + " the call.", notes);
+        return true;
+      }
+      function applyFallbackLadderTeam(kind, call, takes, opts) {
+        opts = opts || {};
+        var notes = {}, elig = [];
+        function T(role) { return takeOfRole(takes, role); }
+        function N(role) { return (notes[role] = notes[role] || []); }
+        function isE(role, pred) {
+          var t = T(role);
+          if (!t || (t.verdict !== "mixed" && t.verdict !== "nodata")) return false;
+          if (pred && !pred(t)) return false;
+          elig.push(role); return true;
+        }
+        if (opts.label && isE("Rest & Travel")) { var r1 = T("Rest & Travel"); if (!fbRestTeamT1(kind, call, opts.label, r1, N("Rest & Travel"))) fbTier2Team(r1, "Rest & Travel", kind, opts.league, N("Rest & Travel")); }
+        if (opts.label && isE("Line Movement", function (t) { return /Only the current DraftKings line is stored|no movement read|different markets/.test(t.reason || ""); })) { var r2 = T("Line Movement"); if (!fbBooksDisagreeT1(kind, call, opts.label, r2, N("Line Movement"))) fbTier2Team(r2, "Line Movement", kind, opts.league, N("Line Movement")); }
+        if (isE("Market", function (t) { return /No market entry is stored|different markets: no move read/.test(t.reason || ""); })) { var r3 = T("Market"); if (!(opts.label && fbBooksDisagreeT1(kind, call, opts.label, r3, N("Market")))) fbTier2Team(r3, "Market", kind, opts.league, N("Market")); }
+        if (isE("Stats", function (t) { return /No home\/road splits or head-to-head are stored/.test(t.reason || ""); })) fbTier2Team(T("Stats"), "Stats", kind, opts.league, N("Stats"));
+        if (isE("Bookmaker", function (t) { return /No moneyline price is stored|No per-side price is stored/.test(t.reason || ""); })) fbTier2Team(T("Bookmaker"), "Bookmaker", kind, opts.league, N("Bookmaker"));
+        if (isE("End of Day", function (t) { return /votes team calls only from stored patterns|too thin or too mixed to move this vote/.test(t.reason || ""); })) fbTier2Team(T("End of Day"), "End of Day", kind, opts.league, N("End of Day"));
+        if (isE("Usage", function (t) { return /not enough .* for a totals vote/.test(t.reason || ""); })) fbTier2Team(T("Usage"), "Usage", kind, opts.league, N("Usage"));
+        if (isE("Matchup", function (t) { return /one meeting is not a pattern/.test(t.reason || ""); })) fbTier2Team(T("Matchup"), "Matchup", kind, opts.league, N("Matchup"));
+        elig.forEach(function (role) {
+          var t = T(role);
+          if (!t || t.fb || (t.verdict !== "mixed" && t.verdict !== "nodata")) return;
+          var src = fbBorrow(takes, role);
+          if (src) fbBorrowSet(t, src, N(role));
+        });
+        Object.keys(notes).forEach(function (role) {
+          var t = T(role);
+          if (t && !t.fb && notes[role].length && (t.verdict === "mixed" || t.verdict === "nodata")) t.reason += " " + notes[role].join(" ");
+        });
+        return takes;
+      }
+
       PROPS.forEach(function (p) {
         if (p.dv && p.dv.length) {
           // Desk votes (Dec 18, 2026): this prop carries the main
@@ -6169,6 +6631,7 @@
         var g = gradeProp(p);
         p.score = g.score; p.confidence = g.confidence; p.factors = g.factors; p.trendingDown = g.trendingDown;
         p.analysts = analystTakes(p);
+        applyFallbackLadder(p);
         applyLessonBinding(p, false);
         deliberateProp(p);
         applyConsensus(p);
@@ -6321,6 +6784,22 @@
           var best = rows[0], worst = rows[rows.length - 1];
           txt += " · best slice: " + best.label + " " + best.h + "–" + best.m + " (" + best.n + ")";
           if (worst !== best) txt += " · worst slice: " + worst.label + " " + worst.h + "–" + worst.m + " (" + worst.n + ")";
+        }
+        if (b.fallback) {
+          var fbk = b.fallback, fsup = fbk.support || { hits: 0, misses: 0 }, fopp = fbk.oppose || { hits: 0, misses: 0 };
+          if (fsup.hits + fsup.misses + fopp.hits + fopp.misses > 0) {
+            txt += " · Fallback votes — support " + fsup.hits + "–" + fsup.misses + " · oppose " + fopp.hits + "–" + fopp.misses;
+            if (fbk.tiers) {
+              var tb = [];
+              ["1", "2", "3"].forEach(function (tn) {
+                var tt = fbk.tiers[tn];
+                if (!tt) return;
+                var th = (tt.support ? tt.support.hits : 0) + (tt.oppose ? tt.oppose.misses : 0), tm = (tt.support ? tt.support.misses : 0) + (tt.oppose ? tt.oppose.hits : 0);
+                if (th + tm > 0) tb.push("F" + tn + " " + th + "–" + tm);
+              });
+              if (tb.length) txt += " (" + tb.join(" · ") + ")";
+            }
+          }
         }
         if (b.delib) { var dl = b.delib; txt += " · Deliberation — challenges won " + dl.issuedWon + "–" + dl.issuedLost + " · conceded right/wrong " + dl.concededRight + "/" + dl.concededWrong + " · held right/wrong " + dl.heldRight + "/" + dl.heldWrong + " · lone dissenter right " + dl.loneRight + " of " + (dl.loneRight + dl.loneWrong) + (dl.note ? " (" + dl.note + ")" : ""); }
         return '<div class="callbook" style="color:var(--dim);font-size:12.5px;margin-top:2px;">' + esc(txt) + ".</div>";
@@ -6671,7 +7150,7 @@
         return call;
       }
       var EOD_TEAM_TAKE = "No graded history on team calls yet — tonight's team picks (winner, spread, total) are settled by the first End of Day review alongside the props, and the patterns from those results are what this desk votes with from tomorrow.";
-      function dkTeamTakes(kind, call, D) { return sharpLayer(kind, call, D, dkTeamTakesBase(kind, call, D)); }
+      function dkTeamTakes(kind, call, D) { var t = sharpLayer(kind, call, D, dkTeamTakesBase(kind, call, D)); return applyFallbackLadderTeam(kind, call, t, { label: D.label, league: leagueOfLabel(D.label) }); }
       function dkTeamTakesBase(kind, call, D) {
         var takes = [];
         var ctx = D.ctx, exp = D.exp;
@@ -6957,7 +7436,7 @@
             }
           }
         })();
-        return takes;
+        return applyFallbackLadderTeam(kind, call, takes, { label: null, league: "NCAAW" });
       }
       /* Desk team votes: when the Muse desk publishes its own team calls
          (DESK_TEAM[label] = {winner, spread, total, sharp}, each
@@ -7186,10 +7665,11 @@
       }
       function teamLegCard(leg, rank) {
         var sup = supportCount(leg), opp = opposeCount(leg);
+        var fbs = fbSupCount(leg);
         var mix = leg.analysts.filter(function (a) { return a.verdict === "mixed"; }).length;
         var lis = leg.analysts.map(function (a) {
           var label = a.verdict === "support" ? "FOR" : a.verdict === "oppose" ? "AGAINST" : "MIXED";
-          return '<li><span class="verdict ' + a.verdict + '">' + label + "</span><strong style=\"color:var(--text)\">" + esc(a.role) + ":</strong> " + esc(a.reason) + "</li>";
+          return '<li><span class="verdict ' + a.verdict + '">' + label + "</span>" + (a.fb ? '<span class="fbt">F' + a.fb + '</span>' : "") + "<strong style=\"color:var(--text)\">" + esc(a.role) + ":</strong> " + esc(a.reason) + "</li>";
         }).join("");
         var tp = TEAMPICKS[leg.gl], call = tp ? tp[leg.kind] : null;
         var lineTxt = call && call.line != null ? " " + (leg.kind === "spread" && call.line > 0 ? "+" : "") + call.line : "";
@@ -7200,7 +7680,7 @@
             (leg.cappedBy ? '<span class="tag cap">Capped by ' + esc(leg.cappedBy) + '</span>' : "") + (leg.contested ? '<span class="tag contested">Contested</span>' : "") + '<span class="pill ' + leg.confidence + '">' + leg.confidence + "</span></div>" +
           (call ? '<p class="why">Why this grade: ' + esc(call.reason) + "</p>" : "") +
           '<p class="why" style="margin-top:6px;">Team call — no per-leg price is posted for game lines on this page, so set payouts treat it as an unpriced leg.</p>' +
-          '<details class="analysts"><summary>Analyst desk — ' + sup + " support · " + opp + " oppose · " + mix + " mixed</summary><ul>" + lis + "</ul></details>" +
+          '<details class="analysts"><summary>Analyst desk — ' + sup + " support · " + opp + " oppose · " + mix + " mixed" + (fbs ? " · " + fbs + " on fallback evidence" : "") + "</summary><ul>" + lis + "</ul></details>" +
           "</article>";
       }
 
@@ -7250,11 +7730,12 @@
       }
       function propCard(p, rank) {
         var sup = supportCount(p), opp = opposeCount(p);
+        var fbs = fbSupCount(p);
         var mix = p.analysts.filter(function (a) { return a.verdict === "mixed" || a.verdict === "nodata"; }).length;
         var lis = p.analysts.map(function (a) {
           var label = a.verdict === "support" ? "FOR" : a.verdict === "oppose" ? "AGAINST" : a.verdict === "nodata" ? "NO DATA" : "MIXED";
           var hook = a.role === "Live Bet" ? ' data-livetake="' + esc(p.p) + " · " + esc(p.s) + '"' : "";
-          return '<li' + hook + '><span class="verdict ' + a.verdict + '">' + label + "</span><strong style=\"color:var(--text)\">" + esc(a.role) + ":</strong> " + esc(a.reason) + "</li>";
+          return '<li' + hook + '><span class="verdict ' + a.verdict + '">' + label + "</span>" + (a.fb ? '<span class="fbt">F' + a.fb + '</span>' : "") + "<strong style=\"color:var(--text)\">" + esc(a.role) + ":</strong> " + esc(a.reason) + "</li>";
         }).join("");
         return '<article class="prop">' +
           '<div class="head"><div><div class="name">' + (rank != null ? '<span style="color:var(--dim)">' + rank + ". </span>" : "") +
@@ -7281,7 +7762,7 @@
             (p.av ? '<span class="tag warn">Availability: ' + esc(p.av) + "</span>" : "") +
           "</div>" +
           (p.factors.length ? '<p class="why">Why this grade: ' + esc(p.factors.join(" · ")) + "</p>" : "") +
-          '<details class="analysts"><summary data-livesum="' + esc(p.p) + " · " + esc(p.s) + '">Analyst desk — ' + sup + " support · " + opp + " oppose · " + mix + " mixed</summary><ul>" + lis + "</ul>" + (p.talk && p.talk.length ? '<div class="talkwrap"><strong>Desk talk</strong>' + p.talk.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div>" : "") + "</details>" +
+          '<details class="analysts"><summary data-livesum="' + esc(p.p) + " · " + esc(p.s) + '">Analyst desk — ' + sup + " support · " + opp + " oppose · " + mix + " mixed" + (fbs ? " · " + fbs + " on fallback evidence" : "") + "</summary><ul>" + lis + "</ul>" + (p.talk && p.talk.length ? '<div class="talkwrap"><strong>Desk talk</strong>' + p.talk.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div>" : "") + "</details>" +
           '<p class="why" style="margin-top:6px;">Checked Thu Dec 17, 2026, 10:02pm ET · Grade score ' + p.score + "/100" + (p.cappedBy ? " (raw " + p.rawScore + " before the consensus cap)" : "") + "</p>" +
         "</article>";
       }
@@ -7348,7 +7829,7 @@
           .sort(function (a, b) { return b.sup - a.sup || b.p.score - a.p.score; })
           .slice(0, 3);
         $("glance-analysts").innerHTML = plays.length ? plays.map(function (x, i) {
-          return '<div class="grow' + (i >= 2 ? " hx-md" : "") + '"><span class="tx"><strong>' + esc(x.p.p) + " " + esc(x.p.sd) + " " + x.p.ln + " " + esc(x.p.s) + '</strong> <span class="d">— ' + x.sup + " desks for, " + x.opp + " against · grade " + x.p.score + '/100</span></span></div>';
+          return '<div class="grow' + (i >= 2 ? " hx-md" : "") + '"><span class="tx"><strong>' + esc(x.p.p) + " " + esc(x.p.sd) + " " + x.p.ln + " " + esc(x.p.s) + '</strong> <span class="d">— ' + x.sup + " desks for, " + x.opp + " against" + (fbSupCount(x.p) ? " (" + fbSupCount(x.p) + " on fallback evidence)" : "") + " · grade " + x.p.score + '/100</span></span></div>';
         }).join("") : '<p class="muted-note" style="margin:4px 0 0;">No prop has three or more analyst desks behind it on this board.</p>';
         }
         // Top-confidence props — Denzel's 7-analyst rule (Dec 18):
@@ -7362,7 +7843,7 @@
         $("glance-top").innerHTML = boardSettled()
           ? '<p class="muted-note" style="margin:4px 0 0;">' + SETTLED_NOTE + "</p>"
           : topProps.length ? topProps.map(function (x, i) {
-            return '<div class="grow' + (i >= 2 ? " hx-md" : "") + '"><span class="tx"><strong>' + esc(x.p.p) + '</strong> <span class="d">' + esc(x.p.s) + " · " + x.sup + " of 12 analysts behind it · grade " + x.p.score + '/100</span></span><span class="sc">' + x.sup + "/12</span></div>";
+            return '<div class="grow' + (i >= 2 ? " hx-md" : "") + '"><span class="tx"><strong>' + esc(x.p.p) + '</strong> <span class="d">' + esc(x.p.s) + " · " + x.sup + " of 12 analysts behind it" + (fbSupCount(x.p) ? " · " + fbSupCount(x.p) + " on fallback evidence" : "") + (x.sup - fbSupCount(x.p) < 7 ? " · count depends on fallback votes" : "") + " · grade " + x.p.score + '/100</span></span><span class="sc">' + x.sup + "/12</span></div>";
           }).join("")
           : '<p class="muted-note" style="margin:4px 0 0;">No top pick right now — no prop has 7 of the 12 analysts behind it (best: ' + bestSup + "/12).</p>";
         Array.prototype.forEach.call(document.querySelectorAll(".glance [data-go]"), function (el) {
@@ -7867,7 +8348,7 @@
         var topLine = "";
         if (legs.length) {
           topLine = topPickOk(legs[0])
-            ? '<div class="alert-ok">Top pick: <strong>' + esc(legs[0].p) + "</strong> — " + supportCount(legs[0]) + " of 12 analysts agree. That consensus is what leads this set.</div>"
+            ? '<div class="alert-ok">Top pick: <strong>' + esc(legs[0].p) + "</strong> — " + supportCount(legs[0]) + " of 12 analysts agree. That consensus is what leads this set." + (fbSupCount(legs[0]) ? " " + fbSupCount(legs[0]) + " of those supports are on fallback evidence" + (supportCount(legs[0]) - fbSupCount(legs[0]) < 7 ? " — the count reaches 7 only with the ladder." : ".") : "") + "</div>"
             : '<div class="alert-warn">No consensus top pick in this set — no leg has 7 of the 12 analysts behind it (best leg: ' + supportCount(legs[0]) + "/12). It leads with the best available; treat the set as weaker than the grades alone suggest.</div>";
         }
         $("setalert").innerHTML = topLine +
@@ -8002,7 +8483,7 @@
               else mix.push(row);
             });
             function callRow(r, cls) {
-              return '<div class="callrow"><span class="verdict ' + cls + '">' + (cls === "support" ? "FOR" : "AGAINST") + "</span>" + pickTxt(r.p) +
+              return '<div class="callrow"><span class="verdict ' + cls + '">' + (cls === "support" ? "FOR" : "AGAINST") + "</span>" + (r.t.fb ? '<span class="fbt">F' + r.t.fb + '</span>' : "") + pickTxt(r.p) +
                 (inSet(r.p) ? ' <span class="tag bp">Best Picks</span>' : "") +
                 (r.p.contested ? ' <span class="tag contested">Contested</span>' : "") +
                 (r.p.cappedBy ? ' <span class="tag cap">Capped by ' + esc(r.p.cappedBy) + '</span>' : "") +
@@ -8032,7 +8513,7 @@
               if (!tsup.length && !topp.length && !tmix.length) return "";
               function trow(r, cls) {
                 var lineTxt = r.call.line != null ? " " + (r.kindLabel === "Spread" && r.call.line > 0 ? "+" : "") + r.call.line : "";
-                return '<div class="callrow"><span class="verdict ' + cls + '">' + (cls === "support" ? "FOR" : "AGAINST") + '</span><span class="tag team">TEAM</span> <strong>' + esc(r.call.pick) + lineTxt + "</strong> — " + r.kindLabel + ' <span style="color:var(--dim)">(' + esc(r.tp.game) + " · " + esc(r.tp.book) + ")</span>" +
+                return '<div class="callrow"><span class="verdict ' + cls + '">' + (cls === "support" ? "FOR" : "AGAINST") + '</span>' + (r.t.fb ? '<span class="fbt">F' + r.t.fb + '</span>' : "") + '<span class="tag team">TEAM</span> <strong>' + esc(r.call.pick) + lineTxt + "</strong> — " + r.kindLabel + ' <span style="color:var(--dim)">(' + esc(r.tp.game) + " · " + esc(r.tp.book) + ")</span>" +
                   (r.call.contested ? ' <span class="tag contested">Contested</span>' : "") +
                   (r.call.cappedBy ? ' <span class="tag cap">Capped by ' + esc(r.call.cappedBy) + '</span>' : "") +
                   '<div class="callwhy">' + esc(r.t.reason) + "</div></div>";

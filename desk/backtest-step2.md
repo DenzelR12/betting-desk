@@ -50,7 +50,7 @@ What it means:
 * **Middle band runs low:** points chances of 45 to 50% land about 50 to 51%, and 55 to 60% land about 63% (270 cases). Not fixed by shrinking. Watch it once real lines are logged.
 * Tails stay unreliable on small samples (under 30% and over 70% have under 110 cases each). Keep the 30 to 70% clamp.
 
-**v2 rules (proposed, not yet on the board):**
+**v2 rules (adopted by Denzel, Dec 20 1:30pm ET; official text in `desk/RULES.md`):**
 1. NBA chance used for pricing = clamp(0.5 + 0.85 x (p_model - 0.5), 30%, 70%) for points. Use 0.85 for rebounds and assists too, until closing line data says otherwise.
 2. NHL SOG: no shrink (already within 1 to 2 pts), cap at 70%.
 3. A prop is only priced as a bet when shrunk chance minus no-vig market chance is at least 4 points.

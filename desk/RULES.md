@@ -12,7 +12,7 @@ All three reviewers (Grok Bot, Claude, Jett) and all 12 analysts grade against t
 
 1. **No pick without verified status.** Every player is checked against the latest official NBA injury report (or ESPN), with a timestamp, before publishing. A stale take means the pick comes down.
 2. **Two sources on every line.** The price must be confirmed live at a book within 15 minutes of posting. If it moved past our number, PASS.
-3. **Only publish with a real edge.** Our estimated win chance must beat the price's implied chance by at least 3 points. Otherwise PASS.
+3. **Only publish with a real edge.** Our estimated win chance must beat the price's implied chance by at least 3 points. Otherwise PASS. For player props, the v2 pricing rules below raise this to 4 points against the no-vig market chance.
 4. **Track every call.** Log pick, line, book, closing line and result. If we keep beating the closing line, the picks are good. If not, cut that bet type.
 5. **CLAIM never triggers a bet alone.** Grok flags, analysts verify. A [CLAIM] stays watch only until a [FACT] and a verified live line back it.
 
@@ -29,9 +29,18 @@ The 12 analysts: Stats, Trends, Matchup, Injury & Availability, Rest & Travel, L
    * **Jett, board gate:** reconciles the tally, confirms zero open vetoes, publishes.
    Failing any one gate means PASS.
 
+## v2 pricing rules (player props)
+
+Adopted by Denzel in the Betting Desk chat, Sun Dec 20, 2026 (1:30pm ET, "Adopt v2"). Evidence: `desk/backtest-step2.md`, section "v2 pricing notes".
+
+1. **NBA shrink and clamp.** The chance used for pricing an NBA points, rebounds or assists prop is `clamp(0.5 + 0.85 x (p_model - 0.5), 30%, 70%)`. Example: a 60% model chance prices as 58.5%.
+2. **NHL shots on goal.** No shrink. Cap the chance at 70%.
+3. **Prop edge bar.** A prop is only a bet when the priced chance (after rules 1 and 2) beats the no-vig market chance by at least 4 points. Otherwise PASS. This replaces the 3 point bar for props; game lines keep 3.
+4. **Refit.** Refit the shrink on real book lines once the closing line log has 50+ graded props per stat. Until then the 0.85 factor stands.
+
 ## Pick tiers
 
-* **Best Pick:** 7+ support among analysts with data, zero open vetoes, verified live price, edge of 3+ points.
+* **Best Pick:** 7+ support among analysts with data, zero open vetoes, verified live price, edge of 3+ points (4+ against no-vig for props, per v2).
 * **Lean / Watch:** strong read waiting on one trigger (a status, a warmup, a better number).
 * **PASS:** thin edge, stale line, stale status or unresolved conflict.
 

@@ -504,7 +504,7 @@
         <div id="home">
           <div class="snapbar" role="status">
             <span class="gold">BOARD SNAPSHOT</span>
-            <span><strong>Sun Dec 20, 2026</strong> games · <strong>145 graded props</strong></span>
+            <span><strong>Sun Dec 20, 2026</strong> games · <strong>154 graded props</strong></span>
             <span class="snap-hide">Lines &amp; averages checked <strong>Sun Dec 20, 2026, 8:29am ET</strong> — this page now publishes the <strong>main desk’s board</strong>: the main desk is the source of truth, and its live graded board was read at 8:20am ET and published here at 8:29am ET. 154 graded props (NHL 54, NBA 44, NFL 34, NCAAM 22, NCAAW 0), each carrying the line, price and book the main desk graded it on, with the desk’s season averages and last-10 hit rates; each card’s Lines-by-book strip adds the other books’ quotes the desk holds for the same prop. Grades and analyst votes are the main desk’s own, carried in this snapshot — the support counts, caps, grades and top-pick badge on this page are the desk’s, not a re-grade. Matchup context, Market Wire, Usage reads, history, record books and coaches are carried from this page’s own daily jobs, unchanged.</span>
             <span>Lines move — confirm at your book before betting.</span>
             <span id="livestamp" style="display:none;"></span>
@@ -7360,7 +7360,7 @@
         }).join("");
         function deskLine(lg) {
           var list = RANKED.filter(function (p) { return p.l === lg; });
-          if (!list.length) return { l1: "145 graded props", l2: "No props posted on any board checked" };
+          if (!list.length) return { l1: "154 graded props", l2: "No props posted on any board checked" };
           var b = list[0];
           return { l1: list.length + " graded props", l2: "Top: " + b.p + " " + b.sd + " " + b.ln + " " + b.s + " · " + b.score + "/100" };
         }

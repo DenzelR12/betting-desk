@@ -24,3 +24,15 @@ Script: `desk/backtests/nba_sweat_backtest.py`. Results: `desk/backtests/nba_swe
 
 ## Caveats
 Proxy lines are not book lines. A real line already prices the matchup, so the line gap result may flip on real lines. Recheck on logged book lines after 50+ graded props per stat (same as v2 rule 4). NHL SOG not tested yet.
+
+## NHL SOG (added Dec 20, after "Build all")
+Script: `desk/backtests/nhl_sweat_backtest.py`. Results: `desk/backtests/nhl_sweat_results.json`. Data: sportsdataverse NHL full play by play (free). Zero API credits.
+
+* Setup: SOG Over legs, skaters averaging 12+ min TOI with 8+ prior games. Line proxy floor(season SOG avg) + 0.5, lines 1.5 to 4.5. Sweat = after 2 periods, under half the shots needed. Fit 2025-26 (28,996 legs), test 2026-27 through Dec 19 (10,413 legs).
+* Base: 44.7% sweat after 2, 40.3% hit (proxy lines skew low for SOG).
+* **Live:** 0 shots after the 1st (57% of legs) hits 23.8% vs 62.3% with 1+. Sweat after 2 hits 10.4% vs 64.4%.
+* **Works:** opponent adjusted projection under line: hit 35.8% vs 47.3%. L10 median under line: 37.7% vs 44.3%. TOI L5 down 2+ min: 33.9% vs 40.6% (n=514). Top 25% shot suppression defense: 37.3% vs 41.5%. Road: 38.6% vs 42.0%.
+* **Does not work:** top 10% defense (38.3% vs 40.5%, sweat rate identical), big team mismatch, back to back, high CV.
+* **Same as NBA:** L10 avg 1+ above line and a spike last game hit **more**, not less. Not trap flags.
+* NBA style rule applied to NHL: blocked legs hit 36.2%, allowed legs 47.2%.
+* Model beats base out of sample: hit Brier 0.2356 vs 0.2406. Best fifth hits 50.8%, worst fifth 30.1%.

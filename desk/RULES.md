@@ -54,3 +54,14 @@ Adopted by Denzel in the Betting Desk chat, Sun Dec 20, 2026 (1:30pm ET, "Adopt 
 * Line Movement had no data on 65 of 133 props (49%).
 * Only 1 of 133 props had 7+ analyst support.
 * Desk record at the time: 12 to 20 (38%).
+
+## Sweat rules (Over legs)
+
+Adopted by Denzel in the Betting Desk chat, Sun Dec 20, 2026 (2:41pm ET, "Build all"). Evidence: `desk/sweat-test.md`. Code: `desk/sweat_score.py`.
+
+1. **NBA BLOCK.** No Over in a Best Pick set or on a Power Play when the opponent adjusted projection is under the line, or the opponent is a top 10% defense for that stat.
+2. **NHL SOG BLOCK.** No Over in a Best Pick set or on a Power Play when the opponent adjusted projection (season SOG x opponent shots allowed factor) is under the line. Top 10% defense is not a block in NHL: it did not predict misses.
+3. **CAUTION tags (printed, no grade change).** NBA: spread 12+, L10 median under the line. NHL: L10 median under the line, TOI down 2+ min over the last 5.
+4. **Live alarm.** NBA at halftime: under 45% of the line = SWEAT, 50%+ = ON PACE; after the half, SWEAT when the needed rate is over 1.3x his rate so far. NHL: 0 shots after the 1st = WATCH; after the 2nd, under half the shots needed = SWEAT.
+5. **Not rules.** Line 3+ under L10 is not a trap flag, and PRA is not treated as extra high variance. Both failed the test.
+6. **Scope and refit.** Overs only; NBA and NHL only (NCAAM, NCAAW, NFL untested). Tested on proxy lines, so recheck on logged book lines after 50+ graded props per stat, same as v2 rule 4.

@@ -3,6 +3,9 @@
 Written by Claude, Dec 20, 2026, at Denzel's direction ("Do it, and for each sport have their own way of how we vet it, use this along with everything else").
 Builder: Jett (main desk + index.html). This file is the spec only. Sports: NFL, NBA, NHL, NCAAM, NCAAW. No UFL.
 
+**Change log**
+* Dec 20, 2026: three rule changes from the NBA and NHL backtests (desk/backtest.md, commit f445be5), approved by Denzel ("Yes do all"): NBA points Over gate (+3 gap and missing player confirmed OUT), NHL SOG support bar 0.4 to 0.3, PP1 demotion veto moved back to a proposal.
+
 ## The idea in one line
 
 Predict the **volume** before the game (how many passes, runs, shots, touches a player or team will get) from signals we can see before the play, then grade props on that volume. Volume leads to opportunity, opportunity leads to a prop hit. Scoring streaks alone are trap shaped.
@@ -27,7 +30,7 @@ This is a new layer, not a new desk. It feeds the analysts that already exist an
 2. Compare it to the line's implied volume (or the player's season average when no volume line exists).
 3. **Usage votes support** only when the projection beats the line's side by the sport's threshold below and at least 2 checklist items agree.
 4. **Usage abstains** when 2 or more Tier 1 inputs are missing.
-5. **Usage gets a veto** on an Over when projected volume is clearly down (player's role cut, minutes cap, PP2 demotion, backup QB, run heavy script) and on an Under when it is clearly up. This mirrors the RISING / DECLINING veto in trajectory-grading.md.
+5. **Usage gets a veto** on an Over when projected volume is clearly down (player's role cut, minutes cap, backup QB, run heavy script) and on an Under when it is clearly up. This mirrors the RISING / DECLINING veto in trajectory-grading.md. (NHL PP1 demotion is not a veto; see the NHL vet rule.)
 6. The projection never counts as a vote by itself toward 7 of 12. It is one analyst's direct read.
 
 ---
@@ -118,6 +121,8 @@ Also found: 7+ point underdogs threw **2 fewer** dropbacks than their average, n
 
 ### Vet rule
 * Projected minutes x usage must clear the line's implied volume by **10% or more** for support.
+* **Points Over (next man up):** Usage supports only when projected points are **+3 or more** over the player's season average **and** the missing teammate is **confirmed OUT** on the timestamped official report. Questionable or doubtful does not count. (Backtest: +3 gap hit 69.5% on 82 calls vs a 47% base; the same calls without the who's out inputs hit 40%.)
+* Minutes +4 or more over season average is the most reliable leg (78% on 277 calls). Rebounds +1.5 or more also clears (80% on 30). **Assists stay watch only** (45 calls) until the sample grows.
 * A minutes projection under 28 on any points Over = Usage abstains unless the next-man bump is confirmed.
 * Spread 12+ = Usage cannot support an Over on the favorite's starters.
 
@@ -128,8 +133,8 @@ Also found: 7+ point underdogs threw **2 fewer** dropbacks than their average, n
 **Feeds:** shots on goal, points, assists, goals, saves.
 
 ### Tier 1: pregame (required)
-* Confirmed lines and PP units from morning skate (Grok, news gate). PP1 vs PP2 is the biggest SOG swing.
-* TOI and PP TOI, L5 vs season.
+* Confirmed lines and PP units from morning skate (Grok, news gate).
+* TOI and PP TOI, L5 vs season. TOI trend carries more of the edge than PP unit (backtest).
 * Shot attempts per 60 (Corsi for), L10 vs season.
 * Starting goalie confirmed, both teams (saves props, and opposing goalie quality for points).
 
@@ -143,8 +148,8 @@ Also found: 7+ point underdogs threw **2 fewer** dropbacks than their average, n
 * Back to back, travel, and backup goalie on the 2nd night.
 
 ### Vet rule
-* Projected shot attempts x the player's shots-on-goal rate must clear the line by **0.4 shots or more** for support.
-* A demotion from PP1 = Usage veto on any shots or points Over.
+* Projected shot attempts x the player's shots-on-goal rate must clear the line by **0.3 shots or more** for support. (Backtest: Overs at +0.3 hit 57.4% on 507 vs a 44.5% base; Unders at 0.3 hit 66% on 810 vs a 55.5% base.)
+* **PP1 demotion is a proposal, not a veto.** The backtest showed no signal on 46 demotion games. Log it and grade it nightly; it becomes a veto only if it shows lift over 50+ graded props. PP1 promotion is a small plus (54.8% on 217), one input, not a support by itself.
 * Line not confirmed at morning skate = Usage abstains until it is.
 
 ---
@@ -192,6 +197,8 @@ Until a source lands, the matching checklist item is an abstain, printed as "no 
 ## Scoring
 
 End of Day logs for every graded prop: projected volume, actual volume, line, result. Kept per sport and per signal, so we learn which signals carry weight. A signal that does not beat the season average over 50+ settled props gets dropped.
+
+All backtest numbers above are vs season averages, not book lines. Books move when a starter sits, so none of these signals is called an edge until it holds over 50+ props graded against the closing line.
 
 ## Not in scope
 

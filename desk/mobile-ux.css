@@ -1,0 +1,59 @@
+/* Betting Desk: mobile / tablet UX layer (Claude, Dec 20 2026).
+   Display only. Changes no data, grades, caps or set math.
+   Linked from index.html after the main <style>. */
+
+/* 1. Stop the page rendering wider than the screen.
+   Flex children default to min-width:auto, so one long chip row or tag row
+   was stretching <main> to ~690px on a 390px phone and the browser shrank
+   the whole page to fit. */
+html, body { max-width: 100%; overflow-x: clip; }
+.shell, main, .block, .bd-toolbar, .bd-trow, article.prop, .prop .head > div { min-width: 0; }
+.bd-chips { max-width: 100%; }
+img, svg, video, canvas, table { max-width: 100%; }
+
+/* 2. Prop card header: tags wrap under the name instead of pushing the card wide. */
+article.prop .head { flex-wrap: wrap; row-gap: 6px; }
+article.prop .head > div:last-child { flex-wrap: wrap !important; flex-shrink: 1 !important; justify-content: flex-start; }
+.tag, .pill { white-space: nowrap; }
+.name, .meta, .sectsub, li { overflow-wrap: anywhere; }
+
+/* 3. Jump links land below the sticky bars, not behind them. */
+section.block, [id] { scroll-margin-top: var(--mux-sticky, 140px); }
+
+/* 4. Long-section clamp ("Show all"). */
+.mux-clamp { position: relative; max-height: var(--mux-max, 1400px); overflow: hidden; }
+.mux-clamp::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--bg, #0b1220)); }
+.mux-more { display: block; width: 100%; min-height: 44px; margin: 10px 0 4px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface2); color: var(--text); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+
+/* 5. Back to top. */
+.mux-top { position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 70; width: 48px; height: 48px;
+  border-radius: 50%; border: 1px solid var(--border); background: var(--accent); color: #060b16; font-size: 22px; font-weight: 800;
+  box-shadow: 0 6px 18px rgba(0,0,0,.4); display: none; cursor: pointer; }
+.mux-top.show { display: block; }
+
+@media (max-width: 720px) {
+  /* 6. Section nav: one swipeable row (~50px) instead of a 224px block that ate a quarter of the screen. */
+  .topnav { flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    padding: 8px 10px !important; gap: 6px !important; }
+  .topnav::-webkit-scrollbar { display: none; }
+  .topnav a, .topnav .a2hs-btn { flex: 0 0 auto; min-height: 36px; font-size: 14px; white-space: nowrap; }
+  .topnav a.mux-here { background: var(--accent) !important; color: #060b16 !important; }
+
+  /* 7. Toolbar sits right under the nav instead of on top of it, and is slimmer. */
+  .bd-toolbar { top: var(--mux-nav, 52px) !important; padding: 8px 10px !important; margin-bottom: 10px !important; border-radius: 12px; }
+  .bd-toolbar .bd-chips { margin-top: 6px; }
+  .bd-chip, .bd-clear { min-height: 36px; padding: 6px 12px; font-size: 13.5px; }
+
+  /* 8. Readability: nothing under 13px, comfortable line height, tap targets 40px+. */
+  body { font-size: 15px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
+  .meta, .sectsub, .note, small, .tag, .pill, .verdict, .fbt { font-size: max(12.5px, 1em) !important; }
+  h2.secttl { font-size: 24px; line-height: 1.15; }
+  main { padding: 10px 12px 0 !important; }
+  .glance { grid-template-columns: 1fr !important; }
+  .glance .gpanel { grid-column: auto !important; }
+  .block { margin-bottom: 18px; }
+  button, .bd-chip, a.navlink { min-height: 40px; }
+  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}

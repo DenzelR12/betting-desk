@@ -595,7 +595,7 @@
         <!-- ============ ANALYST CALLS ============ -->
         <section class="block" id="calls">
           <h2 class="secttl">Analyst Calls — Every Vote by Name</h2>
-          <p class="sectsub">Every call every desk made on today's full board, listed by name — computed from the same verdicts printed on the prop cards, so this page never counts a vote it does not list. The team panel in Best Picks counts only the legs in the selected set; this section covers all 289 props. Rows tagged <strong>Best Picks</strong> are legs in the set currently selected in the builder — change the set size up there and the tags follow. Team calls — Winner, Spread and Total for every game with a verified line — sit in their own group on each desk's card, tagged TEAM.</p>
+          <p class="sectsub">Every call every desk made on today's full board, listed by name — computed from the same verdicts printed on the prop cards, so this page never counts a vote it does not list. The team panel in Best Picks counts only the legs in the selected set; this section covers all 273 props. Rows tagged <strong>Best Picks</strong> are legs in the set currently selected in the builder — change the set size up there and the tags follow. Team calls — Winner, Spread and Total for every game with a verified line — sit in their own group on each desk's card, tagged TEAM.</p>
           <div id="callsbody" style="margin-top:14px;"></div>
         </section>
 
@@ -623,7 +623,7 @@
 
         <!-- ============ PROP BOARD ============ -->
         <section class="block" id="board">
-          <h2 class="secttl">The Full Board — 289 Graded Props</h2>
+          <h2 class="secttl">The Full Board — 273 Graded Props</h2>
           <p class="sectsub">Every prop on the snapshot, grouped by league and ranked by grade. Each card shows season, last 10, last 5 and last 2 averages against the line, the last-10 hit rate, travel/rest context, and all twelve analyst desks' verdicts with their reasons.</p>
           <div id="leagueboards"></div>
         </section>
@@ -807,7 +807,7 @@
    Mon Dec 21, 2026, 9:28pm ET). The main desk (Muse space "betting-desk") is the
    source of truth: its server-side research grades the board, and
    this page renders the desk's live board. This snapshot's PROPS
-   are the desk's 289 live props read from getDashboard at 9:19pm ET,
+   are the desk's 273 live props read from getDashboard at 9:19pm ET,
    mapped into this page's stored format with the desk's order
    preserved (the desk returns its board ranked by grade). Earlier
    today this page carried a narrower 30-prop board graded by its
@@ -7450,7 +7450,7 @@
           { label: "NHL", n: "", d: deskLine("NHL"), href: "#nhl", accent: false },
           { label: "CBB", n: "", d: deskLine("NCAAM"), href: "#ncaam", accent: false },
           { label: "WCBB", n: "", d: deskLine("NCAAW"), href: "#ncaaw", accent: false },
-          { label: "VET", n: "289 PROPS", l1: "289 props vetted", l2: boardSettled() ? "Final board — settled; the review is in End of Day" : "Top grade " + RANKED[0].score + "/100 · " + RANKED[0].p, href: "#board", accent: true },
+          { label: "VET", n: "273 PROPS", l1: "273 props vetted", l2: boardSettled() ? "Final board — settled; the review is in End of Day" : "Top grade " + RANKED[0].score + "/100 · " + RANKED[0].p, href: "#board", accent: true },
           { label: "BUILDER", n: "3–20", l1: "3 · 4 · 5 · 6 · 7 · 8 · 9 · 20", l2: "Tap to build a pick set", href: "#builder", accent: true }
         ];
         $("desks").innerHTML = desks.map(function (d) {

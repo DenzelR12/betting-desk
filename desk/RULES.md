@@ -38,6 +38,17 @@ Adopted by Denzel in the Betting Desk chat, Sun Dec 20, 2026 (1:30pm ET, "Adopt 
 3. **Prop edge bar.** A prop is only a bet when the priced chance (after rules 1 and 2) beats the no-vig market chance by at least 4 points. Otherwise PASS. This replaces the 3 point bar for props; game lines keep 3.
 4. **Refit.** Refit the shrink on real book lines once the closing line log has 50+ graded props per stat. Until then the 0.85 factor stands.
 
+## PrizePicks line rule
+
+Requested by Denzel in the Betting Desk chat, Wed Dec 23, 2026 (10:07pm ET, "remember that about prize pick when giving me the best pick"). Applies to every best pick or top pick answer.
+
+1. **Judge the pick at the PrizePicks number.** Show the desk line and the PrizePicks line side by side.
+2. **1 or more worse: skip the leg.** Worse means a lower line on an Under or a higher line on an Over.
+3. **Less than 1 worse: regrade at the PrizePicks number** before calling it a pick.
+4. **PrizePicks line not verified: say so** and give the worst number to accept.
+
+Why: on Dec 23, 2026 the desk had Karl-Anthony Towns Under 23.5 points. PrizePicks only offered 21.5. He finished with 22, so the desk line won and the PrizePicks leg lost.
+
 ## Pick tiers
 
 * **Best Pick:** 7+ support among analysts with data, zero open vetoes, verified live price, edge of 3+ points (4+ against no-vig for props, per v2).

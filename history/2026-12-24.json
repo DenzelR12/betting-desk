@@ -1,0 +1,2522 @@
+{
+ "date": "2026-12-24",
+ "dayLabel": "Thu Dec 24, 2026",
+ "archivedAt": "2026-12-25T06:30:00Z",
+ "props": [
+  {
+   "analysts": [
+    {
+     "reason": "Cleared this side in 7 of last 10; season average 266.4 vs line 215.5. Book: 10\u20134 when opposing Overs (14 decided).",
+     "role": "Stats",
+     "verdict": "support"
+    },
+    {
+     "reason": "Recent averages vs the line: L10 258.8, L5 253.4, L2 244.5 \u2014 3 of 3 on this side. Book: backing Overs: 81\u201361; opposing Overs: 17\u201321 (180 decided) \u2014 noted only.",
+     "role": "Trends",
+     "verdict": "support"
+    },
+    {
+     "reason": "Opponent Philadelphia Eagles is in poor form \u2014 4-10 on the season. A struggling opponent leaves more room for this over/more side. Coaching (verified entries, as of 2026-12-17): Philadelphia Eagles under Nick Sirianni \u2014 balanced zone defense Houston Texans under DeMeco Ryans \u2014 pass-heavy offense Archive: NFL Passing Yards Over props \u2014 3\u20130 on 3 graded picks (100% hits). Book: 1\u20138 when opposing NFL props (9 decided) \u2014 its fades in this spot have been wrong, so the book leans the other way.",
+     "role": "Matchup",
+     "verdict": "support"
+    },
+    {
+     "reason": "C.J. Stroud is not on the ESPN injury report for this game, and Philadelphia Eagles is short-handed \u2014 4 players listed Out (Jonathan Jones, Riq Woolen, Will Shipley, \u2026). No injury concern on this leg. Book: Injury is 101\u201385 overall in the archive (186 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Injury",
+     "verdict": "support"
+    },
+    {
+     "reason": "Road / travel game with 3 rest day(s); 1 game(s) in the last 7 days. Travel is a small drag in the grade. Book: backing 3+ rest days: 18\u201316 (34 decided) \u2014 noted only.",
+     "role": "Rest & Travel",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Line moved 226.5 \u2192 215.5 since first capture. The market moved away from this side \u2014 a better number than open, against the flow. Archive: graded props whose line moved against the taken side \u2014 11\u201312 on 23 graded picks (48% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: opposing lines that moved away from the taken side: 4\u20135 (9 decided) \u2014 noted only.",
+     "role": "Line Movement",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Book implies 53.5% at -115; the desk's hit-rate estimate is 66.7% \u2014 the desk sees a small edge. Archive: Fanatics Over props \u2014 4\u20131 on 5 graded picks (80% hits). Book: backing priced \u2212119 to \u2212105: 31\u201324; opposing priced \u2212119 to \u2212105: 10\u201312 (77 decided) \u2014 noted only.",
+     "role": "Bookmaker",
+     "verdict": "support"
+    },
+    {
+     "reason": "No recent trade on file involves C.J. Stroud \u2014 no trade impact on this leg. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Graded history backs this pattern \u2014 NFL Passing Yards Over is 3\u20130, 100% hits on settled props. Latest: Caleb Williams Over 250.5 Passing Yards finished at 391 on 2026-12-19 (hit). Book: backing league-pattern calls: 88\u201348; opposing league-pattern calls: 13\u201328 (177 decided) \u2014 noted only.",
+     "role": "End of Day",
+     "verdict": "support"
+    },
+    {
+     "reason": "5 of C.J. Stroud's teammates are listed Out for this game (Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026), but football absences are position-specific \u2014 the report alone does not show whether this player's own role grows, so the Usage desk records no edge either way here. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Live: 17\u201313 (Houston Texans leads 17\u201313), 0:33 - 4th. A close game this late locks the starters and the competitive rotation in \u2014 full minutes and real possessions the rest of the way, which helps this over/more side. The Live Bet desk votes for it on the game state alone.",
+     "role": "Live Bet",
+     "verdict": "support"
+    },
+    {
+     "fb": 1,
+     "reason": "No direct read \u2014 Tier 1 (adjacent evidence): Bally Bet stores this same Passing Yards market at 221.5 against the 215.5 graded here on Fanatics \u2014 a 6-point disagreement between stored books. The comparison number prices more production than the graded line, which leans with this Over side at the graded number.",
+     "role": "Market",
+     "verdict": "support"
+    }
+   ],
+   "availability": null,
+   "backToBack": false,
+   "book": "Fanatics",
+   "cappedBy": null,
+   "checkedAt": "2026-12-25T04:22:23.554Z",
+   "confidence": "high",
+   "confidenceScore": 95,
+   "contested": false,
+   "cushion": 50.9,
+   "deliberation": [],
+   "factors": [
+    "Cleared this line in 7 of last 10",
+    "Season average 266.4 vs line 215.5",
+    "Last 10 average 258.8 vs line 215.5",
+    "Last 5 average 253.4 vs line 215.5",
+    "Last 2 average 244.5 vs line 215.5",
+    "Trending up \u2014 last 5 and last 2 both clear this line (+)",
+    "Road / travel game (\u2212)",
+    "3 rest days (+)",
+    "1 games in the last 7 days"
+   ],
+   "fallbackOpposes": 0,
+   "fallbackSupports": 1,
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "gamesLast7": 1,
+   "id": 1398,
+   "isHome": false,
+   "last10Avg": 258.8,
+   "last10Games": 10,
+   "last10Hits": 7,
+   "last2Avg": 244.5,
+   "last5Avg": 253.4,
+   "league": "NFL",
+   "lessonCap": null,
+   "lessonsApplied": [],
+   "line": 215.5,
+   "openLine": 226.5,
+   "opponent": "Philadelphia Eagles",
+   "opposes": 0,
+   "player": "C.J. Stroud",
+   "price": -115,
+   "rawScore": 95,
+   "restDays": 3,
+   "seasonAvg": 266.4,
+   "side": "Over",
+   "source": "research",
+   "stat": "Passing Yards",
+   "supports": 8,
+   "team": "Houston Texans",
+   "topPick": true,
+   "topPickOnFallback": false,
+   "trendingDown": false,
+   "varianceClass": "STANDARD",
+   "actualValue": 114,
+   "outcome": "miss"
+  },
+  {
+   "analysts": [
+    {
+     "reason": "Cleared this side in 7 of last 10; season average 64.4 vs line 50.5. Book: backing Receiving Overs: 1\u20130 (1 decided) \u2014 noted only.",
+     "role": "Stats",
+     "verdict": "support"
+    },
+    {
+     "reason": "Recent averages vs the line: L10 58, L5 59, L2 60 \u2014 3 of 3 on this side. Book: backing Overs: 81\u201361; opposing Overs: 17\u201321 (180 decided) \u2014 noted only.",
+     "role": "Trends",
+     "verdict": "support"
+    },
+    {
+     "reason": "Opponent Philadelphia Eagles is in poor form \u2014 4-10 on the season. A struggling opponent leaves more room for this over/more side. Coaching (verified entries, as of 2026-12-17): Philadelphia Eagles under Nick Sirianni \u2014 balanced zone defense Houston Texans under DeMeco Ryans \u2014 pass-heavy offense Archive: NFL Receiving Yards Over props \u2014 3\u20132 on 5 graded picks (60% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: 1\u20138 when opposing NFL props (9 decided) \u2014 its fades in this spot have been wrong, so the book leans the other way.",
+     "role": "Matchup",
+     "verdict": "support"
+    },
+    {
+     "reason": "Nico Collins is not on the ESPN injury report for this game, and Philadelphia Eagles is short-handed \u2014 4 players listed Out (Jonathan Jones, Riq Woolen, Will Shipley, \u2026). No injury concern on this leg. Book: Injury is 101\u201385 overall in the archive (186 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Injury",
+     "verdict": "support"
+    },
+    {
+     "reason": "Road / travel game with 3 rest day(s); 1 game(s) in the last 7 days. Travel is a small drag in the grade. Book: backing 3+ rest days: 18\u201316 (34 decided) \u2014 noted only.",
+     "role": "Rest & Travel",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Line moved 55.5 \u2192 50.5 since first capture. The market moved away from this side \u2014 a better number than open, against the flow. Archive: graded props whose line moved against the taken side \u2014 11\u201312 on 23 graded picks (48% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: opposing lines that moved away from the taken side: 4\u20135 (9 decided) \u2014 noted only.",
+     "role": "Line Movement",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Book implies 52.6% at -111; the desk's hit-rate estimate is 66.7% \u2014 the desk sees a small edge. Archive: DraftKings Over props \u2014 12\u20138 on 20 graded picks (60% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: backing priced \u2212119 to \u2212105: 31\u201324; opposing priced \u2212119 to \u2212105: 10\u201312 (77 decided) \u2014 noted only.",
+     "role": "Bookmaker",
+     "verdict": "support"
+    },
+    {
+     "reason": "No recent trade on file involves Nico Collins \u2014 no trade impact on this leg. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Settled history on NFL Receiving Yards Over is level \u2014 3\u20132, 60% hits \u2014 so the End of Day desk records no edge either way on this pattern yet. Book: backing league-pattern calls: 88\u201348; opposing league-pattern calls: 13\u201328 (177 decided) \u2014 noted only.",
+     "role": "End of Day",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "5 of Nico Collins's teammates are listed Out for this game (Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026), but football absences are position-specific \u2014 the report alone does not show whether this player's own role grows, so the Usage desk records no edge either way here. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Live: 17\u201313 (Houston Texans leads 17\u201313), 0:33 - 4th. A close game this late locks the starters and the competitive rotation in \u2014 full minutes and real possessions the rest of the way, which helps this over/more side. The Live Bet desk votes for it on the game state alone.",
+     "role": "Live Bet",
+     "verdict": "support"
+    },
+    {
+     "fb": 1,
+     "reason": "No direct read \u2014 Tier 1 (adjacent evidence): betPARX stores this same Receiving Yards market at 48.5 against the 50.5 graded here on DraftKings \u2014 a 2-point disagreement between stored books. The comparison number prices less production than the graded line, which leans against this Over side at the graded number.",
+     "role": "Market",
+     "verdict": "oppose"
+    }
+   ],
+   "availability": null,
+   "backToBack": false,
+   "book": "DraftKings",
+   "cappedBy": null,
+   "checkedAt": "2026-12-25T04:22:23.571Z",
+   "confidence": "high",
+   "confidenceScore": 95,
+   "contested": false,
+   "cushion": 13.9,
+   "deliberation": [],
+   "factors": [
+    "Cleared this line in 7 of last 10",
+    "Season average 64.4 vs line 50.5",
+    "Last 10 average 58 vs line 50.5",
+    "Last 5 average 59 vs line 50.5",
+    "Last 2 average 60 vs line 50.5",
+    "Trending up \u2014 last 5 and last 2 both clear this line (+)",
+    "Road / travel game (\u2212)",
+    "3 rest days (+)",
+    "1 games in the last 7 days"
+   ],
+   "fallbackOpposes": 1,
+   "fallbackSupports": 0,
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "gamesLast7": 1,
+   "id": 1399,
+   "isHome": false,
+   "last10Avg": 58,
+   "last10Games": 10,
+   "last10Hits": 7,
+   "last2Avg": 60,
+   "last5Avg": 59,
+   "league": "NFL",
+   "lessonCap": null,
+   "lessonsApplied": [],
+   "line": 50.5,
+   "openLine": 55.5,
+   "opponent": "Philadelphia Eagles",
+   "opposes": 1,
+   "player": "Nico Collins",
+   "price": -111,
+   "rawScore": 95,
+   "restDays": 3,
+   "seasonAvg": 64.4,
+   "side": "Over",
+   "source": "research",
+   "stat": "Receiving Yards",
+   "supports": 6,
+   "team": "Houston Texans",
+   "topPick": false,
+   "topPickOnFallback": false,
+   "trendingDown": false,
+   "varianceClass": "STANDARD",
+   "actualValue": 8,
+   "outcome": "miss"
+  },
+  {
+   "analysts": [
+    {
+     "reason": "Cleared this side in 7 of last 10; season average 266.4 vs line 221.5. Book: 10\u20134 when opposing Overs (14 decided).",
+     "role": "Stats",
+     "verdict": "support"
+    },
+    {
+     "reason": "Recent averages vs the line: L10 258.8, L5 253.4, L2 244.5 \u2014 3 of 3 on this side. Book: backing Overs: 81\u201361; opposing Overs: 17\u201321 (180 decided) \u2014 noted only.",
+     "role": "Trends",
+     "verdict": "support"
+    },
+    {
+     "reason": "Opponent Philadelphia Eagles is in poor form \u2014 4-10 on the season. A struggling opponent leaves more room for this over/more side. Coaching (verified entries, as of 2026-12-17): Philadelphia Eagles under Nick Sirianni \u2014 balanced zone defense Houston Texans under DeMeco Ryans \u2014 pass-heavy offense Archive: NFL Passing Yards Over props \u2014 3\u20130 on 3 graded picks (100% hits). Book: 1\u20138 when opposing NFL props (9 decided) \u2014 its fades in this spot have been wrong, so the book leans the other way.",
+     "role": "Matchup",
+     "verdict": "support"
+    },
+    {
+     "reason": "C.J. Stroud is not on the ESPN injury report for this game, and Philadelphia Eagles is short-handed \u2014 4 players listed Out (Jonathan Jones, Riq Woolen, Will Shipley, \u2026). No injury concern on this leg. Book: Injury is 101\u201385 overall in the archive (186 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Injury",
+     "verdict": "support"
+    },
+    {
+     "reason": "Road / travel game with 3 rest day(s); 1 game(s) in the last 7 days. Travel is a small drag in the grade. Book: backing 3+ rest days: 18\u201316 (34 decided) \u2014 noted only.",
+     "role": "Rest & Travel",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Line moved 230.5 \u2192 221.5 since first capture. The market moved away from this side \u2014 a better number than open, against the flow. Archive: graded props whose line moved against the taken side \u2014 11\u201312 on 23 graded picks (48% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: opposing lines that moved away from the taken side: 4\u20135 (9 decided) \u2014 noted only.",
+     "role": "Line Movement",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Book implies 53.1% at -113; the desk's hit-rate estimate is 66.7% \u2014 the desk sees a small edge. Archive: Bally Bet Over props \u2014 0\u20131 on 1 graded pick (0% hits). Too thin a record to move this desk \u2014 noted only. Book: backing priced \u2212119 to \u2212105: 31\u201324; opposing priced \u2212119 to \u2212105: 10\u201312 (77 decided) \u2014 noted only.",
+     "role": "Bookmaker",
+     "verdict": "support"
+    },
+    {
+     "reason": "No recent trade on file involves C.J. Stroud \u2014 no trade impact on this leg. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Graded history backs this pattern \u2014 NFL Passing Yards Over is 3\u20130, 100% hits on settled props. Latest: Caleb Williams Over 250.5 Passing Yards finished at 391 on 2026-12-19 (hit). Book: backing league-pattern calls: 88\u201348; opposing league-pattern calls: 13\u201328 (177 decided) \u2014 noted only.",
+     "role": "End of Day",
+     "verdict": "support"
+    },
+    {
+     "reason": "5 of C.J. Stroud's teammates are listed Out for this game (Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026), but football absences are position-specific \u2014 the report alone does not show whether this player's own role grows, so the Usage desk records no edge either way here. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Live: 17\u201313 (Houston Texans leads 17\u201313), 0:33 - 4th. A close game this late locks the starters and the competitive rotation in \u2014 full minutes and real possessions the rest of the way, which helps this over/more side. The Live Bet desk votes for it on the game state alone.",
+     "role": "Live Bet",
+     "verdict": "support"
+    },
+    {
+     "fb": 1,
+     "reason": "No direct read \u2014 Tier 1 (adjacent evidence): FanDuel stores this same Passing Yards market at 213.5 against the 221.5 graded here on Bally Bet \u2014 a 8-point disagreement between stored books. The comparison number prices less production than the graded line, which leans against this Over side at the graded number.",
+     "role": "Market",
+     "verdict": "oppose"
+    }
+   ],
+   "availability": null,
+   "backToBack": false,
+   "book": "Bally Bet",
+   "cappedBy": null,
+   "checkedAt": "2026-12-25T04:22:23.593Z",
+   "confidence": "high",
+   "confidenceScore": 95,
+   "contested": false,
+   "cushion": 44.9,
+   "deliberation": [],
+   "factors": [
+    "Cleared this line in 7 of last 10",
+    "Season average 266.4 vs line 221.5",
+    "Last 10 average 258.8 vs line 221.5",
+    "Last 5 average 253.4 vs line 221.5",
+    "Last 2 average 244.5 vs line 221.5",
+    "Trending up \u2014 last 5 and last 2 both clear this line (+)",
+    "Road / travel game (\u2212)",
+    "3 rest days (+)",
+    "1 games in the last 7 days"
+   ],
+   "fallbackOpposes": 1,
+   "fallbackSupports": 0,
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "gamesLast7": 1,
+   "id": 1412,
+   "isHome": false,
+   "last10Avg": 258.8,
+   "last10Games": 10,
+   "last10Hits": 7,
+   "last2Avg": 244.5,
+   "last5Avg": 253.4,
+   "league": "NFL",
+   "lessonCap": null,
+   "lessonsApplied": [],
+   "line": 221.5,
+   "openLine": 230.5,
+   "opponent": "Philadelphia Eagles",
+   "opposes": 1,
+   "player": "C.J. Stroud",
+   "price": -113,
+   "rawScore": 95,
+   "restDays": 3,
+   "seasonAvg": 266.4,
+   "side": "Over",
+   "source": "research",
+   "stat": "Passing Yards",
+   "supports": 7,
+   "team": "Houston Texans",
+   "topPick": true,
+   "topPickOnFallback": false,
+   "trendingDown": false,
+   "varianceClass": "STANDARD",
+   "actualValue": 114,
+   "outcome": "miss"
+  },
+  {
+   "analysts": [
+    {
+     "reason": "Cleared this side in 7 of last 10; season average 34.6 vs line 23.5. Book: backing Receiving Overs: 1\u20130 (1 decided) \u2014 noted only.",
+     "role": "Stats",
+     "verdict": "support"
+    },
+    {
+     "reason": "Recent averages vs the line: L10 27, L5 21.8, L2 33.5 \u2014 2 of 3 on this side. Book: backing Overs: 81\u201361; opposing Overs: 17\u201321 (180 decided) \u2014 noted only.",
+     "role": "Trends",
+     "verdict": "support"
+    },
+    {
+     "reason": "Opponent Philadelphia Eagles is in poor form \u2014 4-10 on the season. A struggling opponent leaves more room for this over/more side. Coaching (verified entries, as of 2026-12-17): Philadelphia Eagles under Nick Sirianni \u2014 balanced zone defense Houston Texans under DeMeco Ryans \u2014 pass-heavy offense Archive: NFL Receiving Yards Over props \u2014 3\u20132 on 5 graded picks (60% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: 1\u20138 when opposing NFL props (9 decided) \u2014 its fades in this spot have been wrong, so the book leans the other way.",
+     "role": "Matchup",
+     "verdict": "support"
+    },
+    {
+     "reason": "Dalton Schultz is not on the ESPN injury report for this game, and Philadelphia Eagles is short-handed \u2014 4 players listed Out (Jonathan Jones, Riq Woolen, Will Shipley, \u2026). No injury concern on this leg. Book: Injury is 101\u201385 overall in the archive (186 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Injury",
+     "verdict": "support"
+    },
+    {
+     "reason": "Road / travel game with 3 rest day(s); 1 game(s) in the last 7 days. Travel is a small drag in the grade. Book: backing 3+ rest days: 18\u201316 (34 decided) \u2014 noted only.",
+     "role": "Rest & Travel",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Line moved 24.5 \u2192 23.5 since first capture. The market moved away from this side \u2014 a better number than open, against the flow. Archive: graded props whose line moved against the taken side \u2014 11\u201312 on 23 graded picks (48% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: opposing lines that moved away from the taken side: 4\u20135 (9 decided) \u2014 noted only.",
+     "role": "Line Movement",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Book implies 53.3% at -114; the desk's hit-rate estimate is 66.7% \u2014 the desk sees a small edge. Archive: FanDuel Over props \u2014 56\u201357 on 113 graded picks (50% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: backing priced \u2212119 to \u2212105: 31\u201324; opposing priced \u2212119 to \u2212105: 10\u201312 (77 decided) \u2014 noted only.",
+     "role": "Bookmaker",
+     "verdict": "support"
+    },
+    {
+     "reason": "No recent trade on file involves Dalton Schultz \u2014 no trade impact on this leg. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Settled history on NFL Receiving Yards Over is level \u2014 3\u20132, 60% hits \u2014 so the End of Day desk records no edge either way on this pattern yet. Book: backing league-pattern calls: 88\u201348; opposing league-pattern calls: 13\u201328 (177 decided) \u2014 noted only.",
+     "role": "End of Day",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "5 of Dalton Schultz's teammates are listed Out for this game (Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026), but football absences are position-specific \u2014 the report alone does not show whether this player's own role grows, so the Usage desk records no edge either way here. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Live: 17\u201313 (Houston Texans leads 17\u201313), 0:33 - 4th. A close game this late locks the starters and the competitive rotation in \u2014 full minutes and real possessions the rest of the way, which helps this over/more side. The Live Bet desk votes for it on the game state alone.",
+     "role": "Live Bet",
+     "verdict": "support"
+    },
+    {
+     "fb": 1,
+     "reason": "No direct read \u2014 Tier 1 (adjacent evidence): BetMGM stores this same Receiving Yards market at 22.5 against the 23.5 graded here on FanDuel \u2014 a 1-point disagreement between stored books. The comparison number prices less production than the graded line, which leans against this Over side at the graded number.",
+     "role": "Market",
+     "verdict": "oppose"
+    }
+   ],
+   "availability": null,
+   "backToBack": false,
+   "book": "FanDuel",
+   "cappedBy": null,
+   "checkedAt": "2026-12-25T04:22:23.939Z",
+   "confidence": "high",
+   "confidenceScore": 95,
+   "contested": false,
+   "cushion": 11.1,
+   "deliberation": [],
+   "factors": [
+    "Cleared this line in 7 of last 10",
+    "Season average 34.6 vs line 23.5",
+    "Last 10 average 27 vs line 23.5",
+    "Last 5 average 21.8 vs line 23.5",
+    "Last 2 average 33.5 vs line 23.5",
+    "Road / travel game (\u2212)",
+    "3 rest days (+)",
+    "1 games in the last 7 days"
+   ],
+   "fallbackOpposes": 1,
+   "fallbackSupports": 0,
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "gamesLast7": 1,
+   "id": 1471,
+   "isHome": false,
+   "last10Avg": 27,
+   "last10Games": 10,
+   "last10Hits": 7,
+   "last2Avg": 33.5,
+   "last5Avg": 21.8,
+   "league": "NFL",
+   "lessonCap": null,
+   "lessonsApplied": [],
+   "line": 23.5,
+   "openLine": 24.5,
+   "opponent": "Philadelphia Eagles",
+   "opposes": 1,
+   "player": "Dalton Schultz",
+   "price": -114,
+   "rawScore": 95,
+   "restDays": 3,
+   "seasonAvg": 34.6,
+   "side": "Over",
+   "source": "research",
+   "stat": "Receiving Yards",
+   "supports": 6,
+   "team": "Houston Texans",
+   "topPick": false,
+   "topPickOnFallback": false,
+   "trendingDown": false,
+   "varianceClass": "STANDARD",
+   "actualValue": 0,
+   "outcome": "miss"
+  },
+  {
+   "analysts": [
+    {
+     "reason": "Cleared this side in 7 of last 10; season average 266.4 vs line 216.5. Book: 10\u20134 when opposing Overs (14 decided).",
+     "role": "Stats",
+     "verdict": "support"
+    },
+    {
+     "reason": "Recent averages vs the line: L10 258.8, L5 253.4, L2 244.5 \u2014 3 of 3 on this side. Book: backing Overs: 81\u201361; opposing Overs: 17\u201321 (180 decided) \u2014 noted only.",
+     "role": "Trends",
+     "verdict": "support"
+    },
+    {
+     "reason": "Opponent Philadelphia Eagles is in poor form \u2014 4-10 on the season. A struggling opponent leaves more room for this over/more side. Coaching (verified entries, as of 2026-12-17): Philadelphia Eagles under Nick Sirianni \u2014 balanced zone defense Houston Texans under DeMeco Ryans \u2014 pass-heavy offense Archive: NFL Passing Yards Over props \u2014 3\u20130 on 3 graded picks (100% hits). Book: 1\u20138 when opposing NFL props (9 decided) \u2014 its fades in this spot have been wrong, so the book leans the other way.",
+     "role": "Matchup",
+     "verdict": "support"
+    },
+    {
+     "reason": "C.J. Stroud is not on the ESPN injury report for this game, and Philadelphia Eagles is short-handed \u2014 4 players listed Out (Jonathan Jones, Riq Woolen, Will Shipley, \u2026). No injury concern on this leg. Book: Injury is 101\u201385 overall in the archive (186 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Injury",
+     "verdict": "support"
+    },
+    {
+     "reason": "Road / travel game with 3 rest day(s); 1 game(s) in the last 7 days. Travel is a small drag in the grade. Book: backing 3+ rest days: 18\u201316 (34 decided) \u2014 noted only.",
+     "role": "Rest & Travel",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Line moved 230.5 \u2192 216.5 since first capture. The market moved away from this side \u2014 a better number than open, against the flow. Archive: graded props whose line moved against the taken side \u2014 11\u201312 on 23 graded picks (48% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: opposing lines that moved away from the taken side: 4\u20135 (9 decided) \u2014 noted only.",
+     "role": "Line Movement",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Book implies 51.9% at -108; the desk's hit-rate estimate is 66.7% \u2014 the desk sees a small edge. Archive: Novig Over props \u2014 5\u20132 on 7 graded picks (71% hits). Book: backing priced \u2212119 to \u2212105: 31\u201324; opposing priced \u2212119 to \u2212105: 10\u201312 (77 decided) \u2014 noted only.",
+     "role": "Bookmaker",
+     "verdict": "support"
+    },
+    {
+     "reason": "No recent trade on file involves C.J. Stroud \u2014 no trade impact on this leg. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Graded history backs this pattern \u2014 NFL Passing Yards Over is 3\u20130, 100% hits on settled props. Latest: Caleb Williams Over 250.5 Passing Yards finished at 391 on 2026-12-19 (hit). Book: backing league-pattern calls: 88\u201348; opposing league-pattern calls: 13\u201328 (177 decided) \u2014 noted only.",
+     "role": "End of Day",
+     "verdict": "support"
+    },
+    {
+     "reason": "5 of C.J. Stroud's teammates are listed Out for this game (Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026), but football absences are position-specific \u2014 the report alone does not show whether this player's own role grows, so the Usage desk records no edge either way here. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Live: 17\u201313 (Houston Texans leads 17\u201313), 0:33 - 4th. A close game this late locks the starters and the competitive rotation in \u2014 full minutes and real possessions the rest of the way, which helps this over/more side. The Live Bet desk votes for it on the game state alone.",
+     "role": "Live Bet",
+     "verdict": "support"
+    },
+    {
+     "fb": 1,
+     "reason": "No direct read \u2014 Tier 1 (adjacent evidence): Bally Bet stores this same Passing Yards market at 221.5 against the 216.5 graded here on Novig \u2014 a 5-point disagreement between stored books. The comparison number prices more production than the graded line, which leans with this Over side at the graded number.",
+     "role": "Market",
+     "verdict": "support"
+    }
+   ],
+   "availability": null,
+   "backToBack": false,
+   "book": "Novig",
+   "cappedBy": null,
+   "checkedAt": "2026-12-25T04:22:24.428Z",
+   "confidence": "high",
+   "confidenceScore": 95,
+   "contested": false,
+   "cushion": 49.9,
+   "deliberation": [],
+   "factors": [
+    "Cleared this line in 7 of last 10",
+    "Season average 266.4 vs line 216.5",
+    "Last 10 average 258.8 vs line 216.5",
+    "Last 5 average 253.4 vs line 216.5",
+    "Last 2 average 244.5 vs line 216.5",
+    "Trending up \u2014 last 5 and last 2 both clear this line (+)",
+    "Road / travel game (\u2212)",
+    "3 rest days (+)",
+    "1 games in the last 7 days"
+   ],
+   "fallbackOpposes": 0,
+   "fallbackSupports": 1,
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "gamesLast7": 1,
+   "id": 1505,
+   "isHome": false,
+   "last10Avg": 258.8,
+   "last10Games": 10,
+   "last10Hits": 7,
+   "last2Avg": 244.5,
+   "last5Avg": 253.4,
+   "league": "NFL",
+   "lessonCap": null,
+   "lessonsApplied": [],
+   "line": 216.5,
+   "openLine": 230.5,
+   "opponent": "Philadelphia Eagles",
+   "opposes": 0,
+   "player": "C.J. Stroud",
+   "price": -108,
+   "rawScore": 95,
+   "restDays": 3,
+   "seasonAvg": 266.4,
+   "side": "Over",
+   "source": "research",
+   "stat": "Passing Yards",
+   "supports": 8,
+   "team": "Houston Texans",
+   "topPick": true,
+   "topPickOnFallback": false,
+   "trendingDown": false,
+   "varianceClass": "STANDARD",
+   "actualValue": 114,
+   "outcome": "miss"
+  },
+  {
+   "analysts": [
+    {
+     "reason": "Cleared this side in 7 of last 10; season average 64.4 vs line 48.5. Book: backing Receiving Overs: 1\u20130 (1 decided) \u2014 noted only.",
+     "role": "Stats",
+     "verdict": "support"
+    },
+    {
+     "reason": "Recent averages vs the line: L10 58, L5 59, L2 60 \u2014 3 of 3 on this side. Book: backing Overs: 81\u201361; opposing Overs: 17\u201321 (180 decided) \u2014 noted only.",
+     "role": "Trends",
+     "verdict": "support"
+    },
+    {
+     "reason": "Opponent Philadelphia Eagles is in poor form \u2014 4-10 on the season. A struggling opponent leaves more room for this over/more side. Coaching (verified entries, as of 2026-12-17): Philadelphia Eagles under Nick Sirianni \u2014 balanced zone defense Houston Texans under DeMeco Ryans \u2014 pass-heavy offense Archive: NFL Receiving Yards Over props \u2014 3\u20132 on 5 graded picks (60% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: 1\u20138 when opposing NFL props (9 decided) \u2014 its fades in this spot have been wrong, so the book leans the other way.",
+     "role": "Matchup",
+     "verdict": "support"
+    },
+    {
+     "reason": "Nico Collins is not on the ESPN injury report for this game, and Philadelphia Eagles is short-handed \u2014 4 players listed Out (Jonathan Jones, Riq Woolen, Will Shipley, \u2026). No injury concern on this leg. Book: Injury is 101\u201385 overall in the archive (186 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Injury",
+     "verdict": "support"
+    },
+    {
+     "reason": "Road / travel game with 3 rest day(s); 1 game(s) in the last 7 days. Travel is a small drag in the grade. Book: backing 3+ rest days: 18\u201316 (34 decided) \u2014 noted only.",
+     "role": "Rest & Travel",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Line moved 56.5 \u2192 48.5 since first capture. The market moved away from this side \u2014 a better number than open, against the flow. Archive: graded props whose line moved against the taken side \u2014 11\u201312 on 23 graded picks (48% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: opposing lines that moved away from the taken side: 4\u20135 (9 decided) \u2014 noted only.",
+     "role": "Line Movement",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Book implies 53.1% at -113; the desk's hit-rate estimate is 66.7% \u2014 the desk sees a small edge. Archive: betPARX Over props \u2014 0\u20132 on 2 graded picks (0% hits). Too thin a record to move this desk \u2014 noted only. Book: backing priced \u2212119 to \u2212105: 31\u201324; opposing priced \u2212119 to \u2212105: 10\u201312 (77 decided) \u2014 noted only.",
+     "role": "Bookmaker",
+     "verdict": "support"
+    },
+    {
+     "reason": "No recent trade on file involves Nico Collins \u2014 no trade impact on this leg. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Settled history on NFL Receiving Yards Over is level \u2014 3\u20132, 60% hits \u2014 so the End of Day desk records no edge either way on this pattern yet. Book: backing league-pattern calls: 88\u201348; opposing league-pattern calls: 13\u201328 (177 decided) \u2014 noted only.",
+     "role": "End of Day",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "5 of Nico Collins's teammates are listed Out for this game (Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026), but football absences are position-specific \u2014 the report alone does not show whether this player's own role grows, so the Usage desk records no edge either way here. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Live: 17\u201313 (Houston Texans leads 17\u201313), 0:33 - 4th. A close game this late locks the starters and the competitive rotation in \u2014 full minutes and real possessions the rest of the way, which helps this over/more side. The Live Bet desk votes for it on the game state alone.",
+     "role": "Live Bet",
+     "verdict": "support"
+    },
+    {
+     "fb": 1,
+     "reason": "No direct read \u2014 Tier 1 (adjacent evidence): DraftKings stores this same Receiving Yards market at 50.5 against the 48.5 graded here on betPARX \u2014 a 2-point disagreement between stored books. The comparison number prices more production than the graded line, which leans with this Over side at the graded number.",
+     "role": "Market",
+     "verdict": "support"
+    }
+   ],
+   "availability": null,
+   "backToBack": false,
+   "book": "betPARX",
+   "cappedBy": null,
+   "checkedAt": "2026-12-25T04:22:24.457Z",
+   "confidence": "high",
+   "confidenceScore": 95,
+   "contested": false,
+   "cushion": 15.9,
+   "deliberation": [],
+   "factors": [
+    "Cleared this line in 7 of last 10",
+    "Season average 64.4 vs line 48.5",
+    "Last 10 average 58 vs line 48.5",
+    "Last 5 average 59 vs line 48.5",
+    "Last 2 average 60 vs line 48.5",
+    "Trending up \u2014 last 5 and last 2 both clear this line (+)",
+    "Road / travel game (\u2212)",
+    "3 rest days (+)",
+    "1 games in the last 7 days"
+   ],
+   "fallbackOpposes": 0,
+   "fallbackSupports": 1,
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "gamesLast7": 1,
+   "id": 1507,
+   "isHome": false,
+   "last10Avg": 58,
+   "last10Games": 10,
+   "last10Hits": 7,
+   "last2Avg": 60,
+   "last5Avg": 59,
+   "league": "NFL",
+   "lessonCap": null,
+   "lessonsApplied": [],
+   "line": 48.5,
+   "openLine": 56.5,
+   "opponent": "Philadelphia Eagles",
+   "opposes": 0,
+   "player": "Nico Collins",
+   "price": -113,
+   "rawScore": 95,
+   "restDays": 3,
+   "seasonAvg": 64.4,
+   "side": "Over",
+   "source": "research",
+   "stat": "Receiving Yards",
+   "supports": 7,
+   "team": "Houston Texans",
+   "topPick": true,
+   "topPickOnFallback": true,
+   "trendingDown": false,
+   "varianceClass": "STANDARD",
+   "actualValue": 8,
+   "outcome": "miss"
+  },
+  {
+   "analysts": [
+    {
+     "reason": "Cleared this side in 7 of last 10; season average 34.6 vs line 22.5. Book: backing Receiving Overs: 1\u20130 (1 decided) \u2014 noted only.",
+     "role": "Stats",
+     "verdict": "support"
+    },
+    {
+     "reason": "Recent averages vs the line: L10 27, L5 21.8, L2 33.5 \u2014 2 of 3 on this side. Book: backing Overs: 81\u201361; opposing Overs: 17\u201321 (180 decided) \u2014 noted only.",
+     "role": "Trends",
+     "verdict": "support"
+    },
+    {
+     "reason": "Opponent Philadelphia Eagles is in poor form \u2014 4-10 on the season. A struggling opponent leaves more room for this over/more side. Coaching (verified entries, as of 2026-12-17): Philadelphia Eagles under Nick Sirianni \u2014 balanced zone defense Houston Texans under DeMeco Ryans \u2014 pass-heavy offense Archive: NFL Receiving Yards Over props \u2014 3\u20132 on 5 graded picks (60% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: 1\u20138 when opposing NFL props (9 decided) \u2014 its fades in this spot have been wrong, so the book leans the other way.",
+     "role": "Matchup",
+     "verdict": "support"
+    },
+    {
+     "reason": "Dalton Schultz is not on the ESPN injury report for this game, and Philadelphia Eagles is short-handed \u2014 4 players listed Out (Jonathan Jones, Riq Woolen, Will Shipley, \u2026). No injury concern on this leg. Book: Injury is 101\u201385 overall in the archive (186 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Injury",
+     "verdict": "support"
+    },
+    {
+     "reason": "Road / travel game with 3 rest day(s); 1 game(s) in the last 7 days. Travel is a small drag in the grade. Book: backing 3+ rest days: 18\u201316 (34 decided) \u2014 noted only.",
+     "role": "Rest & Travel",
+     "verdict": "mixed"
+    },
+    {
+     "fb": 1,
+     "reason": "No direct read \u2014 Tier 1 (adjacent evidence): no opening line is stored for the prop itself, but the game's total on the Market Wire moved 36.5 \u2192 35.5 since first capture \u2014 the stored scoring environment for this game is cooling, which leans against this Over side.",
+     "role": "Line Movement",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "Book implies 51.2% at -105; the desk's hit-rate estimate is 66.7% \u2014 the desk sees a small edge. Archive: BetMGM Over props \u2014 5\u20132 on 7 graded picks (71% hits). Book: backing priced \u2212119 to \u2212105: 31\u201324; opposing priced \u2212119 to \u2212105: 10\u201312 (77 decided) \u2014 noted only.",
+     "role": "Bookmaker",
+     "verdict": "support"
+    },
+    {
+     "reason": "No recent trade on file involves Dalton Schultz \u2014 no trade impact on this leg. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Settled history on NFL Receiving Yards Over is level \u2014 3\u20132, 60% hits \u2014 so the End of Day desk records no edge either way on this pattern yet. Book: backing league-pattern calls: 88\u201348; opposing league-pattern calls: 13\u201328 (177 decided) \u2014 noted only.",
+     "role": "End of Day",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "5 of Dalton Schultz's teammates are listed Out for this game (Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026), but football absences are position-specific \u2014 the report alone does not show whether this player's own role grows, so the Usage desk records no edge either way here. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Live: 17\u201313 (Houston Texans leads 17\u201313), 0:33 - 4th. A close game this late locks the starters and the competitive rotation in \u2014 full minutes and real possessions the rest of the way, which helps this over/more side. The Live Bet desk votes for it on the game state alone.",
+     "role": "Live Bet",
+     "verdict": "support"
+    },
+    {
+     "fb": 1,
+     "reason": "No direct read \u2014 Tier 1 (adjacent evidence): FanDuel stores this same Receiving Yards market at 23.5 against the 22.5 graded here on BetMGM \u2014 a 1-point disagreement between stored books. The comparison number prices more production than the graded line, which leans with this Over side at the graded number.",
+     "role": "Market",
+     "verdict": "support"
+    }
+   ],
+   "availability": null,
+   "backToBack": false,
+   "book": "BetMGM",
+   "cappedBy": null,
+   "checkedAt": "2026-12-25T04:22:24.487Z",
+   "confidence": "high",
+   "confidenceScore": 95,
+   "contested": false,
+   "cushion": 12.1,
+   "deliberation": [],
+   "factors": [
+    "Cleared this line in 7 of last 10",
+    "Season average 34.6 vs line 22.5",
+    "Last 10 average 27 vs line 22.5",
+    "Last 5 average 21.8 vs line 22.5",
+    "Last 2 average 33.5 vs line 22.5",
+    "Road / travel game (\u2212)",
+    "3 rest days (+)",
+    "1 games in the last 7 days"
+   ],
+   "fallbackOpposes": 1,
+   "fallbackSupports": 1,
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "gamesLast7": 1,
+   "id": 1508,
+   "isHome": false,
+   "last10Avg": 27,
+   "last10Games": 10,
+   "last10Hits": 7,
+   "last2Avg": 33.5,
+   "last5Avg": 21.8,
+   "league": "NFL",
+   "lessonCap": null,
+   "lessonsApplied": [],
+   "line": 22.5,
+   "openLine": null,
+   "opponent": "Philadelphia Eagles",
+   "opposes": 1,
+   "player": "Dalton Schultz",
+   "price": -105,
+   "rawScore": 95,
+   "restDays": 3,
+   "seasonAvg": 34.6,
+   "side": "Over",
+   "source": "research",
+   "stat": "Receiving Yards",
+   "supports": 7,
+   "team": "Houston Texans",
+   "topPick": true,
+   "topPickOnFallback": true,
+   "trendingDown": false,
+   "varianceClass": "STANDARD",
+   "actualValue": 0,
+   "outcome": "miss"
+  },
+  {
+   "analysts": [
+    {
+     "reason": "Cleared this side in 6 of last 10; season average 1.93 vs line 1.5. Book: 10\u20134 when opposing Overs (14 decided).",
+     "role": "Stats",
+     "verdict": "support"
+    },
+    {
+     "reason": "Last 2 average 1 is on the wrong side of 1.5 \u2014 recent form is cooling. Book: backing Overs: 81\u201361; opposing Overs: 17\u201321 (180 decided) \u2014 noted only.",
+     "role": "Trends",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "Opponent Philadelphia Eagles is in poor form \u2014 4-10 on the season. A struggling opponent leaves more room for this over/more side. Coaching (verified entries, as of 2026-12-17): Philadelphia Eagles under Nick Sirianni \u2014 balanced zone defense Houston Texans under DeMeco Ryans \u2014 pass-heavy offense Book: 1\u20138 when opposing NFL props (9 decided) \u2014 its fades in this spot have been wrong, so the book leans the other way.",
+     "role": "Matchup",
+     "verdict": "support"
+    },
+    {
+     "reason": "C.J. Stroud is not on the ESPN injury report for this game, and Philadelphia Eagles is short-handed \u2014 4 players listed Out (Jonathan Jones, Riq Woolen, Will Shipley, \u2026). No injury concern on this leg. Book: Injury is 101\u201385 overall in the archive (186 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Injury",
+     "verdict": "support"
+    },
+    {
+     "reason": "Road / travel game with 4 rest day(s); 1 game(s) in the last 7 days. Travel is a small drag in the grade. Book: backing 3+ rest days: 18\u201316 (34 decided) \u2014 noted only.",
+     "role": "Rest & Travel",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Line is unchanged from its 1.5 open. Book: Line Movement is 111\u2013106 overall in the archive (217 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Line Movement",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Book implies 41.3% at +142; the desk's hit-rate estimate is 58.3% \u2014 the desk sees a small edge. Archive: FanDuel Over props \u2014 56\u201357 on 113 graded picks (50% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: backing priced above +100: 14\u201318 (32 decided) \u2014 noted only.",
+     "role": "Bookmaker",
+     "verdict": "support"
+    },
+    {
+     "reason": "No recent trade on file involves C.J. Stroud \u2014 no trade impact on this leg. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Graded history backs this pattern \u2014 NFL Over sides is 8\u20133, 73% hits on settled props. Latest: Khalil Shakir Over 55.5 Receiving Yards finished at 130 on 2026-12-19 (hit). Book: backing league-pattern calls: 88\u201348; opposing league-pattern calls: 13\u201328 (177 decided) \u2014 noted only.",
+     "role": "End of Day",
+     "verdict": "support"
+    },
+    {
+     "reason": "5 of C.J. Stroud's teammates are listed Out for this game (Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026), but football absences are position-specific \u2014 the report alone does not show whether this player's own role grows, so the Usage desk records no edge either way here. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Live: 17\u201313 (Houston Texans leads 17\u201313), 0:33 - 4th. A close game this late locks the starters and the competitive rotation in \u2014 full minutes and real possessions the rest of the way, which helps this over/more side. The Live Bet desk votes for it on the game state alone.",
+     "role": "Live Bet",
+     "verdict": "support"
+    },
+    {
+     "fb": 2,
+     "reason": "No direct read \u2014 Tier 2 (archive base rate): NFL Over sides on this desk: 8\u20133 across 11 decided. That market has landed its side 73% of the time in the stored record, so the desk leans with the base rate.",
+     "role": "Market",
+     "verdict": "support"
+    }
+   ],
+   "availability": null,
+   "backToBack": false,
+   "book": "FanDuel",
+   "cappedBy": null,
+   "checkedAt": "2026-12-25T04:22:25.160Z",
+   "confidence": "high",
+   "confidenceScore": 76,
+   "contested": false,
+   "cushion": 0.43,
+   "deliberation": [],
+   "factors": [
+    "Cleared this line in 6 of last 10",
+    "Season average 1.93 vs line 1.5",
+    "Last 10 average 2.2 vs line 1.5",
+    "Last 5 average 1.6 vs line 1.5",
+    "Last 2 average 1 vs line 1.5",
+    "Trending against this side \u2014 last 2 average 1 is on the wrong side of the 1.5 line (\u2212)",
+    "Road / travel game (\u2212)",
+    "4 rest days (+)",
+    "1 games in the last 7 days"
+   ],
+   "fallbackOpposes": 0,
+   "fallbackSupports": 1,
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "gamesLast7": 1,
+   "id": 1433,
+   "isHome": false,
+   "last10Avg": 2.2,
+   "last10Games": 10,
+   "last10Hits": 6,
+   "last2Avg": 1,
+   "last5Avg": 1.6,
+   "league": "NFL",
+   "lessonCap": null,
+   "lessonsApplied": [],
+   "line": 1.5,
+   "openLine": 1.5,
+   "opponent": "Philadelphia Eagles",
+   "opposes": 1,
+   "player": "C.J. Stroud",
+   "price": 142,
+   "rawScore": 76,
+   "restDays": 4,
+   "seasonAvg": 1.93,
+   "side": "Over",
+   "source": "research",
+   "stat": "Passing Touchdowns",
+   "supports": 7,
+   "team": "Houston Texans",
+   "topPick": true,
+   "topPickOnFallback": true,
+   "trendingDown": true,
+   "varianceClass": "HIGH",
+   "actualValue": 2,
+   "outcome": "hit"
+  },
+  {
+   "analysts": [
+    {
+     "reason": "Cleared this side in 6 of last 10; season average 1.9 vs line 1.5. Book: 10\u20134 when opposing Overs (14 decided).",
+     "role": "Stats",
+     "verdict": "support"
+    },
+    {
+     "reason": "Last 2 average 1 is on the wrong side of 1.5 \u2014 recent form is cooling. Book: backing Overs: 81\u201361; opposing Overs: 17\u201321 (180 decided) \u2014 noted only.",
+     "role": "Trends",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "Opponent Philadelphia Eagles is in poor form \u2014 4-10 on the season. A struggling opponent leaves more room for this over/more side. Coaching (verified entries, as of 2026-12-17): Philadelphia Eagles under Nick Sirianni \u2014 balanced zone defense Houston Texans under DeMeco Ryans \u2014 pass-heavy offense Book: 1\u20138 when opposing NFL props (9 decided) \u2014 its fades in this spot have been wrong, so the book leans the other way.",
+     "role": "Matchup",
+     "verdict": "support"
+    },
+    {
+     "reason": "C.J. Stroud is not on the ESPN injury report for this game, and Philadelphia Eagles is short-handed \u2014 4 players listed Out (Jonathan Jones, Riq Woolen, Will Shipley, \u2026). No injury concern on this leg. Book: Injury is 101\u201385 overall in the archive (186 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Injury",
+     "verdict": "support"
+    },
+    {
+     "reason": "Road / travel game with 3 rest day(s); 1 game(s) in the last 7 days. Travel is a small drag in the grade. Book: backing 3+ rest days: 18\u201316 (34 decided) \u2014 noted only.",
+     "role": "Rest & Travel",
+     "verdict": "mixed"
+    },
+    {
+     "fb": 1,
+     "reason": "No direct read \u2014 Tier 1 (adjacent evidence): no opening line is stored for the prop itself, but the game's total on the Market Wire moved 36.5 \u2192 35.5 since first capture \u2014 the stored scoring environment for this game is cooling, which leans against this Over side.",
+     "role": "Line Movement",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "Book implies 42.6% at +135; the desk's hit-rate estimate is 58.3% \u2014 the desk sees a small edge. Archive: Bally Bet Over props \u2014 0\u20131 on 1 graded pick (0% hits). Too thin a record to move this desk \u2014 noted only. Book: backing priced above +100: 14\u201318 (32 decided) \u2014 noted only.",
+     "role": "Bookmaker",
+     "verdict": "support"
+    },
+    {
+     "reason": "No recent trade on file involves C.J. Stroud \u2014 no trade impact on this leg. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Graded history backs this pattern \u2014 NFL Over sides is 8\u20133, 73% hits on settled props. Latest: Khalil Shakir Over 55.5 Receiving Yards finished at 130 on 2026-12-19 (hit). Book: backing league-pattern calls: 88\u201348; opposing league-pattern calls: 13\u201328 (177 decided) \u2014 noted only.",
+     "role": "End of Day",
+     "verdict": "support"
+    },
+    {
+     "reason": "5 of C.J. Stroud's teammates are listed Out for this game (Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026), but football absences are position-specific \u2014 the report alone does not show whether this player's own role grows, so the Usage desk records no edge either way here. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Live: 17\u201313 (Houston Texans leads 17\u201313), 0:33 - 4th. A close game this late locks the starters and the competitive rotation in \u2014 full minutes and real possessions the rest of the way, which helps this over/more side. The Live Bet desk votes for it on the game state alone.",
+     "role": "Live Bet",
+     "verdict": "support"
+    },
+    {
+     "fb": 2,
+     "reason": "No direct read \u2014 Tier 2 (archive base rate): NFL Over sides on this desk: 8\u20133 across 11 decided. That market has landed its side 73% of the time in the stored record, so the desk leans with the base rate.",
+     "role": "Market",
+     "verdict": "support"
+    }
+   ],
+   "availability": null,
+   "backToBack": false,
+   "book": "Bally Bet",
+   "cappedBy": null,
+   "checkedAt": "2026-12-25T04:22:25.191Z",
+   "confidence": "high",
+   "confidenceScore": 76,
+   "contested": true,
+   "cushion": 0.4,
+   "deliberation": [],
+   "factors": [
+    "Cleared this line in 6 of last 10",
+    "Season average 1.9 vs line 1.5",
+    "Last 10 average 2.2 vs line 1.5",
+    "Last 5 average 1.6 vs line 1.5",
+    "Last 2 average 1 vs line 1.5",
+    "Trending against this side \u2014 last 2 average 1 is on the wrong side of the 1.5 line (\u2212)",
+    "Road / travel game (\u2212)",
+    "3 rest days (+)",
+    "1 games in the last 7 days"
+   ],
+   "fallbackOpposes": 1,
+   "fallbackSupports": 1,
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "gamesLast7": 1,
+   "id": 1506,
+   "isHome": false,
+   "last10Avg": 2.2,
+   "last10Games": 10,
+   "last10Hits": 6,
+   "last2Avg": 1,
+   "last5Avg": 1.6,
+   "league": "NFL",
+   "lessonCap": null,
+   "lessonsApplied": [],
+   "line": 1.5,
+   "openLine": null,
+   "opponent": "Philadelphia Eagles",
+   "opposes": 2,
+   "player": "C.J. Stroud",
+   "price": 135,
+   "rawScore": 76,
+   "restDays": 3,
+   "seasonAvg": 1.9,
+   "side": "Over",
+   "source": "research",
+   "stat": "Passing Touchdowns",
+   "supports": 7,
+   "team": "Houston Texans",
+   "topPick": true,
+   "topPickOnFallback": true,
+   "trendingDown": true,
+   "varianceClass": "HIGH",
+   "actualValue": 2,
+   "outcome": "hit"
+  },
+  {
+   "analysts": [
+    {
+     "reason": "Cleared this side in 7 of last 10; season average 64.4 vs line 49.5. Book: backing Receiving Overs: 1\u20130 (1 decided) \u2014 noted only.",
+     "role": "Stats",
+     "verdict": "support"
+    },
+    {
+     "reason": "Recent averages vs the line: L10 58, L5 59, L2 60 \u2014 3 of 3 on this side. Book: backing Overs: 81\u201361; opposing Overs: 17\u201321 (180 decided) \u2014 noted only.",
+     "role": "Trends",
+     "verdict": "support"
+    },
+    {
+     "reason": "Opponent Philadelphia Eagles is in poor form \u2014 4-10 on the season. A struggling opponent leaves more room for this over/more side. Coaching (verified entries, as of 2026-12-17): Philadelphia Eagles under Nick Sirianni \u2014 balanced zone defense Houston Texans under DeMeco Ryans \u2014 pass-heavy offense Archive: NFL Receiving Yards Over props \u2014 3\u20132 on 5 graded picks (60% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: 1\u20138 when opposing NFL props (9 decided) \u2014 its fades in this spot have been wrong, so the book leans the other way.",
+     "role": "Matchup",
+     "verdict": "support"
+    },
+    {
+     "reason": "Availability flag on the graded board: No injury designation. Minutes and role can change \u2014 re-check the report before tip. Archive: availability-flagged Over props \u2014 9\u20137 on 16 graded picks (56% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: 8\u20133 when opposing availability-flagged plays (11 decided). A record that strong moves this desk from mixed to oppose.",
+     "role": "Injury",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "Road / travel game with 4 rest day(s); 1 game(s) in the last 7 days. Travel is a small drag in the grade. Book: backing 3+ rest days: 18\u201316 (34 decided) \u2014 noted only.",
+     "role": "Rest & Travel",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Line moved 62.5 \u2192 49.5 since first capture. The market moved away from this side \u2014 a better number than open, against the flow. Archive: graded props whose line moved against the taken side \u2014 11\u201312 on 23 graded picks (48% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: opposing lines that moved away from the taken side: 4\u20135 (9 decided) \u2014 noted only.",
+     "role": "Line Movement",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Book implies 53.3% at -114; the desk's hit-rate estimate is 66.7% \u2014 the desk sees a small edge. Archive: FanDuel Over props \u2014 56\u201357 on 113 graded picks (50% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: backing priced \u2212119 to \u2212105: 31\u201324; opposing priced \u2212119 to \u2212105: 10\u201312 (77 decided) \u2014 noted only.",
+     "role": "Bookmaker",
+     "verdict": "support"
+    },
+    {
+     "reason": "No recent trade on file involves Nico Collins \u2014 no trade impact on this leg. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Settled history on NFL Receiving Yards Over is level \u2014 3\u20132, 60% hits \u2014 so the End of Day desk records no edge either way on this pattern yet. Book: backing league-pattern calls: 88\u201348; opposing league-pattern calls: 13\u201328 (177 decided) \u2014 noted only.",
+     "role": "End of Day",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "5 of Nico Collins's teammates are listed Out for this game (Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026), but football absences are position-specific \u2014 the report alone does not show whether this player's own role grows, so the Usage desk records no edge either way here. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Live: 17\u201313 (Houston Texans leads 17\u201313), 0:33 - 4th. A close game this late locks the starters and the competitive rotation in \u2014 full minutes and real possessions the rest of the way, which helps this over/more side. The Live Bet desk votes for it on the game state alone.",
+     "role": "Live Bet",
+     "verdict": "support"
+    },
+    {
+     "fb": 1,
+     "reason": "No direct read \u2014 Tier 1 (adjacent evidence): DraftKings stores this same Receiving Yards market at 50.5 against the 49.5 graded here on FanDuel \u2014 a 1-point disagreement between stored books. The comparison number prices more production than the graded line, which leans with this Over side at the graded number.",
+     "role": "Market",
+     "verdict": "support"
+    }
+   ],
+   "availability": "No injury designation",
+   "backToBack": false,
+   "book": "FanDuel",
+   "cappedBy": "Injury",
+   "checkedAt": "2026-12-25T04:22:25.498Z",
+   "confidence": "medium",
+   "confidenceScore": 60,
+   "contested": false,
+   "cushion": 14.9,
+   "deliberation": [],
+   "factors": [
+    "Cleared this line in 7 of last 10",
+    "Season average 64.4 vs line 49.5",
+    "Last 10 average 58 vs line 49.5",
+    "Last 5 average 59 vs line 49.5",
+    "Last 2 average 60 vs line 49.5",
+    "Trending up \u2014 last 5 and last 2 both clear this line (+)",
+    "Road / travel game (\u2212)",
+    "4 rest days (+)",
+    "1 games in the last 7 days"
+   ],
+   "fallbackOpposes": 0,
+   "fallbackSupports": 1,
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "gamesLast7": 1,
+   "id": 861,
+   "isHome": false,
+   "last10Avg": 58,
+   "last10Games": 10,
+   "last10Hits": 7,
+   "last2Avg": 60,
+   "last5Avg": 59,
+   "league": "NFL",
+   "lessonCap": null,
+   "lessonsApplied": [],
+   "line": 49.5,
+   "openLine": 62.5,
+   "opponent": "Philadelphia Eagles",
+   "opposes": 1,
+   "player": "Nico Collins",
+   "price": -114,
+   "rawScore": 95,
+   "restDays": 4,
+   "seasonAvg": 64.4,
+   "side": "Over",
+   "source": "research",
+   "stat": "Receiving Yards",
+   "supports": 6,
+   "team": "Houston Texans",
+   "topPick": false,
+   "topPickOnFallback": false,
+   "trendingDown": false,
+   "varianceClass": "STANDARD",
+   "actualValue": 8,
+   "outcome": "miss"
+  },
+  {
+   "analysts": [
+    {
+     "reason": "Cleared this side in 7 of last 10; season average 266.4 vs line 213.5. Book: 10\u20134 when opposing Overs (14 decided).",
+     "role": "Stats",
+     "verdict": "support"
+    },
+    {
+     "reason": "Recent averages vs the line: L10 258.8, L5 253.4, L2 244.5 \u2014 3 of 3 on this side. Book: backing Overs: 81\u201361; opposing Overs: 17\u201321 (180 decided) \u2014 noted only.",
+     "role": "Trends",
+     "verdict": "support"
+    },
+    {
+     "reason": "Opponent Philadelphia Eagles is in poor form \u2014 4-10 on the season. A struggling opponent leaves more room for this over/more side. Coaching (verified entries, as of 2026-12-17): Philadelphia Eagles under Nick Sirianni \u2014 balanced zone defense Houston Texans under DeMeco Ryans \u2014 pass-heavy offense Archive: NFL Passing Yards Over props \u2014 3\u20130 on 3 graded picks (100% hits). Book: 1\u20138 when opposing NFL props (9 decided) \u2014 its fades in this spot have been wrong, so the book leans the other way.",
+     "role": "Matchup",
+     "verdict": "support"
+    },
+    {
+     "reason": "Availability flag on the graded board: Active. Minutes and role can change \u2014 re-check the report before tip. Archive: availability-flagged Over props \u2014 9\u20137 on 16 graded picks (56% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: 8\u20133 when opposing availability-flagged plays (11 decided). A record that strong moves this desk from mixed to oppose.",
+     "role": "Injury",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "Road / travel game with 4 rest day(s); 1 game(s) in the last 7 days. Travel is a small drag in the grade. Book: backing 3+ rest days: 18\u201316 (34 decided) \u2014 noted only.",
+     "role": "Rest & Travel",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Line moved 233.5 \u2192 213.5 since first capture. The market moved away from this side \u2014 a better number than open, against the flow. Archive: graded props whose line moved against the taken side \u2014 11\u201312 on 23 graded picks (48% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: opposing lines that moved away from the taken side: 4\u20135 (9 decided) \u2014 noted only.",
+     "role": "Line Movement",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Book implies 53.1% at -113; the desk's hit-rate estimate is 66.7% \u2014 the desk sees a small edge. Archive: FanDuel Over props \u2014 56\u201357 on 113 graded picks (50% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: backing priced \u2212119 to \u2212105: 31\u201324; opposing priced \u2212119 to \u2212105: 10\u201312 (77 decided) \u2014 noted only.",
+     "role": "Bookmaker",
+     "verdict": "support"
+    },
+    {
+     "reason": "No recent trade on file involves C.J. Stroud \u2014 no trade impact on this leg. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Graded history backs this pattern \u2014 NFL Passing Yards Over is 3\u20130, 100% hits on settled props. Latest: Caleb Williams Over 250.5 Passing Yards finished at 391 on 2026-12-19 (hit). Book: backing league-pattern calls: 88\u201348; opposing league-pattern calls: 13\u201328 (177 decided) \u2014 noted only.",
+     "role": "End of Day",
+     "verdict": "support"
+    },
+    {
+     "reason": "5 of C.J. Stroud's teammates are listed Out for this game (Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026), but football absences are position-specific \u2014 the report alone does not show whether this player's own role grows, so the Usage desk records no edge either way here. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Live: 17\u201313 (Houston Texans leads 17\u201313), 0:33 - 4th. A close game this late locks the starters and the competitive rotation in \u2014 full minutes and real possessions the rest of the way, which helps this over/more side. The Live Bet desk votes for it on the game state alone.",
+     "role": "Live Bet",
+     "verdict": "support"
+    },
+    {
+     "fb": 1,
+     "reason": "No direct read \u2014 Tier 1 (adjacent evidence): Bally Bet stores this same Passing Yards market at 221.5 against the 213.5 graded here on FanDuel \u2014 a 8-point disagreement between stored books. The comparison number prices more production than the graded line, which leans with this Over side at the graded number.",
+     "role": "Market",
+     "verdict": "support"
+    }
+   ],
+   "availability": "Active",
+   "backToBack": false,
+   "book": "FanDuel",
+   "cappedBy": "Injury",
+   "checkedAt": "2026-12-25T04:22:25.531Z",
+   "confidence": "medium",
+   "confidenceScore": 60,
+   "contested": false,
+   "cushion": 52.9,
+   "deliberation": [],
+   "factors": [
+    "Cleared this line in 7 of last 10",
+    "Season average 266.4 vs line 213.5",
+    "Last 10 average 258.8 vs line 213.5",
+    "Last 5 average 253.4 vs line 213.5",
+    "Last 2 average 244.5 vs line 213.5",
+    "Trending up \u2014 last 5 and last 2 both clear this line (+)",
+    "Road / travel game (\u2212)",
+    "4 rest days (+)",
+    "1 games in the last 7 days"
+   ],
+   "fallbackOpposes": 0,
+   "fallbackSupports": 1,
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "gamesLast7": 1,
+   "id": 1145,
+   "isHome": false,
+   "last10Avg": 258.8,
+   "last10Games": 10,
+   "last10Hits": 7,
+   "last2Avg": 244.5,
+   "last5Avg": 253.4,
+   "league": "NFL",
+   "lessonCap": null,
+   "lessonsApplied": [],
+   "line": 213.5,
+   "openLine": 233.5,
+   "opponent": "Philadelphia Eagles",
+   "opposes": 1,
+   "player": "C.J. Stroud",
+   "price": -113,
+   "rawScore": 95,
+   "restDays": 4,
+   "seasonAvg": 266.4,
+   "side": "Over",
+   "source": "research",
+   "stat": "Passing Yards",
+   "supports": 7,
+   "team": "Houston Texans",
+   "topPick": true,
+   "topPickOnFallback": true,
+   "trendingDown": false,
+   "varianceClass": "STANDARD",
+   "actualValue": 114,
+   "outcome": "miss"
+  },
+  {
+   "analysts": [
+    {
+     "reason": "Cleared this side in 6 of last 10; season average 38.2 vs line 52.5. Book: 27\u20139 when backing Unders (36 decided). Conceded to Usage in deliberation: Rotation teammates listed Out for this game: Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026 \u2014 their minutes and touches redistribute to the players who do play, Woody Marks included, against this Under side.",
+     "role": "Stats",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Recent averages vs the line: L10 43.1, L5 31, L2 23.5 \u2014 3 of 3 on this side. Book: 19\u20138 when backing Unders (27 decided). Conceded to Usage in deliberation: Rotation teammates listed Out for this game: Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026 \u2014 their minutes and touches redistribute to the players who do play, Woody Marks included, against this Under side.",
+     "role": "Trends",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Opponent Philadelphia Eagles is in poor form \u2014 4-10 on the season. A struggling opponent makes this under/less side harder to land. Coaching (verified entries, as of 2026-12-17): Philadelphia Eagles under Nick Sirianni \u2014 balanced zone defense Houston Texans under DeMeco Ryans \u2014 pass-heavy offense Archive: NFL Rushing Yards Under props \u2014 1\u20130 on 1 graded pick (100% hits). Too thin a record to move this desk \u2014 noted only. Book: 1\u20138 when opposing NFL props (9 decided) \u2014 its fades in this spot have been wrong, so the book leans the other way.",
+     "role": "Matchup",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "Availability flag on the graded board: No injury designation. Minutes and role can change \u2014 re-check the report before tip. Archive: availability-flagged Under props \u2014 0\u20137 on 7 graded picks (0% hits). A record that strong moves this desk from mixed to oppose. Book: 8\u20133 when opposing availability-flagged plays (11 decided).",
+     "role": "Injury",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "Road / travel game with 4 rest day(s); 1 game(s) in the last 7 days. Travel is a small drag in the grade. Book: backing 3+ rest days: 18\u201316 (34 decided) \u2014 noted only.",
+     "role": "Rest & Travel",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Line moved 31.5 \u2192 52.5 since first capture. The market moved away from this side \u2014 a better number than open, against the flow. Archive: graded props whose line moved against the taken side \u2014 11\u201312 on 23 graded picks (48% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: opposing lines that moved away from the taken side: 4\u20135 (9 decided) \u2014 noted only.",
+     "role": "Line Movement",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Book implies 53.1% at -113; the desk's hit-rate estimate is 58.3% \u2014 the desk sees a small edge. Archive: FanDuel Under props \u2014 29\u201322 on 51 graded picks (57% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: backing priced \u2212119 to \u2212105: 31\u201324; opposing priced \u2212119 to \u2212105: 10\u201312 (77 decided) \u2014 noted only.",
+     "role": "Bookmaker",
+     "verdict": "support"
+    },
+    {
+     "reason": "No recent trade on file involves Woody Marks \u2014 no trade impact on this leg. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "A standing adjustment from the 2026-12-23 End of Day review names this pattern: \u201cBlowout-script cap on NFL Lesses: no Less on a quarterback's volume stats (pass attempts, pass+rush yards) or his receivers when his team is a double-digit underdog - garbage-time volume is the base case, not the tail. (Dec 17: SF led 31-7 and Herbert still threw 45 times; the Chargers scored 14 in the final 1:48.)\u201d Desk record behind it: 183\u2013148, 55% hits on settled props. Book: End of Day is 178\u2013145 overall in the archive (323 decided) \u2014 no slice for this exact situation, so this is noted only. Lesson 12/17 (L7): NFL Less/Unders are opposed as a group until the group posts a winning day (2\u20137 on Dec 17). Dec 19: the group's only plays (Allen Passing Unders at two books) both lost as Allen threw for 296 \u2014 still no winning day.",
+     "role": "End of Day",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "5 of Woody Marks's teammates are listed Out for this game (Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026), but football absences are position-specific \u2014 the report alone does not show whether this player's own role grows, so the Usage desk records no edge either way here. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Live: 17\u201313 (Houston Texans leads 17\u201313), 0:33 - 4th. A close game this late locks the starters and the competitive rotation in \u2014 full minutes and real possessions the rest of the way, which works against this under/less side. The Live Bet desk votes against it on the game state alone.",
+     "role": "Live Bet",
+     "verdict": "oppose"
+    },
+    {
+     "fb": 1,
+     "reason": "No direct read \u2014 Tier 1 (adjacent evidence): DraftKings stores this same Rushing Yards market at 51.5 against the 52.5 graded here on FanDuel \u2014 a 1-point disagreement between stored books. The comparison number prices less production than the graded line, which leans with this Under side at the graded number.",
+     "role": "Market",
+     "verdict": "support"
+    }
+   ],
+   "availability": "No injury designation",
+   "backToBack": false,
+   "book": "FanDuel",
+   "cappedBy": "Injury",
+   "checkedAt": "2026-12-25T01:14:55.906Z",
+   "confidence": "medium",
+   "confidenceScore": 60,
+   "contested": true,
+   "cushion": 14.3,
+   "deliberation": [
+    {
+     "challenged": "Stats",
+     "challenger": "Usage",
+     "evidence": "Rotation teammates listed Out for this game: Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026 \u2014 their minutes and touches redistribute to the players who do play, Woody Marks included, against this Under side.",
+     "fromVerdict": "support",
+     "line": "Usage challenged Stats: Rotation teammates listed Out for this game: Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026 \u2014 their minutes and touches redistribute to the players who do play, Woody Marks included, against this Under side. \u2014 Stats conceded",
+     "outcome": "conceded",
+     "toVerdict": "mixed"
+    },
+    {
+     "challenged": "Trends",
+     "challenger": "Usage",
+     "evidence": "Rotation teammates listed Out for this game: Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026 \u2014 their minutes and touches redistribute to the players who do play, Woody Marks included, against this Under side.",
+     "fromVerdict": "support",
+     "line": "Usage challenged Trends: Rotation teammates listed Out for this game: Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026 \u2014 their minutes and touches redistribute to the players who do play, Woody Marks included, against this Under side. \u2014 Trends conceded",
+     "outcome": "conceded",
+     "toVerdict": "mixed"
+    }
+   ],
+   "factors": [
+    "Stayed under this line in 6 of last 10",
+    "Season average 38.2 vs line 52.5 (under side)",
+    "Last 10 average 43.1 vs line 52.5",
+    "Last 5 average 31 vs line 52.5",
+    "Last 2 average 23.5 vs line 52.5",
+    "Trending up \u2014 last 5 and last 2 both clear this line (+)",
+    "Road / travel game (\u2212)",
+    "4 rest days (+)",
+    "1 games in the last 7 days"
+   ],
+   "fallbackOpposes": 0,
+   "fallbackSupports": 1,
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "gamesLast7": 1,
+   "id": 1146,
+   "isHome": false,
+   "last10Avg": 43.1,
+   "last10Games": 10,
+   "last10Hits": 6,
+   "last2Avg": 23.5,
+   "last5Avg": 31,
+   "league": "NFL",
+   "lessonCap": null,
+   "lessonsApplied": [
+    "L7"
+   ],
+   "line": 52.5,
+   "openLine": 31.5,
+   "opponent": "Philadelphia Eagles",
+   "opposes": 4,
+   "player": "Woody Marks",
+   "price": -113,
+   "rawScore": 95,
+   "restDays": 4,
+   "seasonAvg": 38.2,
+   "side": "Under",
+   "source": "research",
+   "stat": "Rushing Yards",
+   "supports": 2,
+   "team": "Houston Texans",
+   "topPick": false,
+   "topPickOnFallback": false,
+   "trendingDown": false,
+   "varianceClass": "STANDARD",
+   "actualValue": 68,
+   "outcome": "miss"
+  },
+  {
+   "analysts": [
+    {
+     "reason": "Cleared this side in 6 of last 9; season average 78.9 vs line 54.5. Book: backing Receiving Overs: 1\u20130 (1 decided) \u2014 noted only.",
+     "role": "Stats",
+     "verdict": "support"
+    },
+    {
+     "reason": "Last 2 average 49.5 is on the wrong side of 54.5 \u2014 recent form is cooling. Book: backing Overs: 81\u201361; opposing Overs: 17\u201321 (180 decided) \u2014 noted only.",
+     "role": "Trends",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "Opponent Houston Texans is in poor form \u2014 5-9 on the season. A struggling opponent leaves more room for this over/more side. Coaching (verified entries, as of 2026-12-17): Houston Texans under DeMeco Ryans \u2014 zone-heavy defense Philadelphia Eagles under Nick Sirianni \u2014 pass-heavy offense Archive: NFL Receiving Yards Over props \u2014 3\u20132 on 5 graded picks (60% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: 1\u20138 when opposing NFL props (9 decided) \u2014 its fades in this spot have been wrong, so the book leans the other way.",
+     "role": "Matchup",
+     "verdict": "support"
+    },
+    {
+     "reason": "Availability flag on the graded board: Full practice Tuesday \u2014 glute. Minutes and role can change \u2014 re-check the report before tip. Archive: availability-flagged Over props \u2014 9\u20137 on 16 graded picks (56% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: 8\u20133 when opposing availability-flagged plays (11 decided). A record that strong moves this desk from mixed to oppose.",
+     "role": "Injury",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "Home game with 4 rest days; 1 game(s) in the last 7 days. Book: backing 3+ rest days: 18\u201316 (34 decided) \u2014 noted only.",
+     "role": "Rest & Travel",
+     "verdict": "support"
+    },
+    {
+     "reason": "Line moved 57.5 \u2192 54.5 since first capture. The market moved away from this side \u2014 a better number than open, against the flow. Archive: graded props whose line moved against the taken side \u2014 11\u201312 on 23 graded picks (48% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: opposing lines that moved away from the taken side: 4\u20135 (9 decided) \u2014 noted only.",
+     "role": "Line Movement",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Book implies 53.3% at -114; the desk's hit-rate estimate is 63.6% \u2014 the desk sees a small edge. Archive: DraftKings Over props \u2014 12\u20138 on 20 graded picks (60% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: backing priced \u2212119 to \u2212105: 31\u201324; opposing priced \u2212119 to \u2212105: 10\u201312 (77 decided) \u2014 noted only.",
+     "role": "Bookmaker",
+     "verdict": "support"
+    },
+    {
+     "reason": "No recent trade on file involves DeVonta Smith \u2014 no trade impact on this leg. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Settled history on NFL Receiving Yards Over is level \u2014 3\u20132, 60% hits \u2014 so the End of Day desk records no edge either way on this pattern yet. Book: backing league-pattern calls: 88\u201348; opposing league-pattern calls: 13\u201328 (177 decided) \u2014 noted only.",
+     "role": "End of Day",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "4 of DeVonta Smith's teammates are listed Out for this game (Jonathan Jones, Riq Woolen, Will Shipley, \u2026), but football absences are position-specific \u2014 the report alone does not show whether this player's own role grows, so the Usage desk records no edge either way here. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Live: 17\u201313 (Philadelphia Eagles trails 17\u201313), 0:33 - 4th. A close game this late locks the starters and the competitive rotation in \u2014 full minutes and real possessions the rest of the way, which helps this over/more side. The Live Bet desk votes for it on the game state alone.",
+     "role": "Live Bet",
+     "verdict": "support"
+    },
+    {
+     "fb": 1,
+     "reason": "No direct read \u2014 Tier 1 (adjacent evidence): FanDuel stores this same Receiving Yards market at 55.5 against the 54.5 graded here on DraftKings \u2014 a 1-point disagreement between stored books. The comparison number prices more production than the graded line, which leans with this Over side at the graded number.",
+     "role": "Market",
+     "verdict": "support"
+    }
+   ],
+   "availability": "Full practice Tuesday \u2014 glute",
+   "backToBack": false,
+   "book": "DraftKings",
+   "cappedBy": "Injury",
+   "checkedAt": "2026-12-25T04:22:25.562Z",
+   "confidence": "medium",
+   "confidenceScore": 60,
+   "contested": true,
+   "cushion": 24.4,
+   "deliberation": [],
+   "factors": [
+    "Cleared this line in 6 of last 9",
+    "Season average 78.9 vs line 54.5",
+    "Last 10 average 78.9 vs line 54.5",
+    "Last 5 average 80 vs line 54.5",
+    "Last 2 average 49.5 vs line 54.5",
+    "Trending against this side \u2014 last 2 average 49.5 is on the wrong side of the 54.5 line (\u2212)",
+    "Home game (+)",
+    "4 rest days (+)",
+    "1 games in the last 7 days"
+   ],
+   "fallbackOpposes": 0,
+   "fallbackSupports": 1,
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "gamesLast7": 1,
+   "id": 1413,
+   "isHome": true,
+   "last10Avg": 78.9,
+   "last10Games": 9,
+   "last10Hits": 6,
+   "last2Avg": 49.5,
+   "last5Avg": 80,
+   "league": "NFL",
+   "lessonCap": null,
+   "lessonsApplied": [],
+   "line": 54.5,
+   "openLine": 57.5,
+   "opponent": "Houston Texans",
+   "opposes": 2,
+   "player": "DeVonta Smith",
+   "price": -114,
+   "rawScore": 95,
+   "restDays": 4,
+   "seasonAvg": 78.9,
+   "side": "Over",
+   "source": "research",
+   "stat": "Receiving Yards",
+   "supports": 6,
+   "team": "Philadelphia Eagles",
+   "topPick": false,
+   "topPickOnFallback": false,
+   "trendingDown": true,
+   "varianceClass": "HIGH",
+   "actualValue": 44,
+   "outcome": "miss"
+  },
+  {
+   "analysts": [
+    {
+     "reason": "Cleared this side in 7 of last 9; season average 39.4 vs line 27.5. Book: backing Receiving Overs: 1\u20130 (1 decided) \u2014 noted only.",
+     "role": "Stats",
+     "verdict": "support"
+    },
+    {
+     "reason": "Last 2 average 23.5 is on the wrong side of 27.5 \u2014 recent form is cooling. Book: backing Overs: 81\u201361; opposing Overs: 17\u201321 (180 decided) \u2014 noted only.",
+     "role": "Trends",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "Opponent Houston Texans is in poor form \u2014 5-9 on the season. A struggling opponent leaves more room for this over/more side. Coaching (verified entries, as of 2026-12-17): Houston Texans under DeMeco Ryans \u2014 zone-heavy defense Philadelphia Eagles under Nick Sirianni \u2014 pass-heavy offense Archive: NFL Receiving Yards Over props \u2014 3\u20132 on 5 graded picks (60% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: 1\u20138 when opposing NFL props (9 decided) \u2014 its fades in this spot have been wrong, so the book leans the other way.",
+     "role": "Matchup",
+     "verdict": "support"
+    },
+    {
+     "reason": "Availability flag on the graded board: No game status \u2014 Shoulder (Full Wed, returning after 3 missed games). Minutes and role can change \u2014 re-check the report before tip. Archive: availability-flagged Over props \u2014 9\u20137 on 16 graded picks (56% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: 8\u20133 when opposing availability-flagged plays (11 decided). A record that strong moves this desk from mixed to oppose.",
+     "role": "Injury",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "Home game with 4 rest days; 1 game(s) in the last 7 days. Book: backing 3+ rest days: 18\u201316 (34 decided) \u2014 noted only.",
+     "role": "Rest & Travel",
+     "verdict": "support"
+    },
+    {
+     "reason": "Line moved 25.5 \u2192 27.5 since first capture. The market moved with this side \u2014 agreement, but the bar is harder and the value thinner now. Archive: graded props whose line moved with the taken side \u2014 10\u20139 on 19 graded picks (53% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: opposing lines that moved toward the taken side: 2\u20134 (6 decided) \u2014 noted only.",
+     "role": "Line Movement",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Book implies 53.1% at -113; the desk's hit-rate estimate is 72.7% \u2014 the desk sees a small edge. Archive: FanDuel Over props \u2014 56\u201357 on 113 graded picks (50% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: backing priced \u2212119 to \u2212105: 31\u201324; opposing priced \u2212119 to \u2212105: 10\u201312 (77 decided) \u2014 noted only.",
+     "role": "Bookmaker",
+     "verdict": "support"
+    },
+    {
+     "reason": "No recent trade on file involves Dallas Goedert \u2014 no trade impact on this leg. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Settled history on NFL Receiving Yards Over is level \u2014 3\u20132, 60% hits \u2014 so the End of Day desk records no edge either way on this pattern yet. Book: backing league-pattern calls: 88\u201348; opposing league-pattern calls: 13\u201328 (177 decided) \u2014 noted only.",
+     "role": "End of Day",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "4 of Dallas Goedert's teammates are listed Out for this game (Jonathan Jones, Riq Woolen, Will Shipley, \u2026), but football absences are position-specific \u2014 the report alone does not show whether this player's own role grows, so the Usage desk records no edge either way here. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Live: 17\u201313 (Philadelphia Eagles trails 17\u201313), 0:33 - 4th. A close game this late locks the starters and the competitive rotation in \u2014 full minutes and real possessions the rest of the way, which helps this over/more side. The Live Bet desk votes for it on the game state alone.",
+     "role": "Live Bet",
+     "verdict": "support"
+    },
+    {
+     "fb": 2,
+     "reason": "No direct read \u2014 Tier 2 (archive base rate): NFL Receiving Yards Over on this desk: 3\u20132 across 5 decided. That market has landed its side 60% of the time in the stored record, so the desk leans with the base rate.",
+     "role": "Market",
+     "verdict": "support"
+    }
+   ],
+   "availability": "No game status \u2014 Shoulder (Full Wed, returning after 3 missed games)",
+   "backToBack": false,
+   "book": "FanDuel",
+   "cappedBy": "Injury",
+   "checkedAt": "2026-12-25T04:22:25.595Z",
+   "confidence": "medium",
+   "confidenceScore": 60,
+   "contested": true,
+   "cushion": 11.9,
+   "deliberation": [],
+   "factors": [
+    "Cleared this line in 7 of last 9",
+    "Season average 39.4 vs line 27.5",
+    "Last 10 average 39.4 vs line 27.5",
+    "Last 5 average 35 vs line 27.5",
+    "Last 2 average 23.5 vs line 27.5",
+    "Trending against this side \u2014 last 2 average 23.5 is on the wrong side of the 27.5 line (\u2212)",
+    "Home game (+)",
+    "4 rest days (+)",
+    "1 games in the last 7 days"
+   ],
+   "fallbackOpposes": 0,
+   "fallbackSupports": 1,
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "gamesLast7": 1,
+   "id": 1470,
+   "isHome": true,
+   "last10Avg": 39.4,
+   "last10Games": 9,
+   "last10Hits": 7,
+   "last2Avg": 23.5,
+   "last5Avg": 35,
+   "league": "NFL",
+   "lessonCap": null,
+   "lessonsApplied": [],
+   "line": 27.5,
+   "openLine": 25.5,
+   "opponent": "Houston Texans",
+   "opposes": 2,
+   "player": "Dallas Goedert",
+   "price": -113,
+   "rawScore": 95,
+   "restDays": 4,
+   "seasonAvg": 39.4,
+   "side": "Over",
+   "source": "research",
+   "stat": "Receiving Yards",
+   "supports": 6,
+   "team": "Philadelphia Eagles",
+   "topPick": false,
+   "topPickOnFallback": false,
+   "trendingDown": true,
+   "varianceClass": "HIGH",
+   "actualValue": 39,
+   "outcome": "hit"
+  },
+  {
+   "analysts": [
+    {
+     "reason": "Cleared this side in 6 of last 9; season average 78.9 vs line 55.5. Book: backing Receiving Overs: 1\u20130 (1 decided) \u2014 noted only.",
+     "role": "Stats",
+     "verdict": "support"
+    },
+    {
+     "reason": "Last 2 average 49.5 is on the wrong side of 55.5 \u2014 recent form is cooling. Book: backing Overs: 81\u201361; opposing Overs: 17\u201321 (180 decided) \u2014 noted only.",
+     "role": "Trends",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "Opponent Houston Texans is in poor form \u2014 5-9 on the season. A struggling opponent leaves more room for this over/more side. Coaching (verified entries, as of 2026-12-17): Houston Texans under DeMeco Ryans \u2014 zone-heavy defense Philadelphia Eagles under Nick Sirianni \u2014 pass-heavy offense Archive: NFL Receiving Yards Over props \u2014 3\u20132 on 5 graded picks (60% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: 1\u20138 when opposing NFL props (9 decided) \u2014 its fades in this spot have been wrong, so the book leans the other way.",
+     "role": "Matchup",
+     "verdict": "support"
+    },
+    {
+     "reason": "Availability flag on the graded board: No game status \u2014 Glute (Full Wed). Minutes and role can change \u2014 re-check the report before tip. Archive: availability-flagged Over props \u2014 9\u20137 on 16 graded picks (56% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: 8\u20133 when opposing availability-flagged plays (11 decided). A record that strong moves this desk from mixed to oppose.",
+     "role": "Injury",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "Home game with 5 rest days; 1 game(s) in the last 7 days. Book: backing 3+ rest days: 18\u201316 (34 decided) \u2014 noted only.",
+     "role": "Rest & Travel",
+     "verdict": "support"
+    },
+    {
+     "reason": "Line moved 58.5 \u2192 55.5 since first capture. The market moved away from this side \u2014 a better number than open, against the flow. Archive: graded props whose line moved against the taken side \u2014 11\u201312 on 23 graded picks (48% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: opposing lines that moved away from the taken side: 4\u20135 (9 decided) \u2014 noted only.",
+     "role": "Line Movement",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Book implies 53.1% at -113; the desk's hit-rate estimate is 63.6% \u2014 the desk sees a small edge. Archive: FanDuel Over props \u2014 56\u201357 on 113 graded picks (50% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: backing priced \u2212119 to \u2212105: 31\u201324; opposing priced \u2212119 to \u2212105: 10\u201312 (77 decided) \u2014 noted only.",
+     "role": "Bookmaker",
+     "verdict": "support"
+    },
+    {
+     "reason": "No recent trade on file involves DeVonta Smith \u2014 no trade impact on this leg. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Settled history on NFL Receiving Yards Over is level \u2014 3\u20132, 60% hits \u2014 so the End of Day desk records no edge either way on this pattern yet. Book: backing league-pattern calls: 88\u201348; opposing league-pattern calls: 13\u201328 (177 decided) \u2014 noted only.",
+     "role": "End of Day",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "4 of DeVonta Smith's teammates are listed Out for this game (Jonathan Jones, Riq Woolen, Will Shipley, \u2026), but football absences are position-specific \u2014 the report alone does not show whether this player's own role grows, so the Usage desk records no edge either way here. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Live: 17\u201313 (Philadelphia Eagles trails 17\u201313), 0:33 - 4th. A close game this late locks the starters and the competitive rotation in \u2014 full minutes and real possessions the rest of the way, which helps this over/more side. The Live Bet desk votes for it on the game state alone.",
+     "role": "Live Bet",
+     "verdict": "support"
+    },
+    {
+     "fb": 1,
+     "reason": "No direct read \u2014 Tier 1 (adjacent evidence): DraftKings stores this same Receiving Yards market at 54.5 against the 55.5 graded here on FanDuel \u2014 a 1-point disagreement between stored books. The comparison number prices less production than the graded line, which leans against this Over side at the graded number.",
+     "role": "Market",
+     "verdict": "oppose"
+    }
+   ],
+   "availability": "No game status \u2014 Glute (Full Wed)",
+   "backToBack": false,
+   "book": "FanDuel",
+   "cappedBy": "Injury",
+   "checkedAt": "2026-12-25T04:22:25.832Z",
+   "confidence": "medium",
+   "confidenceScore": 60,
+   "contested": true,
+   "cushion": 23.4,
+   "deliberation": [],
+   "factors": [
+    "Cleared this line in 6 of last 9",
+    "Season average 78.9 vs line 55.5",
+    "Last 10 average 78.9 vs line 55.5",
+    "Last 5 average 80 vs line 55.5",
+    "Last 2 average 49.5 vs line 55.5",
+    "Trending against this side \u2014 last 2 average 49.5 is on the wrong side of the 55.5 line (\u2212)",
+    "Home game (+)",
+    "5 rest days (+)",
+    "1 games in the last 7 days"
+   ],
+   "fallbackOpposes": 1,
+   "fallbackSupports": 0,
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "gamesLast7": 1,
+   "id": 1147,
+   "isHome": true,
+   "last10Avg": 78.9,
+   "last10Games": 9,
+   "last10Hits": 6,
+   "last2Avg": 49.5,
+   "last5Avg": 80,
+   "league": "NFL",
+   "lessonCap": null,
+   "lessonsApplied": [],
+   "line": 55.5,
+   "openLine": 58.5,
+   "opponent": "Houston Texans",
+   "opposes": 3,
+   "player": "DeVonta Smith",
+   "price": -113,
+   "rawScore": 93,
+   "restDays": 5,
+   "seasonAvg": 78.9,
+   "side": "Over",
+   "source": "research",
+   "stat": "Receiving Yards",
+   "supports": 5,
+   "team": "Philadelphia Eagles",
+   "topPick": false,
+   "topPickOnFallback": false,
+   "trendingDown": true,
+   "varianceClass": "HIGH",
+   "actualValue": 44,
+   "outcome": "miss"
+  },
+  {
+   "analysts": [
+    {
+     "reason": "Cleared this side in 4 of last 10; season average 38.2 vs line 51.5. Book: backing Rushing Overs: 2\u20131 (3 decided) \u2014 noted only.",
+     "role": "Stats",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "Last 2 average 23.5 is on the wrong side of 51.5 \u2014 recent form is cooling. Book: backing Overs: 81\u201361; opposing Overs: 17\u201321 (180 decided) \u2014 noted only.",
+     "role": "Trends",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "Opponent Philadelphia Eagles is in poor form \u2014 4-10 on the season. A struggling opponent leaves more room for this over/more side. Coaching (verified entries, as of 2026-12-17): Philadelphia Eagles under Nick Sirianni \u2014 balanced zone defense Houston Texans under DeMeco Ryans \u2014 pass-heavy offense Archive: NFL Rushing Yards Over props \u2014 2\u20131 on 3 graded picks (67% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: 1\u20138 when opposing NFL props (9 decided) \u2014 its fades in this spot have been wrong, so the book leans the other way.",
+     "role": "Matchup",
+     "verdict": "support"
+    },
+    {
+     "reason": "Woody Marks is not on the ESPN injury report for this game, and Philadelphia Eagles is short-handed \u2014 4 players listed Out (Jonathan Jones, Riq Woolen, Will Shipley, \u2026). No injury concern on this leg. Book: Injury is 101\u201385 overall in the archive (186 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Injury",
+     "verdict": "support"
+    },
+    {
+     "reason": "Road / travel game with 3 rest day(s); 1 game(s) in the last 7 days. Travel is a small drag in the grade. Book: backing 3+ rest days: 18\u201316 (34 decided) \u2014 noted only.",
+     "role": "Rest & Travel",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Line moved 36.5 \u2192 51.5 since first capture. The market moved with this side \u2014 agreement, but the bar is harder and the value thinner now. Archive: graded props whose line moved with the taken side \u2014 10\u20139 on 19 graded picks (53% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: opposing lines that moved toward the taken side: 2\u20134 (6 decided) \u2014 noted only.",
+     "role": "Line Movement",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Book implies 53.3% at -114; the desk's hit-rate estimate is 41.7% \u2014 the book's price is richer than the desk's estimate. Archive: DraftKings Over props \u2014 12\u20138 on 20 graded picks (60% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: backing priced \u2212119 to \u2212105: 31\u201324; opposing priced \u2212119 to \u2212105: 10\u201312 (77 decided) \u2014 noted only.",
+     "role": "Bookmaker",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "No recent trade on file involves Woody Marks \u2014 no trade impact on this leg. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Graded history backs this pattern \u2014 NFL Rushing Yards Over is 2\u20131, 67% hits on settled props. Latest: James Cook Over 90.5 Rushing Yards finished at 115 on 2026-12-19 (hit). Book: backing league-pattern calls: 88\u201348; opposing league-pattern calls: 13\u201328 (177 decided) \u2014 noted only.",
+     "role": "End of Day",
+     "verdict": "support"
+    },
+    {
+     "reason": "5 of Woody Marks's teammates are listed Out for this game (Tank Dell, Wyatt Teller, Jaden Crumedy, \u2026), but football absences are position-specific \u2014 the report alone does not show whether this player's own role grows, so the Usage desk records no edge either way here. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Live: 17\u201313 (Houston Texans leads 17\u201313), 0:33 - 4th. A close game this late locks the starters and the competitive rotation in \u2014 full minutes and real possessions the rest of the way, which helps this over/more side. The Live Bet desk votes for it on the game state alone.",
+     "role": "Live Bet",
+     "verdict": "support"
+    },
+    {
+     "fb": 1,
+     "reason": "No direct read \u2014 Tier 1 (adjacent evidence): FanDuel stores this same Rushing Yards market at 52.5 against the 51.5 graded here on DraftKings \u2014 a 1-point disagreement between stored books. The comparison number prices more production than the graded line, which leans with this Over side at the graded number.",
+     "role": "Market",
+     "verdict": "support"
+    }
+   ],
+   "availability": null,
+   "backToBack": false,
+   "book": "DraftKings",
+   "cappedBy": null,
+   "checkedAt": "2026-12-25T04:22:26.782Z",
+   "confidence": "low",
+   "confidenceScore": 5,
+   "contested": true,
+   "cushion": -13.3,
+   "deliberation": [],
+   "factors": [
+    "Cleared this line in 4 of last 10",
+    "Season average 38.2 vs line 51.5",
+    "Last 10 average 43.1 vs line 51.5",
+    "Last 5 average 31 vs line 51.5",
+    "Last 2 average 23.5 vs line 51.5",
+    "Trending against this side \u2014 last 2 average 23.5 is on the wrong side of the 51.5 line (\u2212)",
+    "Road / travel game (\u2212)",
+    "3 rest days (+)",
+    "1 games in the last 7 days"
+   ],
+   "fallbackOpposes": 0,
+   "fallbackSupports": 1,
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "gamesLast7": 1,
+   "id": 1434,
+   "isHome": false,
+   "last10Avg": 43.1,
+   "last10Games": 10,
+   "last10Hits": 4,
+   "last2Avg": 23.5,
+   "last5Avg": 31,
+   "league": "NFL",
+   "lessonCap": null,
+   "lessonsApplied": [],
+   "line": 51.5,
+   "openLine": 36.5,
+   "opponent": "Philadelphia Eagles",
+   "opposes": 3,
+   "player": "Woody Marks",
+   "price": -114,
+   "rawScore": 5,
+   "restDays": 3,
+   "seasonAvg": 38.2,
+   "side": "Over",
+   "source": "research",
+   "stat": "Rushing Yards",
+   "supports": 5,
+   "team": "Houston Texans",
+   "topPick": false,
+   "topPickOnFallback": false,
+   "trendingDown": true,
+   "varianceClass": "HIGH",
+   "actualValue": 68,
+   "outcome": "hit"
+  }
+ ],
+ "teamPicks": [
+  {
+   "analysts": [
+    {
+     "reason": "Expected margin from records and form is Philadelphia Eagles +0.3 against the +6.5 home spread \u2014 Philadelphia Eagles projects to cover by 6.8. Archive: Philadelphia Eagles spread picks \u2014 1\u20130 on 1 graded pick (100% hits). Too thin a record to move this desk \u2014 noted only. Book: Stats is 132\u201392 overall in the archive (224 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Stats",
+     "verdict": "support"
+    },
+    {
+     "reason": "No last-five form or ATS summary was returned for this game, so Trends has nothing to vote from.",
+     "role": "Trends",
+     "verdict": "nodata"
+    },
+    {
+     "reason": "No head-to-head season-series summary was returned for this game \u2014 no matchup edge either way from the data on file. Coaching (verified entries, as of 2026-12-17): Houston Texans under DeMeco Ryans \u2014 zone-heavy defense Philadelphia Eagles under Nick Sirianni \u2014 pass-heavy offense Book: Matchup is 165\u2013128 overall in the archive (293 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Matchup",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "5 Out for Houston Texans, 4 Out for Philadelphia Eagles \u2014 the absences are close to even, so no injury edge either way. Book: Injury is 101\u201385 overall in the archive (186 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Injury",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Rest and travel splits are not stored per team on this desk, so this desk does not vote team picks on rest \u2014 it will not invent a rest edge.",
+     "role": "Rest & Travel",
+     "verdict": "nodata"
+    },
+    {
+     "reason": "The spread moved +7 \u2192 +6.5 (home team's number) since the Market Wire's first capture of the day. Movement alone does not vote a team call here \u2014 the Market desk reads it against the splits. Archive: team spread picks in games whose spread moved after the open \u2014 53\u201345 on 98 graded picks (54% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Line Movement is 111\u2013106 overall in the archive (217 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Line Movement",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "The line implies 52.4% (\u2212110); the desk's estimate is 62.0% \u2014 the desk sees a small edge. Book: Bookmaker is 154\u2013140 overall in the archive (294 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Bookmaker",
+     "verdict": "support"
+    },
+    {
+     "reason": "No recent trade on file involves Houston Texans or Philadelphia Eagles \u2014 no trade impact on this team pick. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Settled history on NFL spread picks is level \u2014 9\u20137 \u2014 no End of Day edge either way yet. Book: End of Day is 178\u2013145 overall in the archive (323 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "End of Day",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "The other side is missing 5 players listed Out \u2014 their minutes and touches redistribute to a thinner rotation, which supports this team pick. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "support"
+    },
+    {
+     "reason": "Live: Houston Texans 17 @ Philadelphia Eagles 13, 0:33 - 4th. Against the +6.5 line, Philadelphia Eagles is covering by 2.5 \u2014 inside one score, so no live vote either way yet.",
+     "role": "Live Bet",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Market signal for this game is NEUTRAL \u2014 the line went 7 \u2192 6.5 with no signal-grade move against the splits, so the Market desk records no call. Splits on file: 65% of spread bets on Houston Texans, 35% on Philadelphia Eagles (EducatedBets (DraftKings, Dec 24 6:16pm ET)). Archive: settled spread picks in games carrying a NEUTRAL market signal \u2014 86\u201367 on 153 graded picks (56% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Market is 187\u2013144 overall in the archive (331 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Market",
+     "verdict": "mixed"
+    }
+   ],
+   "book": "DraftKings via ESPN",
+   "cappedBy": null,
+   "confidence": "high",
+   "confidenceScore": 79,
+   "contested": false,
+   "cushion": null,
+   "espnId": "401873140",
+   "factors": [
+    "Records: Houston Texans 5-9 \u00b7 Philadelphia Eagles 4-10",
+    "Injury report: 5 Out for Houston Texans, 4 Out for Philadelphia Eagles \u2014 estimated strength adjusted for the absences",
+    "Coaching: Houston Texans \u2014 DeMeco Ryans (pass-heavy, zone coverage); Philadelphia Eagles \u2014 Nick Sirianni (pass-heavy, zone coverage). Pace: Houston Texans \u2014 medium-paced; Philadelphia Eagles \u2014 medium-paced. (Coaching store, as of 2026-12-17.)",
+    "Expected margin from the desk's estimates: Philadelphia Eagles by +0.3 vs the +6.5 home spread \u2014 a 6.8-point gap",
+    "Spread price is not posted on the ESPN feed for this game \u2014 the standard \u2212110 is used and labelled, never hidden."
+   ],
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI",
+   "id": 529,
+   "league": "NFL",
+   "line": 6.5,
+   "matchup": "Houston Texans @ Philadelphia Eagles",
+   "opposes": 0,
+   "pickLabel": "Philadelphia Eagles +6.5",
+   "pickType": "spread",
+   "price": -110,
+   "priceText": "\u2212110",
+   "rawScore": 79,
+   "side": "Philadelphia Eagles",
+   "source": "espn",
+   "status": "in",
+   "supports": 3,
+   "topPick": false,
+   "varianceClass": "STANDARD"
+  },
+  {
+   "analysts": [
+    {
+     "reason": "Desk estimate gives Houston Texans a 50% win chance from records (5-9 / 4-10) and last-five form. Book: Stats is 132\u201392 overall in the archive (224 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Stats",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "No last-five form or ATS summary was returned for this game, so Trends has nothing to vote from.",
+     "role": "Trends",
+     "verdict": "nodata"
+    },
+    {
+     "reason": "No head-to-head season-series summary was returned for this game \u2014 no matchup edge either way from the data on file. Coaching (verified entries, as of 2026-12-17): Houston Texans under DeMeco Ryans \u2014 zone-heavy defense Philadelphia Eagles under Nick Sirianni \u2014 pass-heavy offense Book: Matchup is 165\u2013128 overall in the archive (293 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Matchup",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "5 Out for Houston Texans, 4 Out for Philadelphia Eagles \u2014 the absences are close to even, so no injury edge either way. Book: Injury is 101\u201385 overall in the archive (186 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Injury",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Rest and travel splits are not stored per team on this desk, so this desk does not vote team picks on rest \u2014 it will not invent a rest edge.",
+     "role": "Rest & Travel",
+     "verdict": "nodata"
+    },
+    {
+     "reason": "The spread moved +7 \u2192 +6.5 (home team's number) since the Market Wire's first capture of the day. Movement alone does not vote a team call here \u2014 the Market desk reads it against the splits. Archive: team winner picks in games whose spread moved after the open \u2014 63\u201322 on 85 graded picks (74% hits). A record that strong moves this desk from mixed to support. Book: Line Movement is 111\u2013106 overall in the archive (217 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Line Movement",
+     "verdict": "support"
+    },
+    {
+     "reason": "The line implies 75.0% (-300); the desk's estimate is 50.1% \u2014 the price is richer than the desk's estimate. Book: Bookmaker is 154\u2013140 overall in the archive (294 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Bookmaker",
+     "verdict": "oppose"
+    },
+    {
+     "reason": "No recent trade on file involves Houston Texans or Philadelphia Eagles \u2014 no trade impact on this team pick. Book: Trade Impact is 10\u201311 overall in the archive (21 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Trade Impact",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "Settled history on NFL winner picks is level \u2014 8\u20137 \u2014 no End of Day edge either way yet. Book: End of Day is 178\u2013145 overall in the archive (323 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "End of Day",
+     "verdict": "mixed"
+    },
+    {
+     "reason": "The other side is missing 4 players listed Out \u2014 their minutes and touches redistribute to a thinner rotation, which supports this team pick. Archive: props the Usage desk opposed \u2014 34\u201325 on 59 graded picks (58% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Usage is 80\u201390 overall in the archive (170 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Usage",
+     "verdict": "support"
+    },
+    {
+     "reason": "Live: Houston Texans 17 @ Philadelphia Eagles 13, 0:33 - 4th. Houston Texans leads \u2014 this winner pick is in front.",
+     "role": "Live Bet",
+     "verdict": "support"
+    },
+    {
+     "reason": "Market signal for this game is NEUTRAL \u2014 the line went 7 \u2192 6.5 with no signal-grade move against the splits, so the Market desk records no call. Splits on file: 65% of spread bets on Houston Texans, 35% on Philadelphia Eagles (EducatedBets (DraftKings, Dec 24 6:16pm ET)). Archive: settled winner picks in games carrying a NEUTRAL market signal \u2014 84\u201347 with 1 push on 132 graded picks (64% hits). Not one-sided enough (the bar is about 70% on 3+ graded picks) to move this desk \u2014 noted only. Book: Market is 187\u2013144 overall in the archive (331 decided) \u2014 no slice for this exact situation, so this is noted only.",
+     "role": "Market",
+     "verdict": "mixed"
+    }
+   ],
+   "book": "DraftKings via ESPN",
+   "cappedBy": null,
+   "confidence": "low",
+   "confidenceScore": 28,
+   "contested": false,
+   "cushion": null,
+   "espnId": "401873140",
+   "factors": [
+    "Records: Houston Texans 5-9 \u00b7 Philadelphia Eagles 4-10",
+    "Injury report: 5 Out for Houston Texans, 4 Out for Philadelphia Eagles \u2014 estimated strength adjusted for the absences",
+    "Coaching: Houston Texans \u2014 DeMeco Ryans (pass-heavy, zone coverage); Philadelphia Eagles \u2014 Nick Sirianni (pass-heavy, zone coverage). Pace: Houston Texans \u2014 medium-paced; Philadelphia Eagles \u2014 medium-paced. (Coaching store, as of 2026-12-17.)",
+    "Desk estimate: Philadelphia Eagles 50% at home (record + last-five form + home court, injury-adjusted)",
+    "The line: Houston Texans -300 implies 75.0% \u2014 the desk estimates 50.1%"
+   ],
+   "gameDate": "2026-12-24",
+   "gameLabel": "HOU @ PHI",
+   "id": 528,
+   "league": "NFL",
+   "line": null,
+   "matchup": "Houston Texans @ Philadelphia Eagles",
+   "opposes": 1,
+   "pickLabel": "Houston Texans to win",
+   "pickType": "winner",
+   "price": -300,
+   "priceText": "-300",
+   "rawScore": 28,
+   "side": "Houston Texans",
+   "source": "espn",
+   "status": "in",
+   "supports": 3,
+   "topPick": false,
+   "varianceClass": "STANDARD"
+  }
+ ],
+ "market": [
+  {
+   "game": "Houston Texans at Philadelphia Eagles",
+   "openSpread": 7,
+   "curSpread": 6.5,
+   "openTotal": 36.5,
+   "curTotal": 35.5,
+   "signal": "NEUTRAL",
+   "splits": {
+    "betsAway": 65,
+    "betsHome": 35,
+    "moneyAway": 75,
+    "moneyHome": 25,
+    "source": "EducatedBets (DraftKings, Dec 24 6:16pm ET)"
+   }
+  }
+ ],
+ "upsets": {
+  "HOU @ PHI \u00b7 Thu 8:15pm ET": {
+   "game": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+   "level": "ALARM",
+   "signals": [
+    {
+     "kind": "linemove",
+     "txt": "The number itself is moving toward the underdog: HOU -7 \u2192 HOU -6.5 \u2014 0.5 points toward Philadelphia Eagles. No REVERSE or SHARP MONEY flag is stored (the splits are not read for this game), so the move alone is the evidence."
+    },
+    {
+     "kind": "size",
+     "hyp": true,
+     "txt": "Size: the moneyline prices Houston Texans at 75% (-300) \u2014 a heavy favorite \u2014 while the signal(s) above push the other way. The Dec 17 signal hunt's warning shape: plays on big favorites went 0\u20137 that night (one night's evidence, hypothesis-grade)."
+    }
+   ],
+   "notes": [],
+   "favTeam": "Houston Texans",
+   "dogTeam": "Philadelphia Eagles",
+   "favLine": "HOU -6.5",
+   "laid": 6.5,
+   "plays": [
+    {
+     "team": true,
+     "txt": "Houston Texans to win \u2014 team call, grade 79"
+    },
+    {
+     "team": true,
+     "txt": "Houston Texans spread -6.5 \u2014 team call, grade 51"
+    },
+    {
+     "team": false,
+     "txt": "C.J. Stroud Passing Yards Over 215.5 (Fanatics, grade 95)"
+    },
+    {
+     "team": false,
+     "txt": "Nico Collins Receiving Yards Over 50.5 (DraftKings, grade 95)"
+    },
+    {
+     "team": false,
+     "txt": "C.J. Stroud Passing Yards Over 221.5 (Bally Bet, grade 95)"
+    },
+    {
+     "team": false,
+     "txt": "Dalton Schultz Receiving Yards Over 23.5 (FanDuel, grade 95)"
+    },
+    {
+     "team": false,
+     "txt": "C.J. Stroud Passing Yards Over 216.5 (Novig, grade 95)"
+    },
+    {
+     "team": false,
+     "txt": "Nico Collins Receiving Yards Over 48.5 (betPARX, grade 95)"
+    },
+    {
+     "team": false,
+     "txt": "Dalton Schultz Receiving Yards Over 22.5 (BetMGM, grade 95)"
+    },
+    {
+     "team": false,
+     "txt": "C.J. Stroud Passing Touchdowns Over 1.5 (FanDuel, grade 76)"
+    },
+    {
+     "team": false,
+     "txt": "C.J. Stroud Passing Touchdowns Over 1.5 (Bally Bet, grade 76)"
+    },
+    {
+     "team": false,
+     "txt": "Nico Collins Receiving Yards Over 49.5 (FanDuel, grade 60)"
+    },
+    {
+     "team": false,
+     "txt": "C.J. Stroud Passing Yards Over 213.5 (FanDuel, grade 60)"
+    },
+    {
+     "team": false,
+     "txt": "Woody Marks Rushing Yards Under 52.5 (FanDuel, grade 60)"
+    },
+    {
+     "team": false,
+     "txt": "Woody Marks Rushing Yards Over 51.5 (DraftKings, grade 5)"
+    }
+   ]
+  }
+ },
+ "note": "Partial-day archive: only the one finished game (HOU @ PHI) from the Dec 24 board is settled here; the other 116 Dec 24 board props belong to Fri Dec 25 / Sat Dec 26 games and remain pending on those days' boards \u2014 they are NOT archived as Dec 24 results.",
+ "review": {
+  "date": "2026-12-24",
+  "dayLabel": "Thu Dec 24, 2026",
+  "propsRecord": "4\u201312",
+  "teamRecord": "2\u20131",
+  "summary": "Only HOU @ PHI finished on the Dec 24 board (HOU 17, PHI 13). Props 4-12 NFL; other 116 board props are Fri/Sat games, pending and excluded. Team calls 2-1. Top picks (7+ supports) 8, went 2-6. Market NEUTRAL, 0 REVERSE opportunities settled. Upset ALARM on HOU@PHI RIGHT (PHI covered +6.5).",
+  "results": [
+   {
+    "player": "C.J. Stroud",
+    "stat": "Passing Yards",
+    "side": "Over",
+    "line": 215.5,
+    "book": "Fanatics",
+    "actual": 114,
+    "outcome": "miss"
+   },
+   {
+    "player": "Nico Collins",
+    "stat": "Receiving Yards",
+    "side": "Over",
+    "line": 50.5,
+    "book": "DraftKings",
+    "actual": 8,
+    "outcome": "miss"
+   },
+   {
+    "player": "C.J. Stroud",
+    "stat": "Passing Yards",
+    "side": "Over",
+    "line": 221.5,
+    "book": "Bally Bet",
+    "actual": 114,
+    "outcome": "miss"
+   },
+   {
+    "player": "Dalton Schultz",
+    "stat": "Receiving Yards",
+    "side": "Over",
+    "line": 23.5,
+    "book": "FanDuel",
+    "actual": 0,
+    "outcome": "miss"
+   },
+   {
+    "player": "C.J. Stroud",
+    "stat": "Passing Yards",
+    "side": "Over",
+    "line": 216.5,
+    "book": "Novig",
+    "actual": 114,
+    "outcome": "miss"
+   },
+   {
+    "player": "Nico Collins",
+    "stat": "Receiving Yards",
+    "side": "Over",
+    "line": 48.5,
+    "book": "betPARX",
+    "actual": 8,
+    "outcome": "miss"
+   },
+   {
+    "player": "Dalton Schultz",
+    "stat": "Receiving Yards",
+    "side": "Over",
+    "line": 22.5,
+    "book": "BetMGM",
+    "actual": 0,
+    "outcome": "miss"
+   },
+   {
+    "player": "C.J. Stroud",
+    "stat": "Passing Touchdowns",
+    "side": "Over",
+    "line": 1.5,
+    "book": "FanDuel",
+    "actual": 2,
+    "outcome": "hit"
+   },
+   {
+    "player": "C.J. Stroud",
+    "stat": "Passing Touchdowns",
+    "side": "Over",
+    "line": 1.5,
+    "book": "Bally Bet",
+    "actual": 2,
+    "outcome": "hit"
+   },
+   {
+    "player": "Nico Collins",
+    "stat": "Receiving Yards",
+    "side": "Over",
+    "line": 49.5,
+    "book": "FanDuel",
+    "actual": 8,
+    "outcome": "miss"
+   },
+   {
+    "player": "C.J. Stroud",
+    "stat": "Passing Yards",
+    "side": "Over",
+    "line": 213.5,
+    "book": "FanDuel",
+    "actual": 114,
+    "outcome": "miss"
+   },
+   {
+    "player": "Woody Marks",
+    "stat": "Rushing Yards",
+    "side": "Under",
+    "line": 52.5,
+    "book": "FanDuel",
+    "actual": 68,
+    "outcome": "miss"
+   },
+   {
+    "player": "DeVonta Smith",
+    "stat": "Receiving Yards",
+    "side": "Over",
+    "line": 54.5,
+    "book": "DraftKings",
+    "actual": 44,
+    "outcome": "miss"
+   },
+   {
+    "player": "Dallas Goedert",
+    "stat": "Receiving Yards",
+    "side": "Over",
+    "line": 27.5,
+    "book": "FanDuel",
+    "actual": 39,
+    "outcome": "hit"
+   },
+   {
+    "player": "DeVonta Smith",
+    "stat": "Receiving Yards",
+    "side": "Over",
+    "line": 55.5,
+    "book": "FanDuel",
+    "actual": 44,
+    "outcome": "miss"
+   },
+   {
+    "player": "Woody Marks",
+    "stat": "Rushing Yards",
+    "side": "Over",
+    "line": 51.5,
+    "book": "DraftKings",
+    "actual": 68,
+    "outcome": "hit"
+   }
+  ],
+  "teamResults": [
+   {
+    "matchup": "Houston Texans @ Philadelphia Eagles",
+    "pickLabel": "Houston Texans to win",
+    "outcome": "hit",
+    "actual": "Houston Texans 17 @ Philadelphia Eagles 13 \u00b7 total 30"
+   },
+   {
+    "matchup": "Houston Texans @ Philadelphia Eagles",
+    "pickLabel": "Philadelphia Eagles +6.5",
+    "outcome": "hit",
+    "actual": "Houston Texans 17 @ Philadelphia Eagles 13 \u00b7 total 30"
+   },
+   {
+    "matchup": "Houston Texans @ Philadelphia Eagles",
+    "pickLabel": "Over 35.5",
+    "outcome": "miss",
+    "actual": "Houston Texans 17 @ Philadelphia Eagles 13 \u00b7 total 30"
+   }
+  ],
+  "marketNotes": [
+   "HOU @ PHI: NEUTRAL \u2014 open HOU -7 to -6.5, splits 65% bets on HOU; no REVERSE signal, no Opportunity settled."
+  ],
+  "upsets": {
+   "flags": [
+    {
+     "game": "HOU @ PHI \u00b7 Thu 8:15pm ET",
+     "level": "ALARM",
+     "favLine": "HOU -6.5",
+     "outcome": "underdog covered",
+     "right": true
+    }
+   ],
+   "watch": {
+    "right": 0,
+    "wrong": 0
+   },
+   "alarm": {
+    "right": 1,
+    "wrong": 0
+   },
+   "pendingNote": "All other stored flags are for Fri Dec 25 / Sat Dec 26 games \u2014 pending, not settled."
+  },
+  "deliberation": {
+   "challenges": 2,
+   "concessions": 2,
+   "holds": 0,
+   "note": "Usage challenged Stats and Trends on Woody Marks Under 52.5; both conceded. Server settlement: Stats concededRight 1, Trends concededRight 1, Usage issuedWon 2. Conceding lowered the pick's support count; it was not a top pick either way."
+  },
+  "fallback": {
+   "takes": 18,
+   "tiers": {
+    "1": 15,
+    "2": 3,
+    "3": 0
+   },
+   "support": {
+    "hits": 4,
+    "misses": 8
+   },
+   "oppose": {
+    "hits": 5,
+    "misses": 1
+   },
+   "direct": {
+    "support": {
+     "hits": 21,
+     "misses": 67
+    },
+    "oppose": {
+     "hits": 10,
+     "misses": 7
+    }
+   }
+  },
+  "setComposition": {
+   "perSize": {},
+   "classRecords": {
+    "allProps": {
+     "LOW": {
+      "hits": 0,
+      "misses": 0
+     },
+     "STANDARD": {
+      "hits": 0,
+      "misses": 11
+     },
+     "HIGH": {
+      "hits": 4,
+      "misses": 1
+     }
+    },
+    "setLegs": {
+     "LOW": {
+      "hits": 0,
+      "misses": 0
+     },
+     "STANDARD": {
+      "hits": 0,
+      "misses": 0
+     },
+     "HIGH": {
+      "hits": 0,
+      "misses": 0
+     }
+    }
+   },
+   "note": "No Best Picks set was settled \u2014 posted sets carry pending Fri/Sat legs; no set outcome claimed, so setLegs are empty and anchors are not judged."
+  }
+ }
+}

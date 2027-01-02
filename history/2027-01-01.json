@@ -1,0 +1,374 @@
+{
+ "date": "2027-01-01",
+ "dayLabel": "Fri Jan 1, 2027",
+ "archivedAt": "2027-01-02T06:30:00.000Z",
+ "boardSource": "No Jan 1 prop board was ever stored: GitHub page had rolled to the Sat Jan 2 slate before this review; main desk getEndOfDay(2027-01-01) returned props [] and, after saveEndOfDayReview, a full server archive (props [], teamPicks, market entries all NEUTRAL/NO WIRE).",
+ "props": [],
+ "teamPicks": [
+  {
+   "actual": "Boston Celtics 121 @ Utah Jazz 107 \u00b7 total 228",
+   "book": "Draft Kings via ESPN",
+   "confidenceScore": 69,
+   "id": 810,
+   "league": "NBA",
+   "matchup": "Boston Celtics @ Utah Jazz",
+   "outcome": "hit",
+   "pickLabel": "Boston Celtics to win",
+   "pickType": "winner"
+  },
+  {
+   "actual": "Boston Celtics 121 @ Utah Jazz 107 \u00b7 total 228",
+   "book": "Draft Kings via ESPN",
+   "confidenceScore": 66,
+   "id": 811,
+   "league": "NBA",
+   "matchup": "Boston Celtics @ Utah Jazz",
+   "outcome": "hit",
+   "pickLabel": "Boston Celtics -9.5",
+   "pickType": "spread"
+  },
+  {
+   "actual": "Boston Celtics 121 @ Utah Jazz 107 \u00b7 total 228",
+   "book": "DraftKings via ESPN",
+   "confidenceScore": 59,
+   "id": 812,
+   "league": "NBA",
+   "matchup": "Boston Celtics @ Utah Jazz",
+   "outcome": "hit",
+   "pickLabel": "Over 224.5",
+   "pickType": "total"
+  },
+  {
+   "actual": "Dallas Mavericks 114 @ Houston Rockets 104 \u00b7 total 218",
+   "book": "Draft Kings via ESPN",
+   "confidenceScore": 25,
+   "id": 808,
+   "league": "NBA",
+   "matchup": "Dallas Mavericks @ Houston Rockets",
+   "outcome": "miss",
+   "pickLabel": "Houston Rockets to win",
+   "pickType": "winner",
+   "cause": "Houston Rockets to win missed outright: Dallas won 114-104 at Houston \u2014 the picked team lost by 10 (call carried confidence 25, the desk's lowest of the day)."
+  },
+  {
+   "actual": "Dallas Mavericks 114 @ Houston Rockets 104 \u00b7 total 218",
+   "book": "Draft Kings via ESPN",
+   "confidenceScore": 90,
+   "id": 809,
+   "league": "NBA",
+   "matchup": "Dallas Mavericks @ Houston Rockets",
+   "outcome": "hit",
+   "pickLabel": "Dallas Mavericks +13.5",
+   "pickType": "spread"
+  },
+  {
+   "actual": "LA Clippers 95 @ Toronto Raptors 130 \u00b7 total 225",
+   "book": "Draft Kings via ESPN",
+   "confidenceScore": 81,
+   "id": 804,
+   "league": "NBA",
+   "matchup": "LA Clippers @ Toronto Raptors",
+   "outcome": "hit",
+   "pickLabel": "Toronto Raptors to win",
+   "pickType": "winner"
+  },
+  {
+   "actual": "LA Clippers 95 @ Toronto Raptors 130 \u00b7 total 225",
+   "book": "Draft Kings via ESPN",
+   "confidenceScore": 54,
+   "id": 805,
+   "league": "NBA",
+   "matchup": "LA Clippers @ Toronto Raptors",
+   "outcome": "hit",
+   "pickLabel": "Toronto Raptors -9.5",
+   "pickType": "spread"
+  },
+  {
+   "actual": "Orlando Magic 104 @ Detroit Pistons 119 \u00b7 total 223",
+   "book": "Draft Kings via ESPN",
+   "confidenceScore": 43,
+   "id": 802,
+   "league": "NBA",
+   "matchup": "Orlando Magic @ Detroit Pistons",
+   "outcome": "hit",
+   "pickLabel": "Detroit Pistons to win",
+   "pickType": "winner"
+  },
+  {
+   "actual": "Orlando Magic 104 @ Detroit Pistons 119 \u00b7 total 223",
+   "book": "Draft Kings via ESPN",
+   "confidenceScore": 57,
+   "id": 803,
+   "league": "NBA",
+   "matchup": "Orlando Magic @ Detroit Pistons",
+   "outcome": "miss",
+   "pickLabel": "Orlando Magic +6.5",
+   "pickType": "spread",
+   "cause": "Orlando Magic +6.5 missed by 8.5 points: Detroit won 119-104, a 15-point margin against a 6.5-point cushion."
+  },
+  {
+   "actual": "Philadelphia 76ers 113 @ Milwaukee Bucks 101 \u00b7 total 214",
+   "book": "Draft Kings via ESPN",
+   "confidenceScore": 79,
+   "id": 806,
+   "league": "NBA",
+   "matchup": "Philadelphia 76ers @ Milwaukee Bucks",
+   "outcome": "hit",
+   "pickLabel": "Philadelphia 76ers to win",
+   "pickType": "winner"
+  },
+  {
+   "actual": "Philadelphia 76ers 113 @ Milwaukee Bucks 101 \u00b7 total 214",
+   "book": "Draft Kings via ESPN",
+   "confidenceScore": 60,
+   "id": 807,
+   "league": "NBA",
+   "matchup": "Philadelphia 76ers @ Milwaukee Bucks",
+   "outcome": "hit",
+   "pickLabel": "Philadelphia 76ers -11.5",
+   "pickType": "spread"
+  }
+ ],
+ "market": {},
+ "upsets": {},
+ "finalScores": [
+  "Boston Celtics 121 @ Utah Jazz 107",
+  "Dallas Mavericks 114 @ Houston Rockets 104",
+  "LA Clippers 95 @ Toronto Raptors 130",
+  "Orlando Magic 104 @ Detroit Pistons 119",
+  "Philadelphia 76ers 113 @ Milwaukee Bucks 101"
+ ],
+ "review": {
+  "date": "2027-01-01",
+  "dayLabel": "Fri Jan 1, 2027",
+  "propsRecord": "0\u20130",
+  "teamRecord": "9\u20132",
+  "summary": "No graded prop board existed for Fri Jan 1, 2027: no Betting Desk refresh ran Dec 29-Jan 1 daytime, and when refreshes resumed Jan 1 at 9:00pm ET the board already carried the Sat Jan 2 slate (37 props). Main desk getEndOfDay for 2027-01-01: 0 props, 0 pending. Props 0-0 (none claimed). Team calls 9-2, all NBA, settled deterministically server-side by the main desk and reported as-is; one final (Boston 121 @ Utah 107, Jan 1) independently spot-checked against AP/Reuters. No Best Picks sets, no REVERSE opportunities, no Upset Watch flags and no deliberation or fallback takes existed for Jan 1 on the page. Main desk market archive for Jan 1: all entries NEUTRAL or NO WIRE, moveSize 0 \u2014 0 REVERSE. Lessons: none added, strengthened or retired; all Dec 27 lessons kept. Dec 26 and Dec 28-31 remain unclosed on the GitHub page.",
+  "results": [],
+  "teamResults": [
+   {
+    "actual": "Boston Celtics 121 @ Utah Jazz 107 \u00b7 total 228",
+    "book": "Draft Kings via ESPN",
+    "confidenceScore": 69,
+    "id": 810,
+    "league": "NBA",
+    "matchup": "Boston Celtics @ Utah Jazz",
+    "outcome": "hit",
+    "pickLabel": "Boston Celtics to win",
+    "pickType": "winner"
+   },
+   {
+    "actual": "Boston Celtics 121 @ Utah Jazz 107 \u00b7 total 228",
+    "book": "Draft Kings via ESPN",
+    "confidenceScore": 66,
+    "id": 811,
+    "league": "NBA",
+    "matchup": "Boston Celtics @ Utah Jazz",
+    "outcome": "hit",
+    "pickLabel": "Boston Celtics -9.5",
+    "pickType": "spread"
+   },
+   {
+    "actual": "Boston Celtics 121 @ Utah Jazz 107 \u00b7 total 228",
+    "book": "DraftKings via ESPN",
+    "confidenceScore": 59,
+    "id": 812,
+    "league": "NBA",
+    "matchup": "Boston Celtics @ Utah Jazz",
+    "outcome": "hit",
+    "pickLabel": "Over 224.5",
+    "pickType": "total"
+   },
+   {
+    "actual": "Dallas Mavericks 114 @ Houston Rockets 104 \u00b7 total 218",
+    "book": "Draft Kings via ESPN",
+    "confidenceScore": 25,
+    "id": 808,
+    "league": "NBA",
+    "matchup": "Dallas Mavericks @ Houston Rockets",
+    "outcome": "miss",
+    "pickLabel": "Houston Rockets to win",
+    "pickType": "winner",
+    "cause": "Houston Rockets to win missed outright: Dallas won 114-104 at Houston \u2014 the picked team lost by 10 (call carried confidence 25, the desk's lowest of the day)."
+   },
+   {
+    "actual": "Dallas Mavericks 114 @ Houston Rockets 104 \u00b7 total 218",
+    "book": "Draft Kings via ESPN",
+    "confidenceScore": 90,
+    "id": 809,
+    "league": "NBA",
+    "matchup": "Dallas Mavericks @ Houston Rockets",
+    "outcome": "hit",
+    "pickLabel": "Dallas Mavericks +13.5",
+    "pickType": "spread"
+   },
+   {
+    "actual": "LA Clippers 95 @ Toronto Raptors 130 \u00b7 total 225",
+    "book": "Draft Kings via ESPN",
+    "confidenceScore": 81,
+    "id": 804,
+    "league": "NBA",
+    "matchup": "LA Clippers @ Toronto Raptors",
+    "outcome": "hit",
+    "pickLabel": "Toronto Raptors to win",
+    "pickType": "winner"
+   },
+   {
+    "actual": "LA Clippers 95 @ Toronto Raptors 130 \u00b7 total 225",
+    "book": "Draft Kings via ESPN",
+    "confidenceScore": 54,
+    "id": 805,
+    "league": "NBA",
+    "matchup": "LA Clippers @ Toronto Raptors",
+    "outcome": "hit",
+    "pickLabel": "Toronto Raptors -9.5",
+    "pickType": "spread"
+   },
+   {
+    "actual": "Orlando Magic 104 @ Detroit Pistons 119 \u00b7 total 223",
+    "book": "Draft Kings via ESPN",
+    "confidenceScore": 43,
+    "id": 802,
+    "league": "NBA",
+    "matchup": "Orlando Magic @ Detroit Pistons",
+    "outcome": "hit",
+    "pickLabel": "Detroit Pistons to win",
+    "pickType": "winner"
+   },
+   {
+    "actual": "Orlando Magic 104 @ Detroit Pistons 119 \u00b7 total 223",
+    "book": "Draft Kings via ESPN",
+    "confidenceScore": 57,
+    "id": 803,
+    "league": "NBA",
+    "matchup": "Orlando Magic @ Detroit Pistons",
+    "outcome": "miss",
+    "pickLabel": "Orlando Magic +6.5",
+    "pickType": "spread",
+    "cause": "Orlando Magic +6.5 missed by 8.5 points: Detroit won 119-104, a 15-point margin against a 6.5-point cushion."
+   },
+   {
+    "actual": "Philadelphia 76ers 113 @ Milwaukee Bucks 101 \u00b7 total 214",
+    "book": "Draft Kings via ESPN",
+    "confidenceScore": 79,
+    "id": 806,
+    "league": "NBA",
+    "matchup": "Philadelphia 76ers @ Milwaukee Bucks",
+    "outcome": "hit",
+    "pickLabel": "Philadelphia 76ers to win",
+    "pickType": "winner"
+   },
+   {
+    "actual": "Philadelphia 76ers 113 @ Milwaukee Bucks 101 \u00b7 total 214",
+    "book": "Draft Kings via ESPN",
+    "confidenceScore": 60,
+    "id": 807,
+    "league": "NBA",
+    "matchup": "Philadelphia 76ers @ Milwaukee Bucks",
+    "outcome": "hit",
+    "pickLabel": "Philadelphia 76ers -11.5",
+    "pickType": "spread"
+   }
+  ],
+  "marketNotes": [
+   "Jan 1 market (main desk archive): every stored game entry was NEUTRAL or NO WIRE with moveSize 0 \u2014 no REVERSE, STEAM or PUBLIC HEAVY signal was recorded for Jan 1, so there is no market call to settle and 0 Opportunities. The GitHub page's MARKET object already carried the Jan 2 slate when this review ran and was NOT reset, to avoid wiping Jan 2's fresh captures."
+  ],
+  "upsets": {
+   "flags": [],
+   "watch": {
+    "right": 0,
+    "wrong": 0
+   },
+   "alarm": {
+    "right": 0,
+    "wrong": 0
+   },
+   "note": "No Upset Watch flags attributable to Jan 1 are stored on the page (its UPSETS object carries later Sun/Mon games for the Jan 2 slate cycle) \u2014 none settled, none claimed. The page UPSETS object was NOT reset, to avoid wiping the new slate's flags."
+  },
+  "deliberation": {
+   "challenges": 0,
+   "concessions": 0,
+   "holds": 0,
+   "note": "No Jan 1 board, so no deliberation round existed; conceding changed no pick's support count or 7-support top-pick status."
+  },
+  "fallback": {
+   "takes": 0,
+   "tiers": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "support": {
+    "hits": 0,
+    "misses": 0
+   },
+   "oppose": {
+    "hits": 0,
+    "misses": 0
+   },
+   "note": "No Jan 1 board \u2014 0 ladder takes; direct record also 0-0."
+  },
+  "setComposition": {
+   "sets": [],
+   "classRecords": {
+    "allProps": {
+     "LOW": {
+      "hits": 0,
+      "misses": 0
+     },
+     "STANDARD": {
+      "hits": 0,
+      "misses": 0
+     },
+     "HIGH": {
+      "hits": 0,
+      "misses": 0
+     }
+    },
+    "setLegs": {
+     "LOW": {
+      "hits": 0,
+      "misses": 0
+     },
+     "STANDARD": {
+      "hits": 0,
+      "misses": 0
+     },
+     "HIGH": {
+      "hits": 0,
+      "misses": 0
+     }
+    }
+   },
+   "note": "No sets were posted for Jan 1 \u2014 no set legs to classify; anchors vacuously HIGH-free and single-game; no doctrine question flagged."
+  },
+  "lessons": {
+   "added": [],
+   "strengthened": [],
+   "kept": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L10",
+    "L14",
+    "L15",
+    "L16",
+    "L17",
+    "L18",
+    "L19",
+    "L20",
+    "L21"
+   ],
+   "retired": []
+  },
+  "topPicks7": {
+   "props": 0,
+   "teamCalls": 0,
+   "note": "0 graded props existed; main desk consensus for Jan 1: propsQualified 0, teamQualified 0 of 11 team calls."
+  }
+ },
+ "note": "Coverage-gap day, archived honestly: no props, sets, market signals, upset flags, deliberation or fallback takes are fabricated for Jan 1. Page MARKET/UPSETS/EOD objects were left untouched because they already carry the live Sat Jan 2 slate; only HISTORY_DAYS and HISTORY_READ were updated on the page."
+}
